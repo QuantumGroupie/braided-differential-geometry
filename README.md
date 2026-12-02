@@ -50,8 +50,12 @@ stands. Found by an independent audit (swarm `smx5x7cf7`, member m5) and reprodu
 The degree-one part $B_1$ and the braiding $\Psi$ are understood computationally across all
 finite types: $C_2$, $A_3$, $A_4$, $A_5$, $A_6$, $B_3$, $C_3$, $D_4$, $D_5$, $G_2$ in full and
 $E_6$ partially (spectrum only). The relation space is $\ker(1+\Psi)$ in every case where both
-sides are computable. Open: a proof for general $n$, containment and invariance, and the dual
-algebra $B^*$. Details in `resume.txt`.
+sides are computable. The graded dual $B^*$ now exists computationally: built by transposing the
+multiplication and the braided coproduct, it is verified to be a braided Hopf algebra satisfying
+all the axioms in $C_2$, $A_3$, $A_4$ (to degree three) and $D_4$ (to degree two), and on the dual
+side the Nichols criterion $B^*=\mathrm{alg}\langle B^*_1\rangle$ holds in those degrees. Open: a
+proof for general $n$, containment and invariance, and the pairing of the graded dual with the
+positive-side construction $B'$ that double-bosonisation needs. Details in `resume.txt`.
 
 ## Provenance
 
