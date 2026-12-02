@@ -1,0 +1,12 @@
+type:="A";; rank:=2;; deletion:=[1];; LogToFileOn:=false;;
+Read("qlieinduction.g");
+Print("generator list = ", G, "\n");
+Print("MonomialDegree(F2*K1*E1) = ", MonomialDegree(G[2]*G[4]*G[8]), "\n");
+Print("MonomialDegree(K1*E1)     = ", MonomialDegree(G[4]*G[8]), "\n");
+Print("MonomialDegree(E1)        = ", MonomialDegree(G[8]), "\n");
+Print("IsInB(E1) = ", IsInB(G[8]), "\n");
+Print("IsInB(F1*K1) = ", IsInB(G[1]*G[4]), "\n");
+Print("ProjectionOnMonomial(F3+F1) = ", ProjectionOnMonomial(G[3]+G[1]), "\n");
+Print("ProjectionOnMonomial(F3)+ProjectionOnMonomial(F1) = ", ProjectionOnMonomial(G[3])+ProjectionOnMonomial(G[1]), "\n");
+Print("ProjectionOnMonomial(K1*E1) = ", ProjectionOnMonomial(G[4]*G[8]), "\n");
+Print("ProjectionOnMonomial(F1*K1*E1) = ", ProjectionOnMonomial(G[1]*G[4]*G[8]), "\n");

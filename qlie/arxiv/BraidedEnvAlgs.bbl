@@ -1,0 +1,190 @@
+\def\cprime{$'$} \newcommand{\noopsort}[1]{}
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{DrinfeldHAQYBE}
+V.~G. Drinfel{\cprime}d, Hopf algebras and the quantum {Y}ang-{B}axter
+  equation, Dokl. Akad. Nauk SSSR 283~(5) (1985) 1060--1064.
+
+\bibitem{Jimbo}
+M.~Jimbo, A {$q$}-difference analogue of {$U({\mathfrak g})$} and the
+  {Y}ang-{B}axter equation, Lett. Math. Phys. 10~(1) (1985) 63--69.
+
+\bibitem{LusztigBook}
+G.~Lusztig, Introduction to quantum groups, Vol. 110 of Progress in
+  Mathematics, Birkh\"auser Boston Inc., Boston, MA, 1993.
+
+\bibitem{AndrSchnPHA}
+N.~Andruskiewitsch, H.-J. Schneider, Pointed {H}opf algebras, in: New
+  directions in Hopf algebras, Vol.~43 of Math. Sci. Res. Inst. Publ.,
+  Cambridge Univ. Press, Cambridge, 2002, pp. 1--68.
+\newblock \href {http://arxiv.org/abs/math.QA/0110136}
+  {\path{arXiv:math.QA/0110136}}.
+
+\bibitem{MajidInductive}
+S.~Majid, Braided geometry and the inductive construction of {L}ie algebras and
+  quantum groups, in: Deformation theory and symplectic geometry (Ascona,
+  1996), Vol.~20 of Math. Phys. Stud., Kluwer Acad. Publ., Dordrecht, 1997, pp.
+  339--344.
+\newblock \href {http://arxiv.org/abs/q-alg/9611006}
+  {\path{arXiv:q-alg/9611006}}.
+
+\bibitem{MajidNewConstr}
+S.~Majid, New quantum groups by double-bosonisation, Czechoslovak J. Phys.
+  47~(1) (1997) 79--90, quantum groups and integrable systems, II (Prague,
+  1996).
+\newblock \href {http://arxiv.org/abs/q-alg/9610004}
+  {\path{arXiv:q-alg/9610004}}.
+
+\bibitem{DoubleBos}
+S.~Majid, Double-bosonisation of braided groups and the construction of {$U\sb
+  q({\mathfrak g})$}, Math. Proc. Cambridge Philos. Soc. 125~(1) (1999)
+  151--192.
+\newblock \href {http://arxiv.org/abs/q-alg/9511001}
+  {\path{arXiv:q-alg/9511001}}.
+
+\bibitem{Sommerhauser}
+Y.~Sommerh{\"a}user, Deformed enveloping algebras, New York J. Math. 2 (1996)
+  35--58, electronic.
+
+\bibitem{QGP}
+S.~Majid, A {Q}uantum {G}roups {P}rimer, no. 292 in London Mathematical Society
+  Lecture Note Series, Cambridge University Press, Cambridge, 2002.
+
+\bibitem{Rosso}
+M.~Rosso, Quantum groups and quantum shuffles, Invent. Math. 133~(2) (1998)
+  399--416.
+
+\bibitem{BraidedLie}
+S.~Majid, Braided-{L}ie bialgebras, Pacific J. Math. 192~(2) (2000) 329--356.
+\newblock \href {http://arxiv.org/abs/q-alg/9703004}
+  {\path{arXiv:q-alg/9703004}}.
+
+\bibitem{LieInduction}
+J.~E. Grabowski, On {L}ie induction and the exceptional series, J. Algebra
+  Appl. 4~(6) (2005) 707--737, {S}pecial Issue on Representation Theory and Its
+  Applications.
+\newblock \href {http://arxiv.org/abs/math.QA/0409359}
+  {\path{arXiv:math.QA/0409359}}.
+
+\bibitem{BraidedKacMoody}
+J.~E. Grabowski, Braided-{L}ie bialgebras associated to {K}ac--{M}oody
+  algebras, J. Lie Theory 18~(1) (2008) 125--140.
+\newblock \href {http://arxiv.org/abs/0708.4200} {\path{arXiv:0708.4200}}.
+
+\bibitem{Takeuchi}
+M.~Takeuchi, A survey on {N}ichols algebras, in: Algebraic structures and their
+  representations, Vol. 376 of Contemp. Math., Amer. Math. Soc., Providence,
+  RI, 2005, pp. 105--117.
+
+\bibitem{Kolb}
+S.~Kolb, The {AS}-{C}ohen-{M}acaulay property for quantum flag manifolds of
+  minuscule weight, J. Algebra 319~(8) (2008) 3518--3534.
+
+\bibitem{MacLane}
+S.~Mac~Lane, Categories for the working mathematician, 2nd Edition, Vol.~5 of
+  Graduate Texts in Mathematics, Springer-Verlag, New York, 1998.
+
+\bibitem{Nichols}
+W.~D. Nichols, Bialgebras of type one, Comm. Algebra 6~(15) (1978) 1521--1552.
+
+\bibitem{Woron}
+S.~L. Woronowicz, Differential calculus on compact matrix pseudogroups (quantum
+  groups), Comm. Math. Phys. 122~(1) (1989) 125--170.
+
+\bibitem{AndrNichols}
+N.~Andruskiewitsch, Some remarks on {N}ichols algebras, in: Hopf algebras, Vol.
+  237 of Lecture Notes in Pure and Appl. Math., Dekker, New York, 2004, pp.
+  35--45.
+\newblock \href {http://arxiv.org/abs/math.QA/0301064}
+  {\path{arXiv:math.QA/0301064}}.
+
+\bibitem{AndrSchnFinQGps}
+N.~Andruskiewitsch, H.-J. Schneider, Finite quantum groups and {C}artan
+  matrices, Adv. Math. 154~(1) (2000) 1--45.
+
+\bibitem{MajidBiXprod}
+S.~Majid, More examples of bicrossproduct and double cross product {H}opf
+  algebras, Israel J. Math. 72~(1-2) (1990) 133--148.
+
+\bibitem{MajidCrossProducts}
+S.~Majid, Cross products by braided groups and bosonization, J. Algebra 163~(1)
+  (1994) 165--190.
+
+\bibitem{Jantzen}
+J.~C. Jantzen, Lectures on quantum groups, Vol.~6 of Graduate Studies in
+  Mathematics, American Mathematical Society, Providence, RI, 1996.
+
+\bibitem{DrinfeldICM}
+V.~G. Drinfel{\cprime}d, Quantum groups, in: Proceedings of the International
+  Congress of Mathematicians, Vol. 1, 2 (Berkeley, Calif., 1986), Amer. Math.
+  Soc., Providence, RI, 1987, pp. 798--820.
+
+\bibitem{DeConciniLyubashenko}
+C.~De~Concini, V.~Lyubashenko,
+  \href{http://dx.doi.org/10.1006/aima.1994.1071}{Quantum function algebra at
+  roots of {$1$}}, Adv. Math. 108~(2) (1994) 205--262.
+\newblock \href {http://dx.doi.org/10.1006/aima.1994.1071}
+  {\path{doi:10.1006/aima.1994.1071}}.
+\newline\urlprefix\url{http://dx.doi.org/10.1006/aima.1994.1071}
+
+\bibitem{Brown-Goodearl}
+K.~A. Brown, K.~R. Goodearl, Lectures on algebraic quantum groups, Advanced
+  Courses in Mathematics. CRM Barcelona, Birkh\"auser Verlag, Basel, 2002.
+
+\bibitem{FQGT}
+S.~Majid, Foundations of quantum group theory, Cambridge University Press,
+  Cambridge, 1995.
+
+\bibitem{Radford}
+D.~E. Radford, The structure of {H}opf algebras with a projection, J. Algebra
+  92~(2) (1985) 322--347.
+
+\bibitem{MajidBraidedMatrix}
+S.~Majid, Braided matrix structure of the {S}klyanin algebra and of the quantum
+  {L}orentz group, Comm. Math. Phys. 156~(3) (1993) 607--638.
+\newblock \href {http://arxiv.org/abs/hep-th/9208008}
+  {\path{arXiv:hep-th/9208008}}.
+
+\bibitem{Robinson}
+D.~J.~S. Robinson, A course in the theory of groups, 2nd Edition, Vol.~80 of
+  Graduate Texts in Mathematics, Springer-Verlag, New York, 1996.
+
+\bibitem{Kac}
+V.~G. Kac, Infinite-dimensional {L}ie algebras, 3rd Edition, Cambridge
+  University Press, Cambridge, 1990.
+
+\bibitem{Joseph}
+A.~Joseph, Quantum groups and their primitive ideals, Vol.~29 of Ergebnisse der
+  Mathematik und ihrer Grenzgebiete (3) [Results in Mathematics and Related
+  Areas (3)], Springer-Verlag, Berlin, 1995.
+
+\bibitem{GAP4}
+The GAP~Group, {GAP -- Groups, Algorithms, and Programming, Version 4.4},
+  \mbox{\url{http://www.gap-system.org/}}.
+
+\bibitem{AndrSchnFD-PHA}
+N.~Andruskiewitsch, H.-J. Schneider, On the classification of
+  finite-dimensional pointed {H}opf algebras, Ann. of Math. 171~(1) (2010)
+  375--417.
+
+\bibitem{UferUqgmod}
+S.~Ufer, Nichols algebras of ${U}_{q}(\mathfrak{g})$-modules, preprint (2004).
+\newblock \href {http://arxiv.org/abs/math.QA/0403282}
+  {\path{arXiv:math.QA/0403282}}.
+
+\bibitem{UferPBW}
+S.~Ufer, P{BW} bases for a class of braided {H}opf algebras, J. Algebra 280~(1)
+  (2004) 84--119.
+\newblock \href {http://arxiv.org/abs/math.QA/0311504}
+  {\path{arXiv:math.QA/0311504}}.
+
+\bibitem{Thesis}
+J.~E. Grabowski, Inductive constructions for {L}ie bialgebras and {H}opf
+  algebras, Ph.D. thesis, University of London (2006).
+
+\end{thebibliography}

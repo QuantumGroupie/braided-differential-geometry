@@ -1,0 +1,123 @@
+% Shared tables for the quantum Lie induction notes and companion documents.
+% Requires: tikz, booktabs, amsmath, amssymb.
+\usepackage{tikz}
+\usepackage{booktabs}
+\usetikzlibrary{positioning}
+\tikzset{qlbl/.style={draw=none,inner sep=0pt,font=\scriptsize,yshift=-0.42mm},qlc/.style={circle,draw,inner sep=0pt,minimum size=3.2mm,line width=0.4pt},
+         qlb/.style={qlc,fill=black},
+         qlm/.style={qlc,very thick},
+         qlbm/.style={qlc,fill=black,very thick},
+         qldot/.style={draw=none,inner sep=1pt}}
+\newcommand{\dyn}[1]{\begin{tikzpicture}[baseline=-3pt,x=5.2mm,every node/.style={qlc}]#1\end{tikzpicture}}
+
+
+% ---------- Table 0: cominuscule nodes ----------
+\newcommand{\TableCominusculeNodes}{%
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.35}
+\caption{Dynkin diagrams with the \emph{cominuscule} nodes marked by a heavy ring: those nodes $i$ whose coefficient in the adjoint highest weight $\theta$ equals $1$. This is the criterion of \cite{ThomasYong}, who call the corresponding maximal parabolic cominuscule when the simple root occurs in the expansion of every positive root with coefficient one, and who mark those nodes on the diagrams; equivalently $V(\omega_{i})$ is cominuscule, and in the simply-laced types these are also the minuscule nodes. A node which is both cominuscule and in the support of $\theta$ (Table~\ref{tab:blacknodes}) is drawn filled \emph{and} ringed. Bourbaki numbering, as in Table~\ref{tab:blacknodes}; the diagrams, the numbering and the weights $\theta$ are those of the plates of \cite{Bourbaki}.}
+\label{tab:cominuscule}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Type & cominuscule nodes & $\theta$ & Dynkin diagram \\
+\midrule
+$A_n,\ n\ge2$ & all & $\omega_1+\omega_n$
+ & \dyn{\node[qlbm] (a) at (0,0) {}; \node[qlm] (b) at (1,0) {}; \node[qldot] (d) at (2,0) {$\cdots$}; \node[qlm] (c) at (3,0) {}; \node[qlbm] (e) at (4,0) {}; \draw (a)--(b); \draw (b)--(1.5,0); \draw (2.5,0)--(c); \draw (c)--(e); \node[qlbl] at (0,-0.52) {$1$}; \node[qlbl] at (1,-0.52) {$2$}; \node[qlbl] at (3,-0.52) {$n{-}1$}; \node[qlbl] at (4,-0.52) {$n$};} \\
+$B_n,\ n\ge3$ & $\{1\}$ & $\omega_2$
+ & \dyn{\node[qlm] (a) at (0,0) {}; \node[qlb] (b) at (1,0) {}; \node[qldot] (d) at (2,0) {$\cdots$}; \node (c) at (3,0) {}; \node (e) at (4,0) {}; \draw (a)--(b); \draw (b)--(1.5,0); \draw (2.5,0)--(c); \draw ([yshift=0.9pt]c)--([yshift=0.9pt]e); \draw ([yshift=-0.9pt]c)--([yshift=-0.9pt]e); \node[qldot,inner sep=0pt] at (3.5,0) {$\blacktriangleright$}; \node[qlbl] at (0,-0.52) {$1$}; \node[qlbl] at (1,-0.52) {$2$}; \node[qlbl] at (3,-0.52) {$n{-}1$}; \node[qlbl] at (4,-0.52) {$n$};} \\
+$C_n,\ n\ge2$ & $\{n\}$ & $2\omega_1$
+ & \dyn{\node[qlb] (a) at (0,0) {}; \node (b) at (1,0) {}; \node[qldot] (d) at (2,0) {$\cdots$}; \node (c) at (3,0) {}; \node[qlm] (e) at (4,0) {}; \draw (a)--(b); \draw (b)--(1.5,0); \draw (2.5,0)--(c); \draw ([yshift=0.9pt]c)--([yshift=0.9pt]e); \draw ([yshift=-0.9pt]c)--([yshift=-0.9pt]e); \node[qldot,inner sep=0pt] at (3.5,0) {$\blacktriangleleft$}; \node[qlbl] at (0,-0.52) {$1$}; \node[qlbl] at (1,-0.52) {$2$}; \node[qlbl] at (3,-0.52) {$n{-}1$}; \node[qlbl] at (4,-0.52) {$n$};} \\
+$D_n,\ n\ge4$ & $\{1,n{-}1,n\}$ & $\omega_2$
+ & \dyn{\node[qlm] (a) at (0,0) {}; \node[qlb] (b) at (1,0) {}; \node[qldot] (d) at (2,0) {$\cdots$}; \node (c) at (3,0) {}; \node[qlm] (e) at (3.75,0.62) {}; \node[qlm] (g) at (3.75,-0.62) {}; \draw (a)--(b); \draw (b)--(1.5,0); \draw (2.5,0)--(c); \draw (c)--(e); \draw (c)--(g); \node[qlbl] at (0,-0.52) {$1$}; \node[qlbl] at (1,-0.52) {$2$}; \node[qlbl] at (2.95,-0.52) {$n{-}2$}; \node[qlbl] at (4.0,0.95) {$n{-}1$}; \node[qlbl] at (4.0,-0.95) {$n$};} \\
+\midrule
+$E_6$ & $\{1,6\}$ & $\omega_2$
+ & \dyn{\node[qlm] (a) at (0,0) {}; \node (b) at (1,0) {}; \node (c) at (2,0) {}; \node (d) at (3,0) {}; \node[qlm] (e) at (4,0) {}; \node[qlb] (f) at (1,0.62) {}; \draw (a)--(b); \draw (b)--(c); \draw (c)--(d); \draw (d)--(e); \draw (b)--(f); \node[qlbl] at (0,-0.52) {$1$}; \node[qlbl] at (1,-0.52) {$3$}; \node[qlbl] at (2,-0.52) {$4$}; \node[qlbl] at (3,-0.52) {$5$}; \node[qlbl] at (4,-0.52) {$6$}; \node[qlbl] at (1.45,0.62) {$2$};} \\
+$E_7$ & $\{7\}$ & $\omega_1$
+ & \dyn{\node[qlb] (a) at (0,0) {}; \node (b) at (1,0) {}; \node (c) at (2,0) {}; \node (d) at (3,0) {}; \node (e) at (4,0) {}; \node[qlm] (h) at (5,0) {}; \node (f) at (1,0.62) {}; \draw (a)--(b); \draw (b)--(c); \draw (c)--(d); \draw (d)--(e); \draw (e)--(h); \draw (b)--(f); \node[qlbl] at (0,-0.52) {$1$}; \node[qlbl] at (1,-0.52) {$3$}; \node[qlbl] at (2,-0.52) {$4$}; \node[qlbl] at (3,-0.52) {$5$}; \node[qlbl] at (4,-0.52) {$6$}; \node[qlbl] at (5,-0.52) {$7$}; \node[qlbl] at (1.45,0.62) {$2$};} \\
+$E_8$ & none & $\omega_8$
+ & \dyn{\node (a) at (0,0) {}; \node (b) at (1,0) {}; \node (c) at (2,0) {}; \node (d) at (3,0) {}; \node (e) at (4,0) {}; \node (h) at (5,0) {}; \node[qlb] (i) at (6,0) {}; \node (f) at (1,0.62) {}; \draw (a)--(b); \draw (b)--(c); \draw (c)--(d); \draw (d)--(e); \draw (e)--(h); \draw (h)--(i); \draw (b)--(f); \node[qlbl] at (0,-0.52) {$1$}; \node[qlbl] at (1,-0.52) {$3$}; \node[qlbl] at (2,-0.52) {$4$}; \node[qlbl] at (3,-0.52) {$5$}; \node[qlbl] at (4,-0.52) {$6$}; \node[qlbl] at (5,-0.52) {$7$}; \node[qlbl] at (6,-0.52) {$8$}; \node[qlbl] at (1.45,0.62) {$2$};} \\
+\midrule
+$F_4$ & none & $\omega_1$
+ & \dyn{\node[qlb] (a) at (0,0) {}; \node (b) at (1,0) {}; \node (c) at (2,0) {}; \node (d) at (3,0) {}; \draw (a)--(b); \draw ([yshift=0.9pt]b)--([yshift=0.9pt]c); \draw ([yshift=-0.9pt]b)--([yshift=-0.9pt]c); \node[qldot,inner sep=0pt] at (1.5,0) {$\blacktriangleright$}; \draw (c)--(d); \node[qlbl] at (0,-0.52) {$1$}; \node[qlbl] at (1,-0.52) {$2$}; \node[qlbl] at (2,-0.52) {$3$}; \node[qlbl] at (3,-0.52) {$4$};} \\
+$G_2$ & none & $\omega_2$
+ & \dyn{\node (a) at (0,0) {}; \node[qlb] (b) at (1,0) {}; \draw ([yshift=1.1pt]a)--([yshift=1.1pt]b); \draw (a)--(b); \draw ([yshift=-1.1pt]a)--([yshift=-1.1pt]b); \node[qldot,inner sep=0pt] at (0.5,0) {$\blacktriangleleft$}; \node[qlbl] at (0,-0.52) {$1$}; \node[qlbl] at (1,-0.52) {$2$};} \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+% ---------- Table 1: Dynkin diagrams and black nodes ----------
+\newcommand{\TableBlackNodes}{%
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.35}
+\caption{Dynkin diagrams with the \emph{black} nodes, i.e.\ the nodes whose fundamental weight occurs with non-zero coefficient in the highest weight $\theta$ of the adjoint representation. A black node is drawn filled, and the \emph{Bourbaki number} of each node is printed beneath it. Multiple bonds are drawn as multiple lines with a filled triangle pointing at the \emph{short} root, following Bourbaki. The diagrams, the numbering and the highest weights $\theta=\sum_{i}a_{i}\omega_{i}$ are those of the plates of \cite{Bourbaki}. This is the numbering used by \texttt{QuaGroup} and hence by the script: it was checked for $C_3$ and $D_4$ against the root lengths, and QuaGroup's \texttt{CartanMatrix} is the transpose of the Bourbaki matrix, which does not relabel nodes. The last column records the deleted set $D$ used in these notes.}
+\label{tab:blacknodes}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Type & adjoint highest weight $\theta$ & black nodes & Dynkin diagram & $D$ used here \\
+\midrule
+$A_n,\ n\ge2$ & $\omega_1+\omega_n$ & $\{1,n\}$
+ & \dyn{\node[qlb] (a) at (0,0) {}; \node (b) at (1,0) {}; \node[qldot] (d) at (2,0) {$\cdots$}; \node (c) at (3,0) {}; \node[qlb] (e) at (4,0) {}; \draw (a)--(b); \draw (b)--(1.5,0); \draw (2.5,0)--(c); \draw (c)--(e); \node[qlbl] at (0,-0.52) {$1$}; \node[qlbl] at (1,-0.52) {$2$}; \node[qlbl] at (3,-0.52) {$n{-}1$}; \node[qlbl] at (4,-0.52) {$n$};}
+ & $A_4$: $\{1,4\}$ \\
+$B_n,\ n\ge3$ & $\omega_2$ & $\{2\}$
+ & \dyn{\node (a) at (0,0) {}; \node[qlb] (b) at (1,0) {}; \node[qldot] (d) at (2,0) {$\cdots$}; \node (c) at (3,0) {}; \node (e) at (4,0) {}; \draw (a)--(b); \draw (b)--(1.5,0); \draw (2.5,0)--(c); \draw ([yshift=0.9pt]c)--([yshift=0.9pt]e); \draw ([yshift=-0.9pt]c)--([yshift=-0.9pt]e); \node[qldot,inner sep=0pt] at (3.5,0) {$\blacktriangleright$}; \node[qlbl] at (0,-0.52) {$1$}; \node[qlbl] at (1,-0.52) {$2$}; \node[qlbl] at (3,-0.52) {$n{-}1$}; \node[qlbl] at (4,-0.52) {$n$};}
+ & --- \\
+$C_n,\ n\ge2$ & $2\omega_1$ & $\{1\}$
+ & \dyn{\node[qlb] (a) at (0,0) {}; \node (b) at (1,0) {}; \node[qldot] (d) at (2,0) {$\cdots$}; \node (c) at (3,0) {}; \node (e) at (4,0) {}; \draw (a)--(b); \draw (b)--(1.5,0); \draw (2.5,0)--(c); \draw ([yshift=0.9pt]c)--([yshift=0.9pt]e); \draw ([yshift=-0.9pt]c)--([yshift=-0.9pt]e); \node[qldot,inner sep=0pt] at (3.5,0) {$\blacktriangleleft$}; \node[qlbl] at (0,-0.52) {$1$}; \node[qlbl] at (1,-0.52) {$2$}; \node[qlbl] at (3,-0.52) {$n{-}1$}; \node[qlbl] at (4,-0.52) {$n$};}
+ & $C_3$: $\{1\}$ \\
+$D_n,\ n\ge4$ & $\omega_2$ & $\{2\}$
+ & \dyn{\node (a) at (0,0) {}; \node[qlb] (b) at (1,0) {}; \node[qldot] (d) at (2,0) {$\cdots$}; \node (c) at (3,0) {}; \node (e) at (3.75,0.62) {}; \node (g) at (3.75,-0.62) {}; \draw (a)--(b); \draw (b)--(1.5,0); \draw (2.5,0)--(c); \draw (c)--(e); \draw (c)--(g); \node[qlbl] at (0,-0.52) {$1$}; \node[qlbl] at (1,-0.52) {$2$}; \node[qlbl] at (2.95,-0.52) {$n{-}2$}; \node[qlbl] at (4.0,0.95) {$n{-}1$}; \node[qlbl] at (4.0,-0.95) {$n$};}
+ & $D_4,D_5$: $\{2\}$ \\
+\midrule
+$E_6$ & $\omega_2$ & $\{2\}$
+ & \dyn{\node (a) at (0,0) {}; \node (b) at (1,0) {}; \node (c) at (2,0) {}; \node (d) at (3,0) {}; \node (e) at (4,0) {}; \node[qlb] (f) at (1,0.62) {}; \draw (a)--(b); \draw (b)--(c); \draw (c)--(d); \draw (d)--(e); \draw (b)--(f); \node[qlbl] at (0,-0.52) {$1$}; \node[qlbl] at (1,-0.52) {$3$}; \node[qlbl] at (2,-0.52) {$4$}; \node[qlbl] at (3,-0.52) {$5$}; \node[qlbl] at (4,-0.52) {$6$}; \node[qlbl] at (1.45,0.62) {$2$};}
+ & --- \\
+$E_7$ & $\omega_1$ & $\{1\}$
+ & \dyn{\node[qlb] (a) at (0,0) {}; \node (b) at (1,0) {}; \node (c) at (2,0) {}; \node (d) at (3,0) {}; \node (e) at (4,0) {}; \node (h) at (5,0) {}; \node (f) at (1,0.62) {}; \draw (a)--(b); \draw (b)--(c); \draw (c)--(d); \draw (d)--(e); \draw (e)--(h); \draw (b)--(f); \node[qlbl] at (0,-0.52) {$1$}; \node[qlbl] at (1,-0.52) {$3$}; \node[qlbl] at (2,-0.52) {$4$}; \node[qlbl] at (3,-0.52) {$5$}; \node[qlbl] at (4,-0.52) {$6$}; \node[qlbl] at (5,-0.52) {$7$}; \node[qlbl] at (1.45,0.62) {$2$};}
+ & --- \\
+$E_8$ & $\omega_8$ & $\{8\}$
+ & \dyn{\node (a) at (0,0) {}; \node (b) at (1,0) {}; \node (c) at (2,0) {}; \node (d) at (3,0) {}; \node (e) at (4,0) {}; \node (h) at (5,0) {}; \node[qlb] (i) at (6,0) {}; \node (f) at (1,0.62) {}; \draw (a)--(b); \draw (b)--(c); \draw (c)--(d); \draw (d)--(e); \draw (e)--(h); \draw (h)--(i); \draw (b)--(f); \node[qlbl] at (0,-0.52) {$1$}; \node[qlbl] at (1,-0.52) {$3$}; \node[qlbl] at (2,-0.52) {$4$}; \node[qlbl] at (3,-0.52) {$5$}; \node[qlbl] at (4,-0.52) {$6$}; \node[qlbl] at (5,-0.52) {$7$}; \node[qlbl] at (6,-0.52) {$8$}; \node[qlbl] at (1.45,0.62) {$2$};}
+ & --- \\
+\midrule
+$F_4$ & $\omega_1$ & $\{1\}$
+ & \dyn{\node[qlb] (a) at (0,0) {}; \node (b) at (1,0) {}; \node (c) at (2,0) {}; \node (d) at (3,0) {}; \draw (a)--(b); \draw ([yshift=0.9pt]b)--([yshift=0.9pt]c); \draw ([yshift=-0.9pt]b)--([yshift=-0.9pt]c); \node[qldot,inner sep=0pt] at (1.5,0) {$\blacktriangleright$}; \draw (c)--(d); \node[qlbl] at (0,-0.52) {$1$}; \node[qlbl] at (1,-0.52) {$2$}; \node[qlbl] at (2,-0.52) {$3$}; \node[qlbl] at (3,-0.52) {$4$};}
+ & --- \\
+$G_2$ & $\omega_2$ & $\{2\}$
+ & \dyn{\node (a) at (0,0) {}; \node[qlb] (b) at (1,0) {}; \draw ([yshift=1.1pt]a)--([yshift=1.1pt]b); \draw (a)--(b); \draw ([yshift=-1.1pt]a)--([yshift=-1.1pt]b); \node[qldot,inner sep=0pt] at (0.5,0) {$\blacktriangleleft$}; \node[qlbl] at (0,-0.52) {$1$}; \node[qlbl] at (1,-0.52) {$2$};}
+ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+% ---------- Table 2: contact cases ----------
+\newcommand{\TableContactCases}{%
+\begin{table}[htbp]
+\centering
+\small
+\caption{The classical nilpotent radicals $\mathfrak{n}^-_D$ attached to the black-node deletions. For every classical type and every rank tested, $\mathfrak{n}^-_D$ has odd dimension $2p+1$ (the closed forms are given) and carries a left-invariant contact form $\theta$, i.e.\ $\theta\wedge(d\theta)^p\neq 0$. In each case $\theta$ may be taken to be the dual of the adjoint highest root $\theta_{\mathrm{ad}}$; a form supported on a $D$-degree-one root fails. The last row is a control: the fork node of $D_5$ also gives odd dimension but no contact form. The value of $\theta\wedge(d\theta)^p$ is basis-dependent (it is the volume form of the chosen ordering of root vectors), so only non-vanishing is meaningful.}
+\label{tab:contact}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Type & black nodes $D$ & $\dim\mathfrak{n}^-_D=2p+1$ & closed form & contact & $\dim\mathfrak{z}(\mathfrak{n}^-_D)$ \\
+\midrule
+$A_3$ & $\{1,3\}$ & $5$ & $2n-1$ & yes & $1$ \\
+$A_4$ & $\{1,4\}$ & $7$ & $2n-1$ & yes & $1$ \\
+$A_5$ & $\{1,5\}$ & $9$ & $2n-1$ & yes & $1$ \\
+$B_3$ & $\{2\}$ & $7$ & $4n-5$ & yes & $1$ \\
+$B_4$ & $\{2\}$ & $11$ & $4n-5$ & yes & $1$ \\
+$B_5$ & $\{2\}$ & $15$ & $4n-5$ & yes & $1$ \\
+$C_3$ & $\{1\}$ & $5$ & $2n-1$ & yes & $1$ \\
+$C_4$ & $\{1\}$ & $7$ & $2n-1$ & yes & $1$ \\
+$C_5$ & $\{1\}$ & $9$ & $2n-1$ & yes & $1$ \\
+$D_4$ & $\{2\}$ & $9$ & $4n-7$ & yes & $1$ \\
+$D_5$ & $\{2\}$ & $13$ & $4n-7$ & yes & $1$ \\
+$D_6$ & $\{2\}$ & $17$ & $4n-7$ & yes & $1$ \\
+$D_7$ & $\{2\}$ & $21$ & $4n-7$ & yes & $1$ \\
+\midrule
+$D_5$ & $\{3\}$ (fork) & $15$ & --- & \textbf{no} & $3$ \\
+\bottomrule
+\end{tabular}
+\end{table}}

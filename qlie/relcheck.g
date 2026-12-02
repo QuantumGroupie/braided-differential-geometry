@@ -1,0 +1,11 @@
+type:="A";; rank:=4;; deletion:=[1,4];; LogToFileOn:=false;;
+Read("qlieinduction.g");
+b:=BGens;;
+Print("b1b2-b2b1 = ", b[1]*b[2]-b[2]*b[1], "\n");
+Print("b1b4-b4b1 = ", b[1]*b[4]-b[4]*b[1], "\n");
+Print("b1b3-q b3b1 = ", b[1]*b[3]-_q*b[3]*b[1], "\n");
+Print("b2b4-q b4b2 = ", b[2]*b[4]-_q*b[4]*b[2], "\n");
+Print("b4b6-q b6b4 = ", b[4]*b[6]-_q*b[6]*b[4], "\n");
+Print("relA = ", b[1]*b[6]+_q^(-1)*b[3]*b[4]-b[4]*b[3]-_q^(-1)*b[6]*b[1], "\n");
+Print("relB = ", b[2]*b[5]-b[3]*b[4]+_q^(-1)*b[4]*b[3]-_q^(-1)*b[5]*b[2], "\n");
+Print("b1b6 - q b6b1 = ", b[1]*b[6]-_q*b[6]*b[1], "\n");

@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[leqno]{amsmath}
+\usepackage{amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\input{qca-tables}
+
+\newcommand{\Lie}[1]{\mathfrak{#1}}
+\newcommand{\tensor}{\otimes}
+\newcommand{\dual}[1]{#1^{*}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\iso}{\cong}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\Adj}[2]{\mathrm{Ad}_{#1}(#2)}
+\newcommand{\qbracket}[3]{[#1,#2]_{#3}}
+\newcommand{\dsum}{\oplus}
+\newcommand{\qea}[1]{U_{q}(\Lie{#1})}
+\newcommand{\lgen}{\langle}
+\newcommand{\rgen}{\rangle}
+
+\title{Five cases of the quantum Lie induction construction\\[3pt]
+\large $C_2$ (two deletions), $D_4$, $A_4$ and $C_3$: a uniform summary}
+\author{Prepared by DeepSeek V4.1 Flash (Open Math OS), at the direction of the author of
+\texttt{Prelim-Notes-On-NCDG-Via-Braided-Env-Algs.tex}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{What is summarised, and how to read it}
+
+For a simple Lie algebra $\Lie{g}$ of type $\mathfrak{T}$, a sub-root datum $\mathfrak{J}\subseteq\mathfrak{T}$ (in practice: a set $D$ of deleted Dynkin nodes, with $J$ the complement) and a parameter $q$ which is not a root of unity, the construction produces a graded braided Hopf algebra $B=\bigoplus_{n\geq 0}B_n$ with $B_0=k$ and $B$ generated in degree one. Writing $B_1$ for the first graded component, each of the five cases below is described by the same four items:
+\begin{enumerate}[label=(\roman*)]
+\item the adjoint action of $U_{q}(\Lie{g}_{J})$ on $B_{1}$, i.e.\ the weights and strings;
+\item the braiding $\Psi$ on $B_{1}\tensor B_{1}$, its block structure and characteristic polynomial;
+\item the decomposition of $B_{1}$ and of $B_{1}\tensor B_{1}$ as a $U_{q}(\Lie{g}_{J})$-module;
+\item the quadratic relations, i.e.\ $\Ker\big(B_{1}\tensor B_{1}\to B_{2}\big)$ and $\dim B_{2}$.
+\end{enumerate}
+Throughout, $\Psi$ is the braided commutativity of $B$, obtained from the script \texttt{qlieinductionbg.g} as \texttt{Braiding} and computed from the coproduct and antipode of $U_{q}(\Lie{g})$. All numbers below were obtained by running that script (GAP 4.14.0, QuaGroup 1.8.4) and reducing the results to exact linear algebra over $\mathbb{Q}(q)$ in SageMath 10.8.
+
+\subsection*{The uniform pattern}
+
+The five cases differ in type, in the deleted set and in the acting subalgebra, but one feature is common to all of them:
+\[ \boxed{\ \Ker\big(B_{1}\tensor B_{1}\to B_{2}\big)=\Ker(1+\Psi)\ } \]
+where $\Ker(1+\Psi)$ is the $(-1)$-eigenspace of the braiding. Equivalently $B_{2}\iso\operatorname{im}(1+\Psi)$ and
+\[ \dim B_{2}=\dim(B_{1}\tensor B_{1})-\mathrm{mult}_{-1}(\Psi). \]
+This was verified as an equality of subspaces of $B_{1}\tensor B_{1}$, with both sides computed independently, in each of the five cases. It implies that the criterion for the absence of quadratic relations is the non-occurrence of the eigenvalue $-1$, not of $+1$; the sentence to that effect in \S\S 3--5 of the notes refers to $+1$ and is corrected by the table below.
+
+\begin{center}
+\begin{tabular}{llrrrrr}
+\toprule
+case & $U_{q}(\Lie{g}_{J})$ & $\dim B_{1}$ & $\dim n^{-}_{D}$ & $\dim(B_{1}^{2})$ & $\dim B_{2}$ & rel.\\
+\midrule
+$C_{2}$, $D=\{2\}$ & $\Lie{sl}_{2}$ & $3$ & $3$ & $9$ & $6$ & $3$\\
+$C_{2}$, $D=\{1\}$ & $\Lie{sl}_{2}$ & $2$ & $3$ & $4$ & $4$ & $0$\\
+$D_{4}$, $D=\{2\}$ & $\Lie{sl}_{2}^{3}$ & $8$ & $9$ & $64$ & $37$ & $27$\\
+$A_{4}$, $D=\{1,4\}$ & $\Lie{sl}_{3}$ & $6$ & $7$ & $36$ & $22$ & $14$\\
+$C_{3}$, $D=\{1\}$ & $\Lie{c}_{2}=\Lie{sp}_{4}$ & $4$ & $5$ & $16$ & $11$ & $5$\\
+$A_{5}$, $D=\{1,5\}$ & $\Lie{sl}_{4}=\Lie{a}_{3}$ & $8$ & $9$ & $64$ & $37$ & $27$\\
+$A_{6}$, $D=\{1,6\}$ & $\Lie{sl}_{5}=\Lie{a}_{4}$ & $10$ & $11$ & $100$ & $56$ & $44$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row the number of relations equals $\mathrm{mult}_{-1}(\Psi)$.
+
+\section{$C_{2}$, $D=\{2\}$ (the irreducible case of \S3)}
+
+$B_{1}$ is three-dimensional, $b_{1}=F_{\alpha_{2}}K_{2}$, $b_{2}=\qbracket{F_{1}}{F_{2}}{q^{2}}K_{1}K_{2}$, $b_{3}=\Adj{F_{1}}{b_{2}}$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Adjoint action.} A single string $b_{1}\xrightarrow{F_{1}}b_{2}\xrightarrow{F_{1}}b_{3}$ under $\Lie{sl}_{2}=\lgen E_{1},F_{1},K_{1}^{\pm1}\rgen$, with $E_{1}$ reversing it and $\Adj{F_{1}}{b_{3}}=\Adj{E_{1}}{b_{1}}=0$.
+\item \emph{Braiding.} On the $9$-dimensional space $B_{1}\tensor B_{1}$, $\Psi$ is diagonalisable with
+\[ \chi_{\Psi}(x)=(x-q^{-4})^{5}(x+1)^{3}(x-q^{2}). \]
+\item \emph{Modules.} $B_{1}$ is the $3$-dimensional irreducible $V(2)$ of $\Lie{sl}_{2}$, and $B_{1}\tensor B_{1}\iso V(4)\dsum V(2)\dsum V(0)$, of dimensions $5+3+1=9$.
+\item \emph{Relations.} $\dim B_{2}=6$, so there are $3$ quadratic relations, spanning $\Ker(1+\Psi)$. Equivalently $B\iso S_{q}(V)$ with $\dim V=3$, whose degree-two part has dimension $6$; this is the identification made in \S3 of the notes.
+\end{enumerate}
+
+\section{$C_{2}$, $D=\{1\}$ (the non-irreducible case of \S3)}
+
+$B_{1}$ is two-dimensional, $c_{1}=F_{\alpha_{1}}K_{1}$, $c_{2}=\qbracket{F_{2}}{F_{1}}{q^{2}}K_{1}K_{2}=\Adj{F_{2}}{c_{1}}$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Adjoint action.} A single string $c_{1}\xrightarrow{F_{2}}c_{2}$ under $\Lie{sl}_{2}=\lgen E_{2},F_{2},K_{2}^{\pm1}\rgen$.
+\item \emph{Braiding.} On $B_{1}\tensor B_{1}$,
+\[ \chi_{\Psi}(x)=(x+q^{2})(x-q^{-2})^{3}. \]
+\item \emph{Modules.} $B_{1}$ is the $2$-dimensional irreducible of $\Lie{sl}_{2}$, and $B_{1}\tensor B_{1}\iso V(2)\dsum V(0)$, of dimensions $3+1=4$.
+\item \emph{Relations.} $\dim B_{2}=4=\dim(B_{1}\tensor B_{1})$, so there are \emph{no} quadratic relations, and $\Psi$ indeed has no eigenvalue $-1$. The algebra generated by $B_{1}$ is free on two generators.
+\end{enumerate}
+
+\section{$D_{4}$, $D=\{2\}$ (the non-cominuscule case of \S5)}
+
+$B_{1}$ is eight-dimensional, with basis $h_{1},\dotsc ,h_{8}$ as in \S5 of the notes. Here $J=\{1,3,4\}$, three isolated nodes, so $\Lie{g}_{J}=\Lie{sl}_{2}^{3}$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Adjoint action.} The three $\Lie{sl}_{2}$'s act by $2$-element strings; $B_{1}$ is the tensor product $2\tensor2\tensor2$ of the three standard $2$-dimensional modules, of dimension $8$.
+\item \emph{Braiding.} On the $64$-dimensional space,
+\[ \chi_{\Psi}(x)=(x+q^{4})(x-q^{2})^{9}(x-q^{-2})^{27}(x+1)^{27}. \]
+\item \emph{Modules.} $B_{1}\tensor B_{1}\iso(2\dsum1)^{\tensor3}$, i.e.
+\[ B_{1}\tensor B_{1}\iso 27\dsum 9\dsum 9\dsum 9\dsum 3\dsum 3\dsum 3\dsum 1, \]
+of total dimension $64$, the eight summands being the eight monomials in the three factors.
+\item \emph{Relations.} $\dim B_{2}=37$, so there are $27$ quadratic relations, equal to $\mathrm{mult}_{-1}(\Psi)=27$ and spanning $\Ker(1+\Psi)$.
+\end{enumerate}
+
+\section{$A_{4}$, $D=\{1,4\}$ (\S6)}
+
+$B_{1}$ is six-dimensional, with $b_{1}=F_{\alpha_{1}}K_{1}$, $b_{2}=F_{\alpha_{4}}K_{4}$, $b_{3}=\qbracket{F_{2}}{F_{1}}{q}K_{1}K_{2}$, $b_{4}=\qbracket{F_{3}}{F_{4}}{q}K_{3}K_{4}$, $b_{5}=\qbracket{F_{3}}{\qbracket{F_{2}}{F_{1}}{q}}{q}K_{1}K_{2}K_{3}$ and $b_{6}=\qbracket{F_{2}}{\qbracket{F_{3}}{F_{4}}{q}}{q}K_{2}K_{3}K_{4}$. Here $J=\{2,3\}$ and $\Lie{g}_{J}=\Lie{sl}_{3}$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Adjoint action.} Two strings of length three, $b_{1}\xrightarrow{F_{2}}b_{3}\xrightarrow{F_{3}}b_{5}$ and $b_{2}\xrightarrow{F_{3}}b_{4}\xrightarrow{F_{2}}b_{6}$, with $E$'s reversing them; $b_{5}$ and $b_{6}$ are annihilated by all of $E_{2},F_{2},E_{3},F_{3}$.
+\item \emph{Braiding.} Block diagonal by total weight: six one-dimensional blocks $[q^{-2}]$, six $2\times2$ $q$-flip blocks, six $2\times2$ \emph{pure flip} blocks, and one $6\times6$ block. Hence
+\[ \chi_{\Psi}(x)=(x-q^{-2})^{12}(x+1)^{14}(x-1)^{8}(x-q^{3})(x+q^{3}). \]
+The pure-flip blocks are those whose root vectors have disjoint supports, so the braiding between the two ``ends'' of the diagram is classical.
+\item \emph{Modules.} $B_{1}\iso V(1,0)\dsum V(0,1)$ and
+\[ B_{1}\tensor B_{1}\iso V(2,0)\dsum V(0,2)\dsum V(1,1)^{\dsum2}\dsum V(1,0)\dsum V(0,1)\dsum V(0,0)^{\dsum2}, \]
+of dimension $6+6+8+8+3+3+1+1=36$, exactly as Clebsch--Gordan predicts for $(V(1,0)\dsum V(0,1))^{\tensor2}$.
+\item \emph{Relations.} $\dim B_{2}=22$, so there are $14$ quadratic relations: $b_{i}b_{j}=q\,b_{j}b_{i}$ for $(i,j)\in\{(1,3),(1,5),(2,4),(2,6),(3,5),(4,6)\}$, $b_{i}b_{j}=b_{j}b_{i}$ for $(i,j)\in\{(1,2),(1,4),(2,3),(4,5),(3,6),(5,6)\}$, and two four-term relations in weight $\alpha_{1}+\alpha_{2}+\alpha_{3}+\alpha_{4}$.
+\end{enumerate}
+
+\section{$C_{3}$, $D=\{1\}$ (\S7)}
+
+The deleted node is the one coloured black in the table of \emph{Contact.Nodes}, namely the node whose fundamental weight occurs in the adjoint highest weight $\theta=2\omega_{1}$ of $C_{n}$. $B_{1}$ is four-dimensional, with $b_{1}=F_{\alpha_{1}}K_{1}$, $b_{2}=F_{\alpha_{1}+\alpha_{2}}K_{1}K_{2}$, $b_{3}=F_{\alpha_{1}+\alpha_{2}+\alpha_{3}}K_{1}K_{2}K_{3}$ and $b_{4}$ of weight $\alpha_{1}+2\alpha_{2}+\alpha_{3}$ (a four-term element). Here $J=\{2,3\}$ and $\Lie{g}_{J}=\Lie{c}_{2}=\Lie{sp}_{4}$, with node $3$ long.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Adjoint action.} A single string of length four, $b_{1}\xrightarrow{F_{2}}b_{2}\xrightarrow{F_{3}}b_{3}\xrightarrow{F_{2}}b_{4}$, with $E_{2},E_{3}$ reversing alternate steps.
+\item \emph{Braiding.} Four one-dimensional blocks $[q^{-2}]$, four $2\times2$ $q$-flip blocks, and one $4\times4$ block on $b_{1}\tensor b_{4},b_{2}\tensor b_{3},b_{3}\tensor b_{2},b_{4}\tensor b_{1}$ with characteristic polynomial $(x+1)(x+q^{4})(x-q^{-2})^{2}$. Hence
+\[ \chi_{\Psi}(x)=(x-q^{-2})^{10}(x+1)^{5}(x+q^{4}). \]
+\item \emph{Modules.} $B_{1}$ is irreducible of dimension $4$, the standard module $V(1,0)$ of $\Lie{c}_{2}$; and
+\[ B_{1}\tensor B_{1}\iso V(2,0)\dsum V(0,1)\dsum V(0,0), \]
+of dimensions $10+5+1=16$, exactly the Clebsch--Gordan decomposition of $4\tensor4$ for $\Lie{sp}_{4}$.
+\item \emph{Relations.} $\dim B_{2}=11$, so there are $5$ quadratic relations: $b_{1}b_{2}=qb_{2}b_{1}$, $b_{1}b_{3}=qb_{3}b_{1}$, $b_{2}b_{4}=qb_{4}b_{2}$, $b_{3}b_{4}=qb_{4}b_{3}$, and the four-term relation $b_{1}b_{4}+q^{-1}b_{2}b_{3}-q\,b_{3}b_{2}-b_{4}b_{1}=0$. Note that all two-term relations carry the same coefficient $q$; there are no commuting pairs, in contrast with $A_{4}$.
+\end{enumerate}
+
+\section{$A_{5}$, $D=\{1,5\}$ (\S8 of the notes)}
+
+The deleted nodes are the two ends of the diagram, the black nodes of $A_5$; $J=\{2,3,4\}$ and $\Lie{g}_{J}=\Lie{sl}_{4}$. $B_{1}$ is eight-dimensional, with an \emph{ascending} family $b_{1},b_{3},b_{5},b_{7}$ of weights $\alpha_{1}$, $\alpha_{1}+\alpha_{2}$, $\alpha_{1}+\alpha_{2}+\alpha_{3}$, $\alpha_{1}+\dots+\alpha_{4}$ and a \emph{descending} family $b_{2},b_{4},b_{6},b_{8}$ of weights $\alpha_{5}$, $\alpha_{4}+\alpha_{5}$, $\alpha_{3}+\alpha_{4}+\alpha_{5}$, $\alpha_{2}+\dots+\alpha_{5}$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Adjoint action.} Two strings of length four, $b_{1}\xrightarrow{F_{2}}b_{3}\xrightarrow{F_{3}}b_{5}\xrightarrow{F_{4}}b_{7}$ and $b_{2}\xrightarrow{F_{4}}b_{4}\xrightarrow{F_{3}}b_{6}\xrightarrow{F_{2}}b_{8}$, with the $E$'s reversing them.
+\item \emph{Braiding.} On $B_{1}\tensor B_{1}$,
+\[ \chi_{\Psi}(x)=(x-q^{4})(x+q^{4})(x-1)^{15}(x-q^{-2})^{20}(x+1)^{27}, \]
+the extreme eigenvalues being $\pm q^{n-1}$ with $n=5$, as in $A_{4}$ where they are $\pm q^{3}$.
+\item \emph{Modules.} $B_{1}\iso V(\omega_{1})\dsum V(\omega_{3})$ and $B_{1}\tensor B_{1}\iso(V\dsum\dual{V})^{\tensor2}$, i.e.
+\[ 10\dsum 10\dsum 15\dsum 15\dsum 6\dsum 6\dsum 1\dsum 1=64, \]
+exactly as Clebsch--Gordan gives for $(V\dsum\dual V)^{\tensor2}$ with $\dim V=4$.
+\item \emph{Relations.} $\dim B_{2}=37$, so $27$ quadratic relations, equal to $\mathrm{mult}_{-1}(\Psi)$ and spanning $\Ker(1+\Psi)$. Within each family the generators $q$-commute; between the families they commute; the remaining three relations have four, four and five terms.
+\end{enumerate}
+
+\section{$A_{6}$, $D=\{1,6\}$}
+
+Ten-dimensional $B_{1}$, again split into ascending and descending families of five: $b_{2k-1}=F_{\alpha_{1}+\dots+\alpha_{k}}K_{1}\cdots K_{k}$ and $b_{2k}=F_{\alpha_{7-k}+\dots+\alpha_{6}}K_{7-k}\cdots K_{6}$. The adjoint action of $U_{q}(\Lie{sl}_{5})$ is two strings of length five. The multiplication map gives $\dim B_{2}=56$ and hence $44$ quadratic relations: $20$ $q$-commutations, $20$ commutations and $4$ longer relations, all four in the highest weight, two with four terms and two with five.
+
+This case was computed to test the counting pattern of the conjecture, and it confirms it. With $m=n-1$ the counts are
+\[ \underbrace{m(m-1)}_{q\text{-commutations}}+\underbrace{m(m-1)}_{\text{commutations}}+\underbrace{(m-1)}_{\text{longer}}=(m-1)(2m+1)\quad\text{relations},\qquad \dim B_{2}=2m^{2}+m+1, \]
+which gives $14,27,44$ and $22,37,56$ for $m=3,4,5$, matching the computed values in all three cases. The same pattern predicts
+\[ \chi_{\Psi}(x)=(x-q^{-2})^{m(m+1)}(x+1)^{2m^{2}-m-1}(x-1)^{m^{2}-1}(x-q^{m})(x+q^{m}), \]
+which reproduces the computed polynomials for $m=3$ ($A_{4}$) and $m=4$ ($A_{5}$). At $n=6$ the polynomial itself was not computed: the braiding run is out of reach of the present implementation and was abandoned, so the $n=6$ case tests the relation count only.
+
+\section{Comparisons}
+
+\begin{itemize}
+\item \emph{Size of the quantum tangent space.} $\dim B_{1}$ equals $3,2,8,6,4$ in the five cases, while the classical nilpotent radical $\Lie{n}^{-}_{D}$ (spanned by the root vectors $F_{\alpha}$ with $\alpha$ of positive $D$-degree) has dimensions $3,3,9,7,5$. The two agree only in the first case; in the other four the quantum tangent space is one dimension smaller. This is the ``mismatch between $\mathbb{T}$ and $B$'' remarked on in \S2 of the notes, and these cases quantify it.
+\item \emph{Hecke property.} Only $C_{2}$, $D=\{2\}$ and $C_{2}$, $D=\{1\}$ have a braiding satisfying a quadratic (Hecke-type) relation. $A_{4}$, $D=\{1,4\}$ has five distinct eigenvalues and $C_{3}$, $D=\{1\}$ has three; so any proof of the Nichols property must not assume Hecke.
+\item \emph{Relations.} The number of quadratic relations equals the multiplicity of the eigenvalue $-1$ in all five cases, and the relation space is $\Ker(1+\Psi)$ in all five.
+\item \emph{Parity.} In the two cases with odd $\dim\Lie{n}^{-}_{D}$ ($A_{4}$: $7$; $C_{3}$: $5$), the classical nilpotent group $N_{K}$ is odd-dimensional and carries an invariant contact structure; see the accompanying note on contact geometry.
+\end{itemize}
+
+
+\section{Dynkin diagrams, black nodes, and the contact cases}
+
+The deleted sets used above are the \emph{black} nodes: those whose fundamental weight occurs in the adjoint highest weight. Table~\ref{tab:blacknodes} records them for all types, and Table~\ref{tab:contact} the contact phenomenon that the classical nilpotent radicals exhibit at these deletions.
+
+\TableCominusculeNodes
+\TableBlackNodes
+\TableContactCases
+
+
+\begin{thebibliography}{9}
+\bibitem[Bou02]{Bourbaki} N.~Bourbaki, \emph{Lie groups and Lie algebras, Chapters 4--6}, Elements of Mathematics, Springer-Verlag, Berlin, 2002.
+\bibitem[TY09]{ThomasYong} H.~Thomas and A.~Yong, \emph{A combinatorial rule for (co)minuscule Schubert calculus}, Adv. Math. \textbf{222} (2009), no.~2, 596--620; arXiv:math/0608276.
+\end{thebibliography}
+
+\end{document}

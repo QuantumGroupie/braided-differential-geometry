@@ -1,0 +1,445 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[leqno]{amsmath}
+\usepackage{amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+
+\newcommand{\Lie}[1]{\mathfrak{#1}}
+\newcommand{\tensor}{\otimes}
+\newcommand{\iso}{\cong}
+\newcommand{\dsum}{\oplus}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\qbracket}[3]{[#1,#2]_{#3}}
+\newcommand{\inv}[1]{#1^{-1}}
+\newcommand{\qua}[1]{U_{q}(\Lie{#1})}
+
+\title{A record of the working session\\[3pt]
+\large computations on braided enveloping algebras, 1 December}
+\author{Reconstructed by DeepSeek V4.1 Flash (Open Math OS), at the direction of the author of
+\texttt{Prelim-Notes-On-NCDG-Via-Braided-Env-Algs.tex}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{What this file is, and what it is not}
+
+This is the printout of the working conversation that was asked for: ``Can you do a printout of this
+chat into a suitable file, in case I want to look back at our conversation?''
+
+One thing has to be said plainly at the start. The platform does not keep the text of the
+conversation, and nothing on the machine holds the individual turns: when a session is compacted or
+resumed, the prose of the exchange is gone and only the files remain. What follows is therefore a
+\emph{reconstruction}, made from three kinds of record:
+
+\begin{enumerate}[label=(\roman*)]
+\item the requests that were recorded \emph{verbatim} at the time --- in Appendix~A of the notes, and
+in the session's own checkpoint summaries. Only these appear below in quotation marks;
+\item the files the session produced, with their modification times, which fix the order of events;
+\item the written deliverables, which record what was concluded and in what terms.
+\end{enumerate}
+
+Everything not in quotation marks is a condensed account of what the assistant did and reported,
+written from those three sources. It is faithful to the substance --- every number below can be
+checked against a named file --- but it is not a transcript of the assistant's prose and should not be
+quoted as one. Where a request is described rather than quoted, it is because its wording is not
+recoverable; the content is not in doubt, since the files answer it directly.
+
+The record runs to the point at which this file was written. Two items were still open then; they are
+listed in the last section rather than being written up as if finished.
+
+\section*{Participants, software, and the shape of the session}
+
+The human participant is the author of the notes under discussion, working on
+\emph{Noncommutative differential calculi via braided enveloping algebras} with R.~\'O Buachalla, and
+on the computations supporting \S8 of his preliminary notes. The assistant is DeepSeek V4.1 Flash
+running on Open Math OS, with a shell on a Linux machine carrying GAP 4.14.0 (with the package
+QuaGroup 1.8.4, installed during the session), SageMath 10.8 and \TeX{} Live.
+
+The session had two sittings on the same day, with a gap of about two hours in the middle, and then a
+third sitting after the context was compacted. In the first the pipeline was built, validated against
+the two published cases, and applied to $A_{4}$; in the second the same was done for $C_{3}$, then
+the contact geometry, then $A_{5}$ and the counting part of $A_{6}$, and finally the attempt at
+Lusztig root vectors; in the third the present record was written.
+
+\begin{center}
+\small
+\begin{longtable}{@{}p{1.5cm}p{10.6cm}p{3.2cm}@{}}
+\toprule
+time & what happened & evidence \\
+\midrule
+\endhead
+14:08 & project opened & \texttt{repo/} \\
+14:11 & the calculation script \texttt{qlieinductionbg.g} supplied & \texttt{attachments/} \\
+14:14 & the notes \texttt{Prelim-Notes-\ldots.tex} supplied & \texttt{attachments/} \\
+14:13--14:17 & QuaGroup installed; the script split into a \texttt{Read}-able form; first runs & \texttt{qlie/run.g}, \texttt{sweep.g}, \texttt{probe.g} \\
+14:15--15:00 & eight agents set to work on an independent census of the script & \texttt{.ultramath/smx4s4lff/} \\
+14:16--14:30 & validation against $C_{2}$, $D=\{2\}$ and $A_{3}$, $D=\{2\}$; first three defects found & \texttt{validate\_c2.g}, \texttt{a3\_braid.g} \\
+14:18--14:43 & $A_{4}$, $D=\{1,4\}$: adjoint action, braiding, relations, module structure & \texttt{a4\_*.g}, \texttt{products*.g} \\
+14:32--14:49 & $D_{4}$ and $A_{5}$ timings and cross-checks & \texttt{d4\_1.g}, \texttt{a5\_1.g} \\
+15:00--16:48 & (pause) & --- \\
+16:48 & \emph{Contact.Nodes} supplied & \texttt{attachments/Contact.Nodes.pdf} \\
+16:48--16:54 & $C_{3}$, $D=\{1\}$, and recomputation of the smaller cases for the summary table & \texttt{c3\_*.g}, \texttt{braid\_*.out} \\
+16:55--17:08 & classical nilpotent radicals: dimensions, centres, contact forms & \texttt{dims.g}, \texttt{contact.py}, \texttt{dn.py} \\
+17:07--17:17 & all $36$ explicit relations verified as identities in $U_{q}$ & \texttt{genverify.py}, \texttt{verify\_all.out} \\
+17:15--17:22 & $D_{5}$: predicted $\dim B_{1}=12$, computed $12$; the fork is not contact & \texttt{d5\_quantum.g}, \texttt{d5contact.py} \\
+17:32--17:46 & $A_{5}$, $D=\{1,5\}$; $A_{6}$ relation count; the report written & \texttt{a5\_15.g}, \texttt{a6\_products.g}, \texttt{qlie-report.tex} \\
+17:44 & $A_{6}$ braiding launched & job \texttt{jmx4zl6mh} \\
+17:49--18:11 & Lusztig root vectors: $T_{i}$ implemented, $A_{3}$ succeeds, $A_{4}$ fails & \texttt{braidaction*.g}, \texttt{root-vectors.tex} \\
+18:06--18:11 & notes updated with \S\S6--8 and the appendices, and rebuilt & \texttt{Prelim-Notes-\ldots.pdf} \\
+18:19--18:21 & resumed after compaction: this record written & \texttt{transcript.tex} \\
+18:23 & $A_{6}$ braiding abandoned on the author's instruction, after $39$ minutes & job stopped \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section{First sitting: the pipeline, and type $A_{4}$}
+
+\subsection*{E1. The opening request}
+
+\emph{Request (verbatim).} ``Can you help me with some calculations via SageMath?''
+
+\emph{Request (verbatim), with \texttt{qlieinductionbg.g} attached.} ``I want you to read the attached
+code and help me do some calculations with it.''
+
+The assistant read the script. It builds, for a simple root system, a rank and a set $D$ of deleted
+Dynkin nodes, the subalgebra $B$ of $U_{q}$ generated by closing $\{-S(F_{d})\}_{d\in D}$ under the
+adjoint action of $E_{j},F_{j}$ for $j\notin D$; the closed generating set is \texttt{BGens}, and the
+script also carries a braided coproduct $\underline{\Delta}$, a braided antipode $\underline{S}$ and a
+braiding $\Psi$. It reported that the script is written for GAP rather than Sage, that QuaGroup was
+not installed, and installed it (version 1.8.4, pure GAP, into \texttt{\textasciitilde/.gap/pkg}).
+
+\emph{Request (verbatim), with the notes attached.} ``I want to do similar calculations as those in
+sections 3, 4 and 5 in this LaTeX file. When you're ready, ask me for the initialisation information.
+I want to interactively walk through the calculations, adding write-up to the LaTeX file as we go.''
+
+The assistant read the notes: \S3 is $C_{2}$, $D=\{2\}$; \S4 is $A_{3}$, $D=\{2\}$; \S5 is $D_{4}$,
+$D=\{2\}$. It then asked for the three parameters the script needs.
+
+\emph{Request (verbatim).} ``I want to do type=A, rank=4, deletion=[1,4]''
+
+\subsection*{E2. Making the script usable, and checking it against the published cases}
+
+Before computing anything new the assistant prepared a version of the script that can be read into a
+live GAP session (the original ends in \texttt{quit;}) and wrote a small linear-algebra layer, because
+GAP has no elimination or coordinate extraction for QuaGroup's coefficient field $\mathbb{Q}(q)$.
+
+It then reproduced the two published cases from scratch. For $C_{2}$, $D=\{2\}$ it obtained
+$b_{1}=F_{4}K_{2}$, $b_{2}=\qbracket{F_{1}}{F_{2}}{q^{2}}K_{1}K_{2}$ and $b_{3}=\Ad_{F_{1}}(b_{2})$,
+the braiding entries $\Psi(b_{1},b_{2})=q^{-2}b_{2}\tensor b_{1}$ and
+$\Psi(b_{2},b_{2})=q^{-2}b_{2}\tensor b_{2}+(q^{-4}-1)b_{3}\tensor b_{1}$, and the primitivity
+checks, all as in \S3. For $A_{3}$, $D=\{2\}$ it reproduced the characteristic polynomial
+$(x-q^{2})(x+1)^{6}(x-q^{-2})^{9}$ of $\Psi$ on the $16$-dimensional space $B_{1}\tensor B_{1}$,
+exactly the claim of \S4. \emph{This validation mattered}: it fixed the conventions in which
+everything later is stated, and it is the reason the later numbers can be trusted.
+
+Three defects in the script surfaced at this stage and were reported: \texttt{MonomialDegree} stops at
+the first $K$-entry and so loses any $E$-part; \texttt{ProjectionOnMonomial} reads only the first
+monomial of a sum and is not additive; and both, with \texttt{IsInB}, raise errors on the zero
+element. None of them fires on elements of $B$, which lies in the $F$--$K$ Borel.
+
+\subsection*{E3. Type $A_{4}$, $D=\{1,4\}$: the computation}
+
+\emph{Request.} The parameters above, then a walk through the same headings as \S\S3--5.
+
+With $J=\{2,3\}$, so that $\Lie{g}_{J}\iso\Lie{sl}_{3}$, the closure terminates in $0.49$\,s and gives
+$|B_{1}|=6$:
+\[
+b_{1}=F_{\alpha_{1}}K_{1},\quad b_{2}=F_{\alpha_{4}}K_{4},\quad
+b_{3}=\qbracket{F_{2}}{F_{1}}{q}K_{1}K_{2},\quad b_{4}=\qbracket{F_{3}}{F_{4}}{q}K_{3}K_{4},
+\]
+\[
+b_{5}=\qbracket{F_{3}}{\qbracket{F_{2}}{F_{1}}{q}}{q}K_{1}K_{2}K_{3},\qquad
+b_{6}=\qbracket{F_{2}}{\qbracket{F_{3}}{F_{4}}{q}}{q}K_{2}K_{3}K_{4},
+\]
+of weights $\alpha_{1}$, $\alpha_{4}$, $\alpha_{1}+\alpha_{2}$, $\alpha_{3}+\alpha_{4}$,
+$\alpha_{1}+\alpha_{2}+\alpha_{3}$, $\alpha_{2}+\alpha_{3}+\alpha_{4}$.
+
+The adjoint action splits $B_{1}$ into two strings of length three,
+$b_{1}\xrightarrow{F_{2}}b_{3}\xrightarrow{F_{3}}b_{5}$ and
+$b_{2}\xrightarrow{F_{3}}b_{4}\xrightarrow{F_{2}}b_{6}$, with $b_{5},b_{6}$ killed by $E_{2},E_{3},
+F_{2},F_{3}$; all six are braided-primitive with $\underline{S}b_{i}=-b_{i}$; the braiding is block
+diagonal by weight (six $[q^{-2}]$, six $q$-flips, six pure flips, one $6\times6$ block) with
+\[
+\chi_{\Psi}(x)=(x-q^{-2})^{12}(x+1)^{14}(x-1)^{8}(x-q^{3})(x+q^{3}),
+\]
+so $\Psi$ is diagonalisable but \emph{not} of Hecke type; $B_{1}\iso V(1,0)\dsum V(0,1)$ and
+$B_{1}\tensor B_{1}\iso V(2,0)\dsum V(0,2)\dsum V(1,1)^{\dsum2}\dsum V(1,0)\dsum V(0,1)\dsum
+V(0,0)^{\dsum2}$, in agreement with Clebsch--Gordan computed independently.
+
+\emph{Request (verbatim).} ``I would like the module structure next, please.''
+
+That was supplied as above, with the eight lowest weight vectors exhibited.
+
+\subsection*{E4. The sign error in \S\S3--5, and the relations}
+
+\emph{Request (verbatim).} ``Yes, do the algebra relations. Also, add a note at the point where you
+started adding to the LaTeX file identifying that what follows was AI-generated, including appropriate
+system details (model etc.). Then create an appendix with the prompts you were given.''
+
+The degree-two computation gives $\dim B_{2}=22$, hence $14$ independent quadratic relations, and
+--- the substantive point ---
+\[
+\Ker\big(B_{1}\tensor B_{1}\to B_{2}\big)=\Ker(1+\Psi),
+\]
+as an equality of subspaces with both sides computed independently. The notes had argued in each
+worked case that ``$1$ is not an eigenvalue, hence $\Ker(\Psi-\id)=0$, hence there are no quadratic
+relations''. The operative eigenvalue is $-1$, not $+1$; under that reading the earlier cases are
+consistent ($C_{2},\{2\}$: $9-3=6$; $A_{3},\{2\}$: $16-6=10$; $D_{4},\{2\}$: $64-27=37$). The
+assistant proposed correcting the sentence, and the author's instruction was to record it as a
+footnote instead.
+
+A provenance note was placed at the head of \S6, recording DeepSeek V4.1 Flash on Open Math OS as
+specified by the author (``You are DeepSeek V4.1 Flash running on Open Math OS. Include this where
+you record the system information I asked for.''), and Appendix~A was created with the prompts.
+
+\emph{Request.} Later, after \S\S6--8 were written:
+``add a footnote in the relevant places in sections 3-5 that says `Further work identified a sign
+error here: see' and add a suitable internal reference'', and
+``fill in any placeholders in sections 3-5 that you can now do, but add a footnote to the subsection
+title to highlight that they were computed with your help.''
+
+Both were done: three footnotes of the stated form, pointing at \S6.1 of the notes (the label \texttt{s:A4:signerror}), and a footnote
+on each completed subsection reading ``The algebra relations in this subsection were computed with AI
+assistance; see the provenance note at the beginning of \S6.''
+
+\section{The verification census}
+
+While the $A_{4}$ work was going on, eight further agents were set to work independently on the script
+itself, each on a registered and distinct line of attack, with the assistant as judge of what they
+submitted. Seven solutions were accepted. What they established, in so far as it bears on the numbers
+above:
+
+\begin{itemize}
+\item the census of $|B_{1}|$ across small types, re-run and confirmed independently of the first
+pipeline (\texttt{qlie-report}, \S6);
+\item the \texttt{IsInB} trap: the script's test is the coideal condition
+$(\id\tensor p)\Delta(x)=x\tensor1$, not membership in $B$, so it returns \texttt{true} for every
+deleted $E_{d}$. Consequently ``$\underline{\Delta}(b)\in B\tensor B$'' is \emph{not} established by
+the script's own test, and a genuine test needs a span computation in each bidegree;
+\item the practical wall: what stops larger types is the preamble, not the closure
+(\texttt{AntipodeMap} takes 328\,ms for $A_{5}$ and $306$\,ms for $D_{4}$; \texttt{ComultiplicationMap}
+takes $11.9$\,s at $F_{4}$ and does not finish; \texttt{QuantizedUEA} alone takes $31.3$\,s at $E_{7}$
+and more than $150$\,s at $E_{8}$), which is why $F_{4}$ and $E_{6}$--$E_{8}$ do not appear in any
+table;
+\item an independent audit of the Cartan matrix, the node numbering and the short/long labelling
+against Bourbaki, which is what licenses the black-node and cominuscule columns of the tables;
+\item a graded-structure probe and a cross-implementation rebuild of $B$ for $D_{4}$ from QuaGroup
+primitives alone, which agreed with the script.
+\end{itemize}
+
+Nothing in the census contradicted the numbers of \S\S1--2 above; two of its findings (the
+\texttt{IsInB} trap and the timing wall) are now recorded as defects \textbf{D4} and in \S6.2 of the
+report.
+
+\section{Second sitting: type $C_{3}$, contact geometry, type $A_{5}$}
+
+\subsection*{E5. \emph{Contact.Nodes}, and type $C_{3}$}
+
+\emph{Request.} The author supplied \texttt{Contact.Nodes.pdf} and asked for the next case in the
+series, namely $C_{3}$ with the black node deleted.
+
+The assistant first checked that QuaGroup's numbering is the Bourbaki one, since \texttt{Contact.Nodes}
+colours node $1$ black for $C_{n}$ and a mirror labelling would silently delete the wrong node. Two
+independent facts settle it: the root lengths computed from the root system are $(1,1,2)$, so node $3$
+is long as in Bourbaki, and $\theta=2\alpha_{1}+2\alpha_{2}+\alpha_{3}$ has
+$(\langle\theta,\alpha_{1}^{\vee}\rangle,\langle\theta,\alpha_{2}^{\vee}\rangle,
+\langle\theta,\alpha_{3}^{\vee}\rangle)=(2,0,0)$, i.e.\ $\theta=2\omega_{1}$. So
+\texttt{deletion:=[1]} is right.
+
+For $C_{3}$, $D=\{1\}$: $|B_{1}|=4$, with $b_{1},b_{2},b_{3}$ the ascending family
+$F_{\alpha_{1}+\dots+\alpha_{k}}K_{1}\dotsm K_{k}$ and $b_{4}$ a four-term element of weight
+$\alpha_{1}+2\alpha_{2}+\alpha_{3}$; $\dim B_{2}=11$, so $5$ relations; and
+\[
+\chi_{\Psi}(x)=(x+q^{4})(x+1)^{5}(x-q^{-2})^{10}.
+\]
+This is \S7 of the notes.
+
+\subsection*{E6. The classical nilpotent radical, and the contact phenomenon}
+
+The assistant then looked at the classical object behind the pattern, the nilpotent radical
+$\Lie{n}^{-}_{D}$, and found that in every classical type and rank examined it has odd dimension and
+carries a left-invariant contact structure with contact form the dual of the adjoint highest root:
+$\dim\Lie{n}^{-}_{D}=2n-1$ for $A_{n}$ with $D=\{1,n\}$ and for $C_{n}$ with $D=\{1\}$;
+$4n-5$ for $B_{n}$ with $D=\{2\}$; $4n-7$ for $D_{n}$ with $D=\{2\}$. Verified in
+$A_{3},A_{4},A_{5}$ ($5,7,9$), $B_{3},B_{4},B_{5}$ ($7,11,15$), $C_{3},C_{4},C_{5}$ ($5,7,9$) and
+$D_{4}$--$D_{7}$ ($9,13,17,21$), with centre of dimension one throughout.
+
+The control case is the one that makes this a statement rather than a coincidence: $D_{5}$ with the
+\emph{fork} $D=\{3\}$ deleted --- not a black node --- has dimension $15$, centre of dimension $3$, and
+is \emph{not} contact ($0$ of $5$ random forms). So the phenomenon tracks the black nodes, not the
+rank.
+
+\emph{The question this raised.} $\dim B_{1}=\dim\Lie{n}^{-}_{D}-1$ in all six cases where both were
+known ($2/3$, $4/5$, $8/9$, $6/7$, $12/13$, $8/9$). The assistant conjectured that the missing
+direction is the Reeb direction, and then sharpened it: since in a contact nilpotent algebra the Reeb
+field spans the centre, $d\theta$ descends to
+$\Lie{n}^{-}_{D}/\langle R\rangle\iso B_{1}$ and becomes a \emph{symplectic} form there. So the
+quantum question is a $\Psi$-compatible symplectic form on $B_{1}$, not a contact form on $B$. This
+reframing is written up in \texttt{contact-geometry.tex}, with four questions; the evidence for the
+identification of weights is clean for $A_{4},A_{5},A_{6}$ and was flagged as \emph{not} settled for
+the non-simply-laced types, where the Cartan-matrix conversion used in the check is wrong.
+
+\subsection*{E7. Prediction and confirmation at $D_{5}$}
+
+The pattern predicted $\dim B_{1}=12$ for $D_{5}$, $D=\{2\}$ --- twice the dimension of the module
+$V(\omega_{1})$ of $\Lie{a}_{3}$, i.e.\ $12=2\cdot6$ --- and the computation gave $12$. The classical
+side was computed as well: $D_{5}$ has $\dim\Lie{n}^{-}_{D}=4n-7=13$, centre $1$, contact. This is the
+one case in the record where a number was written down before it was computed and then confirmed.
+
+\subsection*{E8. Type $A_{5}$, and the conjecture for type $A$}
+
+$A_{5}$, $D=\{1,5\}$: $|B_{1}|=8$ (two strings of four), $\dim B_{2}=37$, $27$ relations, and
+\[
+\chi_{\Psi}(x)=(x-q^{4})(x+q^{4})(x-1)^{15}(x-q^{-2})^{20}(x+1)^{27},
+\]
+again $\Ker\mu=\Ker(1+\Psi)$ with $\mathrm{mult}_{-1}(\Psi)=27$. The relations have the same shape as
+in $A_{4}$: $b_{i}b_{j}=q\,b_{j}b_{i}$ within a family, $b_{i}b_{j}=b_{j}b_{i}$ across families,
+with the remaining few in the highest weight.
+
+With $A_{4}$ and $A_{5}$ in hand the assistant stated Conjecture~8.1 of the notes: for $A_{n}$ with
+$D=\{1,n\}$ and $m=n-1$, an ascending family $b_{2k-1}=F_{\alpha_{1}+\dots+\alpha_{k}}K_{1}\dotsm K_{k}$
+and a descending family $b_{2k}=F_{\alpha_{n+1-k}+\dots+\alpha_{n}}K_{n+1-k}\dotsm K_{n}$;
+$\dim B_{1}=2m$; $B_{1}\iso V(\omega_{1})\dsum V(\omega_{n-2})$ and
+$B_{1}\tensor B_{1}\iso(V\dsum V^{*})^{\tensor2}$; the relation count $(m-1)(2m+1)$ with
+$\dim B_{2}=2m^{2}+m+1$; and the characteristic polynomial
+\[
+\chi_{\Psi}=(x-q^{-2})^{m(m+1)}(x+1)^{2m^{2}-m-1}(x-1)^{m^{2}-1}(x-q^{m})(x+q^{m}).
+\]
+
+Two of its clauses were then tested at $n=6$: $|B_{1}|=10$, $\dim B_{2}=56$, hence $44$ relations
+($20$ $q$-commutations, $20$ commutations, $4$ longer ones all in the highest weight), and the
+predicted multiplicities $30,44,24,1,1$ summing to $100$. The relation count was computed and agreed.
+The braiding run that would test the characteristic polynomial was launched at 17:44, ran for
+$39$ minutes without producing a matrix, and was abandoned at the author's instruction: the
+computation, though finite, is far beyond the present implementation (for comparison the $A_{5}$ solve
+of the same linear system takes $117$\,ms). The characteristic polynomial at $n=6$ therefore remains a
+prediction; see the last section.
+
+\section{Third sitting: the attempt at Lusztig root vectors}
+
+\emph{Request.} ``put the output of this in a separate LaTeX file root-vectors.tex, away from the
+computational parts'', together with: ``Include a very short summary of the definition of Lusztig root
+vectors (I am an expert but I want to see the conventions you are using), with appropriate citations.''
+
+The motive is the natural proof of Conjecture~8.1: if the $2m$ elements $b_{i}$ can be written down
+directly as Lusztig root vectors times the appropriate $K$'s, then the basis, the module structure and
+the commutation pattern follow at once, without running the closure at all --- and the closure
+computation becomes a check rather than the evidence.
+
+What was done, and what happened:
+
+\begin{enumerate}[label=(\arabic*)]
+\item Lusztig's $T_{i}$ were implemented on \emph{words} over the letters $F_{j},E_{j},K_{j}^{\pm1}$,
+extended multiplicatively, and each word evaluated in QuaGroup, so that the $q$-Serre relations are
+applied exactly.
+\item For $A_{3}$ with the reduced word $[1,2,1]$ this works perfectly: the three convex-order root
+vectors come out as single QuaGroup generators, and the diagonal substitution
+$T_{1}(F_{1})=-\inv{K_{1}}E_{1}$ occurs in the last one and cancels correctly. The diagonal
+$K$-convention is thereby settled: $T_{i}(K_{i})=\inv{K_{i}}$.
+\item For $A_{4}$ the correct ten-letter word is $[1,2,1,3,2,1,4,3,2,1]$ (verified to give
+QuaGroup's convex order; the ``row reading'' is not reduced for this pairing and produces
+$-\alpha_{1}$ at the sixth step). With it, the first four root vectors are right and the fifth onwards
+are wrong: uncancelled $K$-factors of the shape $F\cdot[K_{2};1]\cdot E_{1}\cdots$ survive.
+\item The diagnosis is that the error is on the \emph{$E$-side}, in $T_{i}(E_{j})$: in $A_{3}$ the
+$E$'s appear only at the final step and are removed by evaluating in $U_{q}^{-}$, whereas in $A_{4}$
+the $E$'s produced at one step are fed into the next $T_{j}$. A direct test of
+$[T_{i}(E_{j}),T_{i}(F_{j})]=(T_{i}(K_{j})-T_{i}(K_{j})^{-1})/(q-q^{-1})$ found no match over both
+orderings of the divided powers, coefficients $c\in\{q,q^{-1},1\}$ and the five natural targets for
+$T_{i}(K_{j})$.
+\item A separate disappointment, recorded because it is a trap: the naive candidate
+$F_{\gamma}K_{\gamma}$ fails for the \emph{descending} family. For $A_{4}$,
+$b_{4}=[F_{3},F_{4}]_{q}K_{3}K_{4}=(1-q^{2})\mathcal{F}_{6}\mathcal{F}_{10}K_{3}K_{4}-q\mathcal{F}_{9}K_{3}K_{4}$,
+while the candidate $\mathcal{F}_{9}K_{3}K_{4}$ is not even in $B$. The reason is that QuaGroup's
+$\mathcal{F}_{9}$ is normalised as the \emph{reverse} $q$-commutator
+($\mathcal{F}_{10}\mathcal{F}_{6}=q\mathcal{F}_{6}\mathcal{F}_{10}+\mathcal{F}_{9}$), so its monomial
+basis is not the PBW basis of its root vectors. The \emph{ascending} family does match naively, because
+those elements are single terms.
+\item Cost: each $T_{i}$ at most doubles the word length; $A_{4}$ takes 3\,min 15\,s, and $A_{5}$,
+$A_{6}$ are out of reach that way without reducing intermediate words back into the algebra.
+\end{enumerate}
+
+This is written up in \texttt{root-vectors.tex}: conventions with citations, the $A_{3}$ success, the
+$A_{4}$ $E$-side failure, and a list of the five steps a proof would need.
+
+\section{Where things stand}
+
+\subsection*{Established}
+
+The construction and its output are tabulated for nine cases and agree with the two published ones:
+$C_{2}$ (both deletions), $A_{3}$ ($D=\{2\}$ and the paper's $D=\{3\}$), $D_{4}$, $A_{4}$, $C_{3}$,
+$A_{5}$, and the relation count for $A_{6}$. In every case
+$\Ker(B_{1}\tensor B_{1}\to B_{2})=\Ker(1+\Psi)$; $|B_{1}|$ equals the number of positive roots of
+$D$-height one in nineteen cases; $\dim B_{1}=\dim\Lie{n}^{-}_{D}-1$ in the six cases where both are
+known; and all $36$ explicit relations in the four smaller cases were verified as identities in
+$U_{q}$ by a generated script.
+
+\subsection*{Decided, not open: the $A_{6}$ braiding}
+
+\emph{The $A_{6}$ braiding was abandoned at the author's instruction.} It was launched at 17:44 as a
+background job with a 90-minute limit, ran for $39$ minutes at full CPU without producing a matrix,
+and was stopped. The reason is size, not error: $B_{1}\tensor B_{1}$ is 100-dimensional and the
+generators are ten elements of up to twenty terms, so the intermediate tensor monomials are two orders
+of magnitude beyond the $A_{5}$ case, where the same linear-algebra solve takes $117$\,ms. What is lost
+is only the confirmation of the last clause of Conjecture~8.1 at $n=6$ --- the predicted
+$\mathrm{mult}_{-1}(\Psi)=44$ and the multiplicities $30,44,24,1,1$. The relation count at $n=6$
+($44$ relations, $\dim B_{2}=56$) was computed and is unaffected.
+
+The one item left open at that point was the $E$-side of $T_{i}$. Six further agents were set on it,
+and it was settled in the course of the evening. The substance belongs in this record, not only in the
+note it is written up in:
+
+\begin{itemize}
+\item QuaGroup \emph{implements Lusztig's braid action itself}, as \texttt{AutomorphismTalpha(U,i)}.
+Applying it along the convex word $[1,2,1,3,2,1,4,3,2,1]$ reproduces
+\texttt{GeneratorsOfAlgebra(Uq)[}$k$\texttt{]} for all ten roots of $A_{4}$, exactly. So the
+convex-order PBW generators \emph{are} the Lusztig root vectors, and nothing needs to be implemented.
+\item The old failure was a $K$-indexing error, not an $E$-side mystery: the code used
+$T_{i}(K_{j})=K_{j}$, the fundamental-weight convention, against QuaGroup's root-indexed $K_{j}$. The
+correct rule is $T_{i}(K_{j})=K_{j}K_{i}^{-a_{ij}}$, and then $T_{i}(E_{j})=E_{i}E_{j}-q^{-1}E_{j}E_{i}$.
+The weight argument is decisive and needs no computation: an endomorphism fixing $K_{j}$ preserves the
+adjoint $K_{j}$-weight, and the weights of $F_{\alpha_{2}}$ and $F_{\alpha_{1}+\alpha_{2}}$ differ.
+\item The same root vectors come out of a recursion inside $U_{q}^{-}$ with no braid action at all,
+$F_{\beta}=F_{\beta-\alpha_{j}}F_{j}-qF_{j}F_{\beta-\alpha_{j}}$ for $j$ the least index with
+$\beta-\alpha_{j}$ a root, run by height; it reproduces the ten generators exactly.
+\item The two families of $B_{1}$ are adapted to \emph{two different reduced words}: the ascending
+family is the convex word at the left end, the descending family the reversed word at the right end.
+The second is not a scalar multiple of the convex generator of the same weight --- $T_{4}(F_{3})=(1-q^{2})
+\mathcal{F}_{6}\mathcal{F}_{10}-q\mathcal{F}_{9}$ --- because the weight space of $\alpha_{3}+\alpha_{4}$
+in $U_{q}^{-}$ is two-dimensional. So the parenthetical in Conjecture~8.1, ``the reduced expression
+adapted to the family'', is doing real work.
+\end{itemize}
+
+What remains open is the proof for general $n$, which no computation of this kind supplies; and the
+characteristic polynomial at $n=6$, if it is ever wanted, which would need a different method rather
+than a longer run.
+
+\section*{Files produced}
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+file & content \\
+\midrule
+\texttt{Prelim-Notes-\ldots.\{tex,pdf\}} & the author's notes with \S\S6--8 and Appendices A, B added \\
+\texttt{qlie-report.\{tex,pdf\}} & results, validation, defects D1--D9, suggestions S1--S7, theorems T1--T9 \\
+\texttt{five-cases.\{tex,pdf\}} & the summary of the worked cases, now seven of them \\
+\texttt{contact-geometry.\{tex,pdf\}} & the contact phenomenon, Q1--Q4, and the symplectic reframing \\
+\texttt{root-vectors.\{tex,pdf\}} & Lusztig conventions, the $A_{3}$ success, the $A_{4}$ failure \\
+\texttt{qca-tables.tex} & the three tables, \texttt{\textbackslash input} by three documents \\
+\texttt{qlie/} & all GAP and Sage scripts, with \texttt{SETUP.md} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The four PDFs, and this record, are also copied to the top level of the project so that they
+can be found without navigating the \texttt{paper} directory.
+
+\end{document}

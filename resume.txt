@@ -1,0 +1,119 @@
+RESUME HERE - braided enveloping algebras / NCDG project
+Last session: 1 December, ending 19:10.  GAP 4.14.0 + QuaGroup 1.8.4, SageMath 10.8, TeX Live.
+
+-------------------------------------------------------------------------------
+WHERE THINGS ARE
+-------------------------------------------------------------------------------
+Project root (this is what the Files panel shows):
+
+  A4-notes-with-section6.pdf   your notes with sections 6-8 and Appendices A,B added  (60 pp)
+  A4-report.pdf                results, defects D1-D9, suggestions, theorems T1-T9 (10 pp)
+  five-cases.pdf               the summary of the worked cases, seven of them (8 pp)
+  contact-geometry.pdf         the contact phenomenon, Q1-Q4, symplectic reframing (6 pp)
+  root-vectors.pdf             Lusztig root vectors, conventions, worked A4 + D4 (8 pp)
+  transcript.pdf               record of the working session (8 pp)
+  qlie-a4-work.tar.gz          snapshot of paper/ and qlie/ (2.3 MB)
+
+  paper/     the LaTeX sources of the six documents, plus qca-tables.tex (shared tables),
+             biblio.bib and halpha.bst.  transcript.tex is new.
+  qlie/      all GAP and Python scripts.  qlie/SETUP.md is the operational readme:
+             how to run a case, the environment, the conventions that cost time.
+  .ultramath/smx50uh8q/    the verification swarm's records: six members, six
+             accepted solutions, each in its own directory with scripts and logs.
+
+-------------------------------------------------------------------------------
+STATE OF THE WORK
+-------------------------------------------------------------------------------
+The root-vector question that was open last time is CLOSED, and the earlier
+diagnosis was wrong.  Three things are now established by computation:
+
+ 1. QuaGroup implements Lusztig's braid action itself: AutomorphismTalpha(U,i).
+    Applied along the convex word [1,2,1,3,2,1,4,3,2,1] it reproduces
+    GeneratorsOfAlgebra(Uq)[k] exactly for all ten roots of A4.  So the
+    convex-order PBW generators ARE the Lusztig root vectors, and no private
+    implementation of T_i is needed (writing one costs ~15 min to reach k=6).
+
+ 2. The old failure was a K-indexing error, not an E-side mystery.  QuaGroup's
+    K_j are root operators K_{alpha_j}, so T_i(K_j) = K_j*K_i^{-a_ij}, NOT K_j
+    (K_j is the fundamental-weight convention).  Correspondingly
+    T_i(E_j) = E_iE_j - q^{-1} E_jE_i, not with q.
+
+ 3. B_1 has TWO normalisations.  The ascending family is the convex-word root
+    vectors times K-monomials.  The descending family is the reversed-word root
+    vectors, i.e. chains of q-commutators started at the deleted node.  They
+    differ by more than a scalar because the relevant weight space of U_q^- is
+    two-dimensional -- so Conjecture 8.1's "reduced expression adapted to the
+    family" is doing real work, not hedging.
+
+Verified cases: A4 and A5 (all elements, exact), D4 with D={2} (all eight
+elements, exact).  All in root-vectors.pdf sections 4-5, with the scripts in the
+swarm directories.
+
+Open:
+  (a) a proof for general n -- the natural statement is that the ascending
+      family is F_beta K_beta for the convex word at the left end and the
+      descending family for the reversed word at the right end;
+  (b) containment in B and invariance under Ad_{E_j}, Ad_{F_j} for j in J,
+      which is what would make Conjecture 8.1 a theorem;
+  (c) optional: the characteristic polynomial of Psi at A6.  The braiding run
+      was abandoned after 39 minutes (see below); it needs a different method.
+
+-------------------------------------------------------------------------------
+GETTING BACK UP AND RUNNING
+-------------------------------------------------------------------------------
+Nothing needs reinstalling.  Check, from a shell in the project root:
+
+    gap -q                     # then at the prompt:  LoadPackage("quagroup");
+                               # should print true
+
+If QuaGroup is missing, reinstall (pure GAP, no compilation):
+
+    curl -sSL -o /tmp/q.tar.gz https://github.com/gap-packages/quagroup/releases/download/v1.8.4/quagroup-1.8.4.tar.gz
+    mkdir -p ~/.gap/pkg && tar xzf /tmp/q.tar.gz -C ~/.gap/pkg && mv ~/.gap/pkg/quagroup-1.8.4 ~/.gap/pkg/quagroup
+
+Run a case (from inside qlie/):
+
+    type:="A";; rank:=4;; deletion:=[1,4];; LogToFileOn:=false;; Read("qlieinduction.g");
+    Length(BGens);
+
+Rebuild any document (from paper/):
+
+    latexmk -pdf -interaction=nonstopmode root-vectors.tex
+
+The notes need the bibtex chain; latexmk handles it.  All six build with zero
+errors and zero undefined references as left.
+
+-------------------------------------------------------------------------------
+PITFALLS - all of these have cost time at least once
+-------------------------------------------------------------------------------
+* QuaGroup's CartanMatrix is the TRANSPOSE of Bourbaki's, and its K_j is the
+  root operator K_{alpha_j} (it acts by q^{-<lambda,alpha_j^v>}).
+* The simple generator F_i is Gminus[SimpleRoots[i][2]], NOT Gminus[i].
+* IsInB tests the COIDEAL condition, not membership in B: it returns true for
+  every deleted E_d.  Do not use it as a membership test.
+* MonomialDegree truncates at the first K-entry; ProjectionOnMonomial reads only
+  the first monomial of a sum.  Both are wrong off the F-K Borel.
+* The convex order is PositiveRootsList, not PositiveRoots.  For A4 the convex
+  word is [1,2,1,3,2,1,4,3,2,1]; the "row reading" is not reduced for this
+  pairing and gives a negative root at step 6.
+* The q-commutator recursion for root vectors is NOT independent of which
+  simple root you subtract: the new generator goes on the right, and the
+  subtracted index is the least admissible one.
+* Do not "compare with the convex generator of the same weight" when checking
+  the descending family: that vector is a different vector (the weight space is
+  2-dimensional).  Compare with the chain from the deleted node.
+
+DO NOT RE-ATTEMPT
+* The A6 braiding run: 39 minutes at full CPU, no matrix.  A5 takes 117 ms for
+  the same solve; A6 is two orders of magnitude beyond.  The relation count at
+  A6 is fine (dim B_2 = 56, 44 relations); only chi_Psi is unavailable.
+* Implementing T_i by hand on words.  AutomorphismTalpha exists.
+
+-------------------------------------------------------------------------------
+IF YOU WANT AN AI SESSION TO PICK THIS UP
+-------------------------------------------------------------------------------
+Point it at this file and at qlie/SETUP.md, then at paper/root-vectors.pdf for
+the conventions and the two worked examples.  The swarm's accepted reports and
+scripts are under .ultramath/smx50uh8q/ (m1 D4, m2 harness/C3, m3 A5,
+m4 dictionary, m5 recursion, m6 third construction) - each directory has its own
+solution.md or NOTES.md plus logs.

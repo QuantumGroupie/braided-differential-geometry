@@ -1,0 +1,6 @@
+[ "autpgrp", "alnuth", "atlasrep", "crisp", "ctbllib", "factint", "fga", 
+  "gapdoc", "irredsol", "laguna", "polenta", "polycyclic", "primgrp", 
+  "radiroot", "resclasses", "smallgrp", "sophus", "tomlib", "transgrp", 
+Syntax error: ; expected in stream:1
+Print(RecNames(GAPInfo.PackagesInfo)),"\n";
+                                     ^

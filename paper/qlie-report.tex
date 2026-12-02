@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[leqno]{amsmath}
+\usepackage{amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{mathtools}
+
+\newcommand{\Lie}[1]{\mathfrak{#1}}
+\newcommand{\tensor}{\otimes}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\iso}{\cong}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Adj}[2]{\mathrm{Ad}_{#1}(#2)}
+\newcommand{\qbracket}[3]{[#1,#2]_{#3}}
+\newcommand{\dsum}{\oplus}
+\newcommand{\dual}[1]{#1^{*}}
+\newcommand{\inv}[1]{#1^{-1}}
+\usepackage{booktabs}
+
+\title{Report on an AI-assisted computation in quantum Lie induction\\[2pt]
+\large type $A_{4}$, deletion $\{1,4\}$: results, code defects, and open problems}
+\author{Prepared by DeepSeek V4.1 Flash (Open Math OS), at the direction of the author of
+\texttt{Prelim-Notes-On-NCDG-Via-Braided-Env-Algs.tex}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report accompanies the new Section~6 of the notes \emph{Noncommutative differential calculi via braided enveloping algebras}. It records what was computed for type $A_{4}$ with deletion $D=\{1,4\}$, and for type $C_{3}$ with deletion $D=\{1\}$, how the computation was validated, the defects found in the GAP script \texttt{qlieinductionbg.g} (and why they do not affect the numbers reported), suggestions for improving the code and the workflow, and a list of candidate theorems suggested by the results.
+\end{abstract}
+
+\tableofcontents
+
+\section{What was computed}
+
+\subsection{The case}
+Type $A_{4}$, rank $4$, deletion $D=\{1,4\}$, so $J=\{2,3\}$ and $\Lie{g}_{J}\iso\Lie{sl}_{3}$; corank $2$. The closure of $\{-S(F_{d})\}_{d\in D}$ under the quantum adjoint action of $E_{j},F_{j}$ ($j\in J$) terminates after $0.49$\,s and yields $|B_{1}|=6$. Writing $b_{i}=\texttt{BGens[i]}$,
+\begin{align*}
+b_{1}&=F_{\alpha_{1}}K_{1}, & b_{2}&=F_{\alpha_{4}}K_{4}, & b_{3}&=\qbracket{F_{2}}{F_{1}}{q}K_{1}K_{2},\\
+b_{4}&=\qbracket{F_{3}}{F_{4}}{q}K_{3}K_{4}, & b_{5}&=\qbracket{F_{3}}{\qbracket{F_{2}}{F_{1}}{q}}{q}K_{1}K_{2}K_{3}, & b_{6}&=\qbracket{F_{2}}{\qbracket{F_{3}}{F_{4}}{q}}{q}K_{2}K_{3}K_{4},
+\end{align*}
+of weights $\alpha_{1},\alpha_{4},\alpha_{1}+\alpha_{2},\alpha_{3}+\alpha_{4},\alpha_{1}+\alpha_{2}+\alpha_{3},\alpha_{2}+\alpha_{3}+\alpha_{4}$.
+
+\subsection{Results obtained}
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Adjoint action.} $B_{1}$ splits into two strings of length three, $b_{1}\xrightarrow{F_{2}}b_{3}\xrightarrow{F_{3}}b_{5}$ and $b_{2}\xrightarrow{F_{3}}b_{4}\xrightarrow{F_{2}}b_{6}$, with $b_{5},b_{6}$ annihilated by $E_{2},E_{3},F_{2},F_{3}$. All six generators are braided-primitive with $\underline{S}b_{i}=-b_{i}$.
+\item \textbf{Braiding.} $\Psi$ is block diagonal by total weight: six $1$-dimensional blocks $[q^{-2}]$, six $2\times2$ ``$q$-flip'' blocks, six $2\times2$ \emph{pure flip} blocks, and one $6\times6$ block. Characteristic polynomial
+\[ \chi_{\Psi}(x)=(x-q^{-2})^{12}(x+1)^{14}(x-1)^{8}(x-q^{3})(x+q^{3}), \]
+and $\Psi$ is diagonalisable. Unlike the cases of \S\S3--5, $\Psi$ is not of Hecke type (five distinct eigenvalues), and $1$ is an eigenvalue.
+\item \textbf{Module structure.} $B_{1}\iso V(1,0)\oplus V(0,1)$ as a $U_{q}(\Lie{sl}_{3})$-module, and
+\[ B_{1}\tensor B_{1}\iso V(2,0)\oplus V(0,2)\oplus V(1,1)^{\oplus2}\oplus V(1,0)\oplus V(0,1)\oplus V(0,0)^{\oplus2}, \]
+of dimension $36=6+6+8+8+3+3+1+1$. This is exactly what Clebsch--Gordan predicts for $(V(1,0)\oplus V(0,1))^{\otimes2}$, computed independently; the eight lowest weight vectors are exhibited in \S6 of the notes. The action matrices satisfy both $q$-Serre relations and $[E_{i},F_{i}]=(K_{i}-K_{i}^{-1})/(q-q^{-1})$.
+\item \textbf{Quadratic relations.} $\dim B_{2}=22$, so there are $14$ independent quadratic relations, and
+\[ \Ker\big(B_{1}\tensor B_{1}\to B_{2}\big)=\Ker(1+\Psi), \]
+an equality of subspaces of $B_{1}\tensor B_{1}$ verified by two independent computations. Equivalently $B_{2}\iso\im(1+\Psi)$, and $\dim\Ker(1+\Psi)$ is the multiplicity of the eigenvalue $-1$. A basis: the twelve two-term relations $b_{i}b_{j}=q\,b_{j}b_{i}$ for $(i,j)\in\{(1,3),(1,5),(2,4),(2,6),(3,5),(4,6)\}$, $b_{i}b_{j}=b_{j}b_{i}$ for $(i,j)\in\{(1,2),(1,4),(2,3),(4,5),(3,6),(5,6)\}$, and two four-term relations in weight $\alpha_{1}+\alpha_{2}+\alpha_{3}+\alpha_{4}$.
+\end{enumerate}
+
+\subsection{An apparent sign error in \S\S3--5}
+The notes argue, in each worked case, that ``$1$ is not an eigenvalue of $\Psi$, hence $\Ker(\Psi-\id)=0$, hence $B$ has no quadratic relations''. The computation above shows that the relevant eigenvalue is $-1$, not $+1$: the relations are $\Ker(1+\Psi)$. Under the corrected reading the earlier cases are consistent:
+\begin{center}
+\begin{tabular}{lccc}
+case & $\dim(B_{1}\tensor B_{1})$ & $\dim B_{2}$ (computed) & $\mathrm{mult}_{-1}(\Psi)$\\\hline
+$C_{2}$, $D=\{2\}$ & $9$ & $6$ & $3$\\
+$C_{2}$, $D=\{1\}$ & $4$ & $4$ & $0$\\
+$D_{4}$, $D=\{2\}$ & $64$ & $37$ & $27$\\
+$A_{3}$, $D=\{2\}$ & $16$ & $10$ & $6$\\
+$A_{4}$, $D=\{1,4\}$ & $36$ & $22$ & $14$\\
+$C_{3}$, $D=\{1\}$ & $16$ & $11$ & $5$
+\end{tabular}
+\end{center}
+In particular $\dim B_{2}=6$ for $C_{2}$, $D=\{2\}$ is $\dim S_{q}(V)_{2}$ for $\dim V=3$, matching the identification $B\iso S_{q}(V)$ made in \S3 of the notes. I suggest the sentence in \S\S3--5 be corrected to refer to $-1$ (or, equivalently, to $+1$ after replacing $\Psi$ by $-\Psi$ throughout).
+
+\section{How it was validated}
+Before any new computation, the pipeline was checked against the two published cases: $C_{2}$, $D=\{2\}$ reproduced $b_{1}=F_{4}K_{2}$, $b_{2}=\qbracket{F_{1}}{F_{2}}{q^{2}}K_{1}K_{2}$, $b_{3}=\Adj{F_{1}}{b_{2}}$, the braiding entries $\Psi(b_{1},b_{2})=q^{-2}b_{2}\tensor b_{1}$ and $\Psi(b_{2},b_{2})=q^{-2}b_{2}\tensor b_{2}+(q^{-4}-1)b_{3}\tensor b_{1}$, and the primitivity checks; $A_{3}$, $D=\{2\}$ reproduced the characteristic polynomial $(x-q^{2})(x+1)^{6}(x-q^{-2})^{9}$ of $\Psi$ on the $16$-dimensional space, which is exactly the claim of \S4.
+
+Two further internal checks: the multiplication map and the braiding were computed by independent code paths (GAP for the algebra, exact linear algebra over $\Q(q)$ in SageMath for the matrices), and the module decomposition was required to agree with Clebsch--Gordan.
+
+\section{Defects found in \texttt{qlieinductionbg.g}}
+
+The following were found while building the pipeline. None of them affects the numbers in \S1, because none of them fires on elements of $B$; but all of them would silently corrupt a computation that strayed outside the $F$--$K$ Borel.
+
+\begin{enumerate}[label=\textbf{D\arabic*.}]
+\item \textbf{\texttt{MonomialDegree} drops everything after a $K$-entry.} The function truncates the monomial list at the first non-integer entry, so the $E$-part of a monomial is lost: \texttt{MonomialDegree(F2*K1*E1)} returns $-1$ where the correct degree is $0$, and \texttt{MonomialDegree(K1*E1)} returns $0$ where it should be $1$. Degree is therefore not additive on such monomials. It happens to be correct on all elements of $B$, which lie in the $F$--$K$ Borel.
+\item \textbf{\texttt{ProjectionOnMonomial} reads only the first term.} It inspects \texttt{ExtRepOfObj(m)[1]}, so for a sum $x+y$ it projects according to the first monomial only: \texttt{ProjectionOnMonomial(F3+F1)} returns $0$ while \texttt{ProjectionOnMonomial(F3)+ProjectionOnMonomial(F1)} returns $F3$. It is not additive.
+\item \textbf{Errors on \texttt{Zero(Uq)}.} \texttt{MonomialDegree}, \texttt{ProjectionOnMonomial} and \texttt{IsInB} raise uncaught errors on the zero element, because \texttt{ExtRepOfObj(D(0))} is \texttt{[[],0]}.
+\item \textbf{\texttt{IsInB} is not a membership test.} It tests the coideal condition $(id\tensor p)\Delta(x)=x\tensor1$, not $x\in B$; consequently \texttt{IsInB(E1)} returns \texttt{true} even though $E_{1}\notin B$. (Here $B$ lies in the $F$--$K$ Borel, so a positive answer is vacuous for $E$-type elements.) A genuine membership test requires linear algebra against \texttt{BGens}.
+\item \textbf{Sums of tensor elements are not renormalised.} Mathematically equal tensor expressions can have different external representations and compare unequal; \texttt{Image(D,E1)} and \texttt{Tensor(E1,I)+Tensor(K1,E1)} have the same \texttt{ExtRep} yet differ.
+\item \textbf{The closure loop only applies $\mathrm{Ad}(F_{j})$.} The $\mathrm{Ad}(E_{j})$ branch is commented out. In the five cases where both were run the resulting generating sets agree, so it is benign there, but it is untested by the script itself.
+\item \textbf{The deletion check crashes on the empty deletion.} \texttt{while (Maximum(deletion)>rank)} calls \texttt{Maximum} on an empty list (which is \texttt{fail}) for \texttt{deletion:=[]}, and does not check that the entries are positive.
+\item \textbf{The global \texttt{I} is overwritten} by the identity element of $U_{q}$, shadowing GAP's imaginary unit; the script also uses \texttt{X}-like short globals elsewhere which can collide with GAP's own read-only variables.
+\item \textbf{The dual half of the construction is commented out.} \texttt{Bdual}, \texttt{Dbardual}, \texttt{Sbardual}, \texttt{Braidingdual} are defined but never used, the generating-set computation for $B^{\mathrm{dual}}$ is marked ``\texttt{NEEDS FIXING!!}''. As a result the script computes $B$ but not its dual, so the double-bosonisation statement of the paper cannot be checked by it as it stands.
+\end{enumerate}
+
+\section{Suggested improvements to code and workflow}
+
+\begin{enumerate}[label=\textbf{S\arabic*.}]
+\item \textbf{Fix the degree bookkeeping first.} \texttt{MonomialDegree} should scan the \emph{whole} monomial list, not stop at the first $K$-entry; \texttt{ProjectionOnMonomial} should be applied monomial by monomial and summed. Both are two-line changes and would make the functions correct on all of $U_{q}$, not just on $B$.
+\item \textbf{Separate ``projection condition'' from ``membership''.} Rename \texttt{IsInB} to something like \texttt{IsCoidealElement}, and add a genuine membership test via exact linear algebra against \texttt{BGens}. Several conclusions in the literature-style write-ups (``$Dbar(b)\in B\tensor B$'') are not established by the projection test alone: one needs each bidegree component to lie in $B_{p}\tensor B_{q}$, which is a span computation.
+\item \textbf{Add a linear-algebra layer.} GAP has no \texttt{RankMat}/\texttt{SolutionMat} method for \texttt{QuantumField}; a small Gaussian elimination over $\Q(q)$ (some 60 lines; written during this work) unlocks ranks, kernels, membership and coordinates, which are needed for relations, module decompositions and independence proofs.
+\item \textbf{Validate against the published cases on every run.} A regression driver that recomputes the $C_{2}$ and $A_{3}$ results and compares them to the recorded values would have caught \textbf{D1}--\textbf{D3} immediately, and would catch future edits.
+\item \textbf{Time-box the closure.} The closure loop iterates until the generating set stabilises with no bound; on larger rank or large deletion it can run for hours. A step cap with a diagnostic (and a note of which adjoint actions were added at each step) would make failures informative.
+\item \textbf{Normalise after every sum.} Wrap sums of tensor elements in a normalisation call, or work throughout with a canonical form, to avoid \textbf{D5}.
+\item \textbf{Record the software versions in the output.} Logging the GAP and QuaGroup versions alongside each run costs nothing and makes the numbers reproducible years later.
+\end{enumerate}
+
+\section{Ideas for theorems}
+
+\begin{enumerate}[label=\textbf{T\arabic*.}]
+\item \textbf{Quadratic relations are the $(-1)$-eigenspace.} Computationally, $\Ker(B_{1}\tensor B_{1}\to B_{2})=\Ker(1+\Psi)$ in all six cases tested ($C_{2}$ with either single deletion, $D_{4}$, $A_{4}$, $C_{3}$, $A_{5}$), as subspace equalities with both sides computed independently. \emph{Conjecture.} For any sub-root datum $\mathfrak{J}\subseteq\mathfrak{T}$ and any $q$ which is not a root of unity, the degree-two relation space of $B$ is exactly $\Ker(1+\Psi)$, so that $B_{2}\iso\im(1+\Psi)$ and $\dim B_{2}=\dim(B_{1}^{2})-\mathrm{mult}_{-1}(\Psi)$. This would give a proof of quadraticity in degree two and an explicit presentation of $B_{2}$; it also explains the observations in \S\S3--5 once the sign is corrected.
+\item \textbf{When is $\Psi$ the classical flip?} In $A_{4}$, $D=\{1,4\}$ the braiding is the pure flip exactly on the six pairs whose root vectors have disjoint supports, and a $q$-flip otherwise. \emph{Conjecture.} For root vectors $F_{\alpha}K_{\alpha}$, $F_{\beta}K_{\beta}$ of the deleted part, $\Psi$ is the pure flip if and only if $\alpha,\beta$ lie in orthogonal supports of the Dynkin diagram (equivalently the corresponding $q$-commutators of the two strings vanish). This would explain the commuting relations $b_{i}b_{j}=b_{j}b_{i}$ structurally.
+\item \textbf{Dimension of $B_{1}$.} In every case examined, $|B_{1}|$ equals the number of positive roots of $D$-height exactly $1$: compiled over nineteen cases ($A_{2}$ with all three deletions, $A_{3}$ with $D=\{1\},\{2\}$, $A_{4}$ with $D=\{1,4\}$, $A_{5}$ with $D=\{1\}$, $B_{2}$ with $D=\{1\},\{2\}$, $B_{3}$ with $D=\{1\},\{2\},\{3\}$, $C_{2}$ with $D=\{1\},\{2\}$, $C_{3}$ with $D=\{1\}$, $D_{4}$ with $D=\{1\},\{2\}$, $G_{2}$ with $D=\{1\},\{2\}$) the two numbers agree in all nineteen. \emph{Conjecture.} $\dim B_{1}=\#\{\alpha\in\Delta^{+}:\deg_{D}\alpha=1\}$. This would give a closed formula for the index $|\mathfrak{T}\colon\mathfrak{J}|_{q}$ of Definition~4.5 of the notes. (Earlier versions of this report claimed a counterexample at $D_{4}$, $D=\{1\}$; that was a miscount --- the root $[1,2,1,1]$ of $D_{4}$ in simple-root coordinates has coefficient $2$ at the branch node and had been overlooked. The formula holds there too, $6=6$.)
+\item \textbf{Structure of $B_{1}$ as a module.} Here $B_{1}\iso V(1,0)\oplus V(0,1)$, with no quotients; the notes prove in general only that $B_{1}$ is a sum of \emph{quotients} of Weyl modules. \emph{Question.} For which $(\mathfrak{T},\mathfrak{J})$ is $B_{1}$ a direct sum of Weyl modules (i.e.\ no proper quotients appear)? The examples suggest this holds whenever the deleted nodes are pairwise non-adjacent, but $A_{4}$, $D=\{1,4\}$ is the only test so far.
+\item \textbf{Quadraticity of $B$.} Whether the $14$ relations generate the whole relation ideal is not settled by the degree-two computation. \emph{Test.} Compute $B_{3}$ (dimension of the span of all triple products) and compare with the degree-three part of the quadratic algebra defined by the relations of \S1(iv); equality would be strong evidence that $B$ is quadratic, which the notes conjecture in the Nichols setting.
+\item \textbf{Contact geometry of the classical radical.} For $A_{4}$, $D=\{1,4\}$ and $C_{3}$, $D=\{1\}$ the classical nilpotent radical $\Lie{n}^{-}_{D}$ has dimension $7$ respectively $5$ --- both odd --- and both carry a left-invariant contact structure, verified explicitly ($\theta\wedge(d\theta)^{3}=-48\,\mathrm{vol}$ and $\theta\wedge(d\theta)^{2}=512\,\mathrm{vol}$). In both cases the contact form may be taken to be the dual of the \emph{highest} root vector, the unique element of $D$-degree $2$, and a form supported on a degree-one element fails in the $A_{4}$ case. Since $\dim B_{1}=\dim\Lie{n}^{-}_{D}-1$ in exactly these two cases, the natural conjecture is that the missing direction is the Reeb direction; this is written up, with questions, in the accompanying note on contact geometry.
+\item \textbf{Type $A$ at the black nodes.} For $A_n$ with $D=\{1,n\}$ the two worked cases $A_4$ and $A_5$ suggest a complete picture: $B_{1}$ has an \emph{ascending} family $b_{2k-1}=F_{\alpha_{1}+\dots+\alpha_{k}}K_{1}\dotsm K_{k}$ and a \emph{descending} family $b_{2k}=F_{\alpha_{n+1-k}+\dots+\alpha_{n}}K_{n+1-k}\dotsm K_{n}$, $k=1,\dots ,n-1$, so $\dim B_{1}=2n-2=\dim\Lie{n}^{-}_{D}-1$ with $\dim\Lie{n}^{-}_{D}=2n-1$; $B_{1}\iso V(\omega_{1})\dsum V(\omega_{n-2})$ over $U_{q}(\Lie{a}_{n-2})$ and $B_{1}\tensor B_{1}\iso(V\dsum\dual{V})^{\tensor2}$; generators in the same family $q$-commute and those in different families commute, the counts being $m(m-1)$ and $m(m-1)$ with a further $m-1$ longer relations in the highest weight, so that the number of quadratic relations is $(m-1)(2m+1)$ and $\dim B_{2}=2m^{2}+m+1$; and $\Lie{n}^{-}_{D}$ is contact with the dual of the adjoint highest root as contact form. Verified in every point for $n=4,5$, and the counting part for $n=6$ after the conjecture was made ($44$ relations and $\dim B_{2}=56$, both predicted). The natural proof strategy is to construct the $b_{i}$ directly as Lusztig root vectors times the appropriate $K$'s --- which would give the basis, the module structure and the commutation pattern at once, without running the closure --- and to compare with the closure output as a check.
+\item \textbf{Type $D$ at the black node.} Here $\dim\Lie{n}^{-}_{D}=4n-7$ is contact for $4\le n\le 7$ and $\dim B_{1}=4n-8$ for $n=4,5$ ($8$ and $12$), so the same ``$-1$'' pattern holds. A $D$-type conjecture needs two more computations: the module structure of $B_{1}$ for $D_5$, where $J\iso\Lie{a}_{1}\times\Lie{a}_{3}$ (is $B_{1}$ irreducible of dimension $12=2\cdot6$?), and the quadratic relations for $D_5$, to test whether the relation space is still $\Ker(1+\Psi)$ at that rank in this type.
+\item \textbf{$\Psi$ need not be of Hecke type.} In the cases of \S\S3--5 the braiding satisfies a cubic Hecke-like relation with roots $q^{-4},-1,q^{2}$. Here the minimal polynomial has five distinct roots and the braiding is \emph{not} Hecke; nevertheless $B$ appears to be a Nichols algebra. This suggests that the Hecke condition is an artefact of the small examples rather than a general feature, and that any proof of the Nichols property must not rely on it.
+\end{enumerate}
+
+\section{Computational notes: census data and practical limits}
+
+The computations reported here were cross-checked by a set of independent verification runs (a group of eight further AI agents, each instance of \texttt{deepseek/deepseek-v4.1-flash}, working on separate sub-problems). The material below collects what those runs establish about the script itself, as distinct from the mathematics of $B$. Nothing here changes the results of \S1.
+
+\subsection{Census of $|B_{1}|$}
+All values below are $|B_{1}|=\texttt{Length(BGens)}$, i.e.\ the dimension of the first graded component of $B$; each was obtained by running \texttt{qlieinduction.g} with the stated parameters, and the entries for $A_{4}$, $A_{5}$, $B_{2}$, $B_{3}$, $C_{3}$, $D_{4}$, $G_{2}$ were re-run and confirmed independently.
+\begin{center}
+\begin{tabular}{llll}
+type & deletion & $|B_{1}|$ & notes\\\hline
+$A_{2}$ & $\{1\},\{2\},\{1,2\}$ & $2,2,2$ & \\
+$A_{3}$ & $\{1\},\{2\}$ & $3,4$ & \\
+$A_{4}$ & $\{1,4\}$ & $6$ & \S1 of this report; $0.49$\,s\\
+$A_{5}$ & $\{1\}$ & $5$ & all $31$ non-empty deletions terminate, slowest $10.4$\,s\\
+$B_{2}$ & $\{1\},\{2\},\{1,2\}$ & $3,2,2$ & \\
+$B_{3}$ & $\{1\},\{2\},\{3\}$ & $5,6,3$ & \\
+$B_{3}$ & $\{1,2\},\{1,3\},\{2,3\},\{1,2,3\}$ & $4,4,3,3$ & \\
+$C_{2}$ & $\{1\},\{2\}$ & $2,3$ & agrees with \S3 of the notes\\
+$C_{3}$ & $\{1\}$ & $4$ & \\
+$D_{4}$ & $\{1\},\{2\}$ & $6,8$ & $D=\{2\}$ reproduces $h_{1},\dots ,h_{8}$ of \S5\\
+$D_{4}$ & $\{1,2\},\{1,3\},\{1,2,3,4\}$ & $5,6,4$ & \\
+$G_{2}$ & $\{1\},\{2\}$ & $2,4$ & \\
+\end{tabular}
+\end{center}
+Note that $|B_{1}|$ is \emph{not} $\#\{\alpha\in\Delta^{+}:\mathrm{mult}_{\alpha}(D)>0\}$: for $A_{4}$, $D=\{1,4\}$ that count is $7$ against $|B_{1}|=6$, and for $B_{2}$, $D=\{2\}$ it is $3$ against $2$. See \textbf{T3}.
+
+\subsection{Where the script actually stops}
+The limiting factor is the \emph{preamble}, not the closure loop on $B$: \texttt{QuantizedUEA} succeeds quickly for every type tried, but \texttt{ComultiplicationMap} and \texttt{AntipodeMap} do not. Measured on this machine (GAP 4.14.0, QuaGroup 1.8.4):
+\begin{center}
+\begin{tabular}{lrr}
+type & \texttt{AntipodeMap(Uq)} & outcome\\\hline
+$A_{5}$ / $D_{4}$ & $328$ / $306$\,ms & fine\\
+$F_{4}$ & $>88$\,s (killed) & \texttt{ComultiplicationMap} itself takes $11.9$\,s\\
+$E_{6}$ & $>224$\,s (killed) & \\
+$E_{7}$ & -- & \texttt{QuantizedUEA} alone takes $31.3$\,s\\
+$E_{8}$ & -- & \texttt{QuantizedUEA} alone exceeds $150$\,s\\
+\end{tabular}
+\end{center}
+Consequently $F_{4}$ and $E_{6}$--$E_{8}$ are out of reach in this environment, and no failure of those types should be read as mathematical. On the closure side, $B_{4}$, $D=\{1\}$ was killed at $150$\,s after printing seven generators, so rank-$4$ $B$-type is borderline.
+
+The \emph{braiding} computation has its own wall, and it arrives one rank earlier than the closure one. The braiding matrix on $B_{1}\tensor B_{1}$ is obtained by solving a linear system over $\Q(q)$ whose size is driven by the number of monomials in the generators: for $A_{5}$, $D=\{1,5\}$ ($|B_{1}|=8$, $64$-dimensional tensor square) the solve takes $117$\,ms, but for $A_{6}$, $D=\{1,6\}$ ($|B_{1}|=10$, generators of up to twenty terms) a run was stopped after $39$ minutes at full CPU with no matrix produced. So the characteristic polynomial of $\Psi$ at $A_{6}$ is not available by this route; the relation count at $A_{6}$ is, because the multiplication map is far cheaper than the braiding. Anything reading a $\chi_{\Psi}$ at $n\ge6$ in these notes is reading a prediction.
+
+\subsection{Two conventions that must be recorded with any census}
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Convex order is not the root list.} For $B_{2}$, \texttt{PositiveRoots} returns $[\alpha_{1},\alpha_{2},\alpha_{1}+\alpha_{2},\alpha_{1}+2\alpha_{2}]$ while \texttt{PositiveRootsInConvexOrder} returns $[\alpha_{1},\alpha_{1}+\alpha_{2},\alpha_{1}+2\alpha_{2},\alpha_{2}]$. The script indexes root vectors by the convex order (the generator $F_{k}$ is the $k$-th root in that list), so any hand computation that uses \texttt{PositiveRoots} will mislabel generators.
+\item \textbf{Cartan matrix convention.} QuaGroup's \texttt{CartanMatrix} is $C_{ij}=2(\alpha_{i},\alpha_{j})/(\alpha_{j},\alpha_{j})$, the transpose of the more common $2(\alpha_{i},\alpha_{j})/(\alpha_{i},\alpha_{i})$. Hence for $B_{2}$ one gets $\begin{psmallmatrix}2&-2\\-1&2\end{psmallmatrix}$ with node $1$ long, and for $C_{3}$ one gets $\begin{psmallmatrix}2&-1&0\\-1&2&-1\\0&-2&2\end{psmallmatrix}$ with node $3$ long. This pins down the short/long labelling, which is otherwise a standard source of silent errors.
+\end{enumerate}
+
+\subsection{The \texttt{IsInB} trap}
+\texttt{IsInB(x)} tests the coideal condition $(id\tensor p)\Delta(x)=x\tensor1$, not membership in $B$. It returns \texttt{true} for every $E_{d}$ with $d$ deleted, and it is not stable under adding monomials. It follows that the natural-looking test of \texttt{Dbar(b)} $\in B\tensor B$ --- applying \texttt{IsInB} to each tensor factor --- fails for multi-monomial generators in $A_{2}$ with $D=\{2\}$, in $A_{3}$ with $D=\{2\}$ and $D=\{3\}$, in $A_{5}$ with $D=\{3\}$, and in $D_{4}$, and that grouping the factors by bidegree makes those failures disappear without proving anything either. A correct test requires exhibiting each bidegree component as an element of $B_{p}\tensor B_{q}$, i.e.\ a linear-algebra membership computation against the known bases. This is the one place where a naive reading of the script's own diagnostics can produce a false positive.
+
+\subsection{Graded structure for the cases examined}
+For $A$-type single-node deletions the subalgebra generated by \texttt{BGens} appears to be the $q$-polynomial algebra $\C_{q}[b_{1},\dots ,b_{n}]$: the ordered monomials are linearly independent through degree $4$, and the graded dimensions are $2,3,4,5,6$ for $A_{2}$ and $3,6,10,15$ for $A_{3}$. For $B_{2}$, $D=\{1\}$ the Hilbert function agrees with the polynomial one through degree $4$ but the generators are not pairwise $q$-commuting (the pair $(1,3)$ is not proportional). For $C_{3}$, $D=\{1\}$ the dimensions are $4,11,24$ and for $G_{2}$, $D=\{1\}$ they are $2,4,8,13$, both larger than the corresponding polynomial values, so freeness fails there.
+
+\section{Comparison with the published source (arXiv:0706.0455)}
+
+I obtained the \LaTeX{} source of \cite{BraidedEnvAlgs} from the arXiv and compared it with the computations reported above; the source is kept at \texttt{qlie/arxiv/} for reference. The paper is the origin of the construction, so this section records where the computations confirm it, where they sharpen it, and where the present results are new.
+
+\subsection{The worked example of the paper, checked line by line}
+
+The paper's only worked example is $B(A_{3},A_{2},\iota,q)$ with $\iota(j)=j$, that is $A_{3}$ with $D=\{3\}$ and $J=\{1,2\}$. Note that this is \emph{not} the case of \S4 above, which is $A_{3}$ with $D=\{2\}$; the two deletions of $A_{3}$ behave differently (see below). For $D=\{3\}$ the closure gives $|B_{1}|=3$ and, element by element,
+\[ b_{1}=F_{3}K_{3},\qquad b_{2}=\qbracket{F_{2}}{F_{3}}{q}K_{2}K_{3},\qquad b_{3}=\qbracket{F_{1}}{\qbracket{F_{2}}{F_{3}}{q}}{q}K_{1}K_{2}K_{3}, \]
+all three as printed in the paper. Every entry of the paper's adjoint-action table was verified ($\Adj{E_{2}}{b_{2}}=b_{1}$, $\Adj{E_{1}}{b_{3}}=b_{2}$, $\Adj{K_{1}}{b_{1}}=b_{1}$, $\Adj{K_{2}}{b_{1}}=qb_{1}$, $\Adj{K_{1}}{b_{2}}=qb_{2}$, $\Adj{K_{2}}{b_{2}}=\inv{q}b_{2}$, $\Adj{K_{1}}{b_{3}}=\inv{q}b_{3}$, $\Adj{K_{2}}{b_{3}}=b_{3}$), as were all nine braiding formulae $\Psi(b_{i}\tensor b_{j})$ for $1\le i,j\le3$.
+
+One typographical slip: the paper writes $b_{3}=\Adj{F_{2}}{b_{2}}=\qbracket{F_{1}}{\qbracket{F_{2}}{F_{3}}{q}}{q}K_{1}K_{2}K_{3}$. The subscript in $\Adj{F_{2}}$ must be $F_{1}$: that is what the displayed commutator says, it is what the table says ($\Adj{E_{1}}{b_{3}}=b_{2}$), and the computation gives $\Adj{F_{1}}{b_{2}}=b_{3}$ but $\Adj{F_{2}}{b_{2}}\neq b_{3}$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+case & eigenvalue multiplicities of $\Psi$ on $B_{1}\tensor B_{1}$ & $\dim B_{2}$ & relations \\
+\midrule
+$A_{3}$, $D=\{3\}$ (the paper's example) & $(x+1)^{3}(x-q^{-2})^{6}$ & $6$ & $3$ \\
+$A_{3}$, $D=\{2\}$ (\S4 above) & $(x-q^{2})(x+1)^{6}(x-q^{-2})^{9}$ & $10$ & $6$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The relations: an open problem of the paper, answered in degree two}
+
+The concluding remarks of \cite{BraidedEnvAlgs} state that ``an significant outstanding problem is to understand fully the relations in the Nichols algebras we have identified''. In degree two the computations above give a complete answer in every case examined:
+\[ \Ker\big(B_{1}\tensor B_{1}\to B_{2}\big)=\Ker(1+\Psi), \]
+the $(-1)$-eigenspace of the braiding, verified as an equality of subspaces in eight cases ($C_{2}$ with either single deletion, $A_{3}$ with $D=\{2\}$ and with $D=\{3\}$, $D_{4}$, $A_{4}$, $C_{3}$, $A_{5}$). In particular:
+\begin{itemize}
+\item For the paper's example the answer is exactly what the paper states: the three $q$-commutators $\qbracket{b_{i}}{b_{j}}{q}=0$ for $i<j$ \emph{are} the complete set of quadratic relations, i.e.\ $\dim\Ker(1+\Psi)=3$ and $B\iso S_{q}(V)$ with $\dim V=3$.
+\item This is \emph{not} general. For $A_{3}$ with $D=\{2\}$, where $B_{1}$ is four-dimensional, there are six relations, of which one is a genuine commutation $g_{2}g_{3}=g_{3}g_{2}$ and one has three terms; and in $A_{4}$, $A_{5}$, $C_{3}$ and $D_{4}$ there are further longer relations. So the description ``$\qbracket{b_{i}}{b_{j}}{q}=0$ for $i<j$'' is a feature of the small example (where the braiding happens to be Hecke of dimension three) and not of the construction.
+\end{itemize}
+
+\subsection{The index, and a formula for it}
+
+The paper defines the \emph{index} $|\mathfrak{T}\colon\mathfrak{J}|_{q}=\dim B_{1}$ and proves that $B$ is a Nichols algebra when the index is finite, but gives no way to compute it. The computations above suggest (Conjecture \textbf{T3} of this report)
+\[ \dim B_{1}=\#\{\alpha\in\Delta^{+}:\deg_{D}\alpha=1\}, \]
+verified in nineteen cases, and for the black-node deletions of classical type this specialises to closed formulae: $2n-2$ for $A_{n}$ with $D=\{1,n\}$, and $4n-8$ for $D_{n}$ with $D=\{2\}$ (checked at $n=4,5$). This would give the index without running the closure at all.
+
+\subsection{Module structure}
+
+The paper proves that $B_{1}$ is a direct sum of \emph{quotients} of Weyl modules. In every case computed here no proper quotient occurs: $B_{1}$ is $V(1,0)\dsum V(0,1)$ for $A_{4}$, $V(\omega_{1})\dsum V(\omega_{3})$ for $A_{5}$, the standard module for $C_{3}$, and the tensor product of the three standard modules for $D_{4}$. That is consistent with the paper (a Weyl module is a quotient of itself) but strictly stronger, and it raises the question of when quotients actually appear.
+
+\subsection{The braiding need not be Hecke}
+
+The paper notes that in its example $\Psi$ is of Hecke type and deduces that $B$ is a quadratic Koszul algebra. The computations show that this is special to the example: $\Psi$ is Hecke only for $C_{2}$ and for $A_{3}$ with $D=\{3\}$. In $A_{3}$, $D=\{2\}$ the characteristic polynomial acquires a factor $(x-q^{2})$; in $C_{3}$ and $A_{5}$ there are three and five distinct eigenvalues; in $A_{4}$ there are five, including the eigenvalue $1$. So no argument for the Nichols property may assume Hecke, and ``quadratic Koszul'' cannot be the general conclusion.
+
+\subsection{Not in the paper}
+
+Two things computed above have no counterpart in \cite{BraidedEnvAlgs}. First, the classical nilpotent radical $\mathfrak{n}^{-}_{D}$ attached to a black-node deletion is contact, of dimension $2n-1$ for $A_{n}$ and $2n-1$ for $C_{n}$ (see the accompanying note). Second, the systematic structure of $B_{1}$ for $A_{n}$ with $D=\{1,n\}$ --- the ascending and descending families $b_{2k-1}=F_{\alpha_{1}+\dots+\alpha_{k}}K_{1}\dotsm K_{k}$, $b_{2k}=F_{\alpha_{n+1-k}+\dots+\alpha_{n}}K_{n+1-k}\dotsm K_{n}$, with the intra-family $q$-commutation and inter-family commutation --- is not visible in a single example, and suggests the direct construction of $B_{1}$ from Lusztig root vectors described as Conjecture \textbf{T7}.
+
+\section{Open questions and caveats}
+The computations cover one new case in full. The module decomposition and the relation space were verified as subspace equalities by independent code, but the write-up of \S6 has not been refereed. The identification of $B_{1}$ with $V(1,0)\oplus V(0,1)$ and of the summands with the $V(a,b)$ rests on dimensions and Clebsch--Gordan consistency, not on an exhibited highest-weight correspondence for each summand. Whether $B$ is quadratic as an algebra is open (T5).
+
+\section*{Files}
+\begin{itemize}
+\item \texttt{qlie/qlieinduction.g} --- the script with the trailing \texttt{quit;} removed so it can be \texttt{Read} into a session.
+\item \texttt{qlie/linalg.g} --- Gaussian elimination over \texttt{QuantumField} plus coordinate extraction.
+\item \texttt{qlie/a4\_14.g}, \texttt{a4\_step1.g}, \texttt{a4\_adjoint.g}, \texttt{a4\_braid.g}, \texttt{a4\_module.g}, \texttt{products.g} --- the computations for $A_{4}$.
+\item \texttt{qlie/*.py} --- exact linear algebra and eigenanalysis in SageMath.
+\item \texttt{paper/Prelim-Notes-On-NCDG-Via-Braided-Env-Algs.tex} --- the notes with the new \S6 and the appendix.
+\end{itemize}
+
+
+\begin{thebibliography}{9}
+\bibitem[Gra11]{BraidedEnvAlgs} J.~E. Grabowski, \emph{Braided enveloping algebras associated to quantum parabolic subalgebras}, Comm. Algebra \textbf{39} (2011), no.~10, 3491--3514; arXiv:0706.0455.
+\end{thebibliography}
+
+\end{document}

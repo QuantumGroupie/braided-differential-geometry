@@ -1,0 +1,16 @@
+# LaTeX build artefacts. Note: qlie/*.out are GAP transcripts and are kept.
+paper/*.aux
+paper/*.log
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.toc
+paper/*.blg
+paper/*.out
+paper/*.synctex.gz
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store

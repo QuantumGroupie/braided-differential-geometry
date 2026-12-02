@@ -1,0 +1,2 @@
+[ "/workspace/nucleus/work/projects/p-5122bef170b34a4cae4c892dc4528149/.gap/",
+  "/opt/math/lib/gap/", "/opt/math/share/gap/" ]

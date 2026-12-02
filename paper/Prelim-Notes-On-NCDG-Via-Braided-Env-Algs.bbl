@@ -1,0 +1,103 @@
+\begin{thebibliography}{{\'{O}}BS24}
+
+\bibitem[AS02]{AndrSchnPHA}
+Nicol{\'a}s Andruskiewitsch and Hans-J{\"u}rgen Schneider.
+\newblock Pointed {H}opf algebras.
+\newblock In {\em New directions in Hopf algebras}, volume~43 of {\em Math.
+  Sci. Res. Inst. Publ.}, pages 1--68. Cambridge Univ. Press, Cambridge, 2002,
+  math.QA/0110136.
+
+\bibitem[Bou02]{Bourbaki}
+Nicolas Bourbaki.
+\newblock {\em Lie groups and {L}ie algebras. {C}hapters 4--6}.
+\newblock Elements of Mathematics (Berlin). Springer-Verlag, Berlin, 2002.
+\newblock Translated from the 1968 French original by Andrew Pressley.
+
+\bibitem[GAP]{GAP4}
+The GAP~Group.
+\newblock {\em {GAP -- Groups, Algorithms, and Programming, Version 4.4}}.
+\newblock \mbox{\url{http://www.gap-system.org/}}.
+
+\bibitem[GLS08]{GLS-PFV}
+Christof Gei\ss, Bernard Leclerc, and Jan Schr{\"o}er.
+\newblock Partial flag varieties and preprojective algebras.
+\newblock {\em Ann. Inst. Fourier (Grenoble)}, 58(3):825--876, 2008.
+
+\bibitem[GLS11]{GLS-KacMoody}
+Christof Gei{\ss}, Bernard Leclerc, and Jan Schr{\"o}er.
+\newblock Kac-{M}oody groups and cluster algebras.
+\newblock {\em Adv. Math.}, 228(1):329--433, 2011.
+
+\bibitem[GLS12]{GLS-QuantumPFV}
+Christof Gei\ss, Bernard Leclerc, and Jan Schr{\"o}er.
+\newblock Cluster structures on quantum coordinate rings.
+\newblock {\em Selecta Math. (N.S.)}, page 51pp., 2012, 1104.0531.
+\newblock to appear.
+
+\bibitem[Gra05]{LieInduction}
+Jan~E. Grabowski.
+\newblock On {L}ie induction and the exceptional series.
+\newblock {\em J. Algebra Appl.}, 4(6):707--737, 2005, math.QA/0409359.
+
+\bibitem[Gra08]{BraidedKacMoody}
+Jan~E. Grabowski.
+\newblock Braided-{L}ie bialgebras associated to {K}ac--{M}oody algebras.
+\newblock {\em J. Lie Theory}, 18(1):125--140, 2008, 0708.4200.
+
+\bibitem[Gra11]{BraidedEnvAlgs}
+Jan~E. Grabowski.
+\newblock Braided enveloping algebras associated to quantum parabolic
+  subalgebras.
+\newblock {\em Comm. Algebra}, 39(10):3491--3514, 2011, 0706.0455.
+
+\bibitem[GY]{GoodearlYakimovQCA}
+Ken~R. Goodearl and Milen Yakimov.
+\newblock Quantum cluster algebra structures on quantum nilpotent algebras.
+\newblock arXiv:1309.7869, 1309.7869.
+
+\bibitem[Jan96]{Jantzen}
+Jens~Carsten Jantzen.
+\newblock {\em Lectures on quantum groups}, volume~6 of {\em Graduate Studies
+  in Mathematics}.
+\newblock American Mathematical Society, Providence, RI, 1996.
+
+\bibitem[Kac90]{Kac}
+Victor~G. Kac.
+\newblock {\em Infinite-dimensional {L}ie algebras}.
+\newblock Cambridge University Press, Cambridge, third edition, 1990.
+
+\bibitem[Lus93]{LusztigBook}
+George Lusztig.
+\newblock {\em Introduction to quantum groups}, volume 110 of {\em Progress in
+  Mathematics}.
+\newblock Birkh\"auser Boston Inc., Boston, MA, 1993.
+
+\bibitem[Maj93]{MajidBraidedMatrix}
+Shahn Majid.
+\newblock Braided matrix structure of the {S}klyanin algebra and of the quantum
+  {L}orentz group.
+\newblock {\em Comm. Math. Phys.}, 156(3):607--638, 1993, hep-th/9208008.
+
+\bibitem[{\'{O}}BS24]{OBS}
+R{\'e}amonn {\'{O}}~Buachalla and Petr Somberg.
+\newblock Lusztig's {Q}uantum {R}oot {V}ectors and a {D}olbeault {C}omplex for
+  the {A}-{S}eries {F}ull {Q}uantum {F}lag {M}anifolds.
+\newblock 2024, 2312.13493.
+
+\bibitem[Rad85]{Radford}
+David~E. Radford.
+\newblock The structure of {H}opf algebras with a projection.
+\newblock {\em J. Algebra}, 92(2):322--347, 1985.
+
+\bibitem[Rob96]{Robinson}
+Derek J.~S. Robinson.
+\newblock {\em A course in the theory of groups}, volume~80 of {\em Graduate
+  Texts in Mathematics}.
+\newblock Springer-Verlag, New York, second edition, 1996.
+
+\bibitem[TY09]{ThomasYong}
+Hugh Thomas and Alexander Yong.
+\newblock A combinatorial rule for (co)minuscule {S}chubert calculus.
+\newblock {\em Adv. Math.}, 222(2):596--620, 2009, math/0608276.
+
+\end{thebibliography}

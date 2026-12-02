@@ -1,0 +1,10 @@
+type:="A";; rank:=5;; deletion:=[1,5];; LogToFileOn:=false;;
+Read("qlieinduction.g");
+f:=List([1..rank],i->Gminus[SimpleRoots[i][2]]);;
+k:=List([1..rank],i->G0[2*i-1]);;
+b:=BGens;;
+Print("b4 = [F4,F5]_q K4K5 ? ", b[4]=QCommutator(f[4],f[5],_q)*k[4]*k[5], "\n");
+Print("b6 = [F3,b4]_q ? ", b[6]=QCommutator(f[3],QCommutator(f[4],f[5],_q),_q)*k[3]*k[4]*k[5], "\n");
+Print("b8 = [F2,b6]_q ? ", b[8]=QCommutator(f[2],QCommutator(f[3],QCommutator(f[4],f[5],_q),_q),_q)*k[2]*k[3]*k[4]*k[5], "\n");
+Print("b5 = F_{123} K123 ? ", b[5]=Gminus[4]*k[1]*k[2]*k[3], "\n");
+Print("b7 = F_{1234} K1234 ? ", b[7]=Gminus[7]*k[1]*k[2]*k[3]*k[4], "\n");

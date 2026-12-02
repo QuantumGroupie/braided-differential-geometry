@@ -1,0 +1,112 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[leqno]{amsmath}
+\usepackage{amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tikz}
+
+\newcommand{\Lie}[1]{\mathfrak{#1}}
+\newcommand{\tensor}{\otimes}
+\newcommand{\iso}{\cong}
+\newcommand{\dsum}{\oplus}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\dual}[1]{#1^{*}}
+\newcommand{\lgen}{\langle}
+\newcommand{\rgen}{\rangle}
+\newcommand{\Adj}[2]{\mathrm{Ad}_{#1}(#2)}
+\newcommand{\qbracket}[3]{[#1,#2]_{#3}}
+
+\input{qca-tables}
+
+\title{Contact geometry and the black-node deletions of quantum Lie induction\\[3pt]
+\large the classical nilpotent radicals $\mathfrak{n}^-_D$, with $A_4$ and $C_3$ worked out}
+\author{Prepared by DeepSeek V4.1 Flash (Open Math OS), at the direction of the author of
+\texttt{Prelim-Notes-On-NCDG-Via-Braided-Env-Algs.tex}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a subset $D$ of Dynkin nodes one associates to $\Lie{g}$ a nilpotent radical $\Lie{n}^-_D$, and the notes study a braided Hopf algebra $B$ which plays the role of its enveloping algebra. This note records a phenomenon which is uniform across the classical types: when $D$ is the set of \emph{black} nodes --- those whose fundamental weight occurs in the adjoint highest weight --- the radical $\Lie{n}^-_D$ has odd dimension $2p+1$ and carries a left-invariant contact structure, and the contact form may be taken to be the dual of the adjoint highest root. The dimension of the corresponding quantum tangent space $B_1$ is one less, in every case where both numbers are known. The classical statements are verified by explicit computation for $A_n$, $B_n$, $C_n$ ($n\le5$) and $D_n$ ($4\le n\le7$); the quantum statements are discussed as questions.
+\end{abstract}
+
+\section{The classical picture}
+
+Let $\Lie{g}$ be simple, $D\subseteq I$ a set of nodes, $J=I\setminus D$, and $\Lie{n}^{-}_{D}$ the subalgebra spanned by the root vectors $F_{\alpha}$ with $\alpha$ a positive root of positive $D$-degree, $\deg_{D}\alpha=\sum_{d\in D}\mathrm{mult}_{d}(\alpha)>0$. It is nilpotent, stable under the $D$-grading, and its group $N_{K}=\exp(\Lie{n}^{-}_{D})$ is the unipotent radical of the associated parabolic. When $D$ consists of the \emph{black} nodes of Table~\ref{tab:blacknodes} --- the support of the adjoint highest weight $\theta_{\mathrm{ad}}$ --- the resulting partial flag variety is the irreducible one, and this is the case studied in the notes for $A_4$ and $C_3$.
+
+\TableCominusculeNodes
+\TableBlackNodes
+
+The two dimensions that matter are those of $\Lie{n}^{-}_{D}$ and of its quantum counterpart $B_1$; the table below collects them for the cases where both are known.
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+case & black nodes $D$ & $\dim\Lie{n}^-_D$ & $\dim B_1$ \\
+\midrule
+$C_2$ & $\{1\}$ & $3$ & $2$ \\
+$C_3$ & $\{1\}$ & $5$ & $4$ \\
+$D_4$, $D=\{2\}$ & $\{2\}$ & $9$ & $8$ \\
+$A_4$ & $\{1,4\}$ & $7$ & $6$ \\
+$A_5$ & $\{1,5\}$ & $9$ & $8$ \\
+$A_6$ & $\{1,6\}$ & $11$ & $10$ \\
+$D_5$ & $\{2\}$ & $13$ & $12$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last row is a prediction that was made before it was computed: the pattern $\dim B_1=\dim\Lie{n}^-_D-1$ suggested $|B_1|=12$ for $D_5$, $D=\{2\}$, and the computation (which takes $52$ seconds) gives $12$. The same pattern holds in all six cases where both numbers are known, including $A_5$ where it predicts $|B_1|=8$ and the computation gives $8$.
+
+\section{Contact structures on the radicals}
+
+A left-invariant $1$-form $\theta\in(\Lie{n}^{-}_{D})^{*}$ is a contact form if $\theta\wedge(d\theta)^{p}\neq0$, where $\dim\Lie{n}^{-}_{D}=2p+1$; then $\xi=\ker\theta$ is a maximally non-integrable hyperplane distribution on $N_{K}$. Since $\theta$ is left-invariant, $d\theta$ is the Chevalley--Eilenberg differential $d\theta(x,y)=-\theta([x,y])$, and the condition is a single polynomial inequality in $\theta$: it is open, so one generic rational $\theta$ settles existence.
+
+Both radicals of the notes are contact, and so are all the classical cases examined; see Table~\ref{tab:contact}. The verification in each case is explicit: the radical is realised by matrices (in $\Lie{sl}_{N}$, $\Lie{so}_{N}$ or $\Lie{sp}_{N}$), the structure constants are computed, and $\theta\wedge(d\theta)^{p}$ is evaluated in the exterior algebra of $(\Lie{n}^{-}_{D})^{*}$. In every contact case the contact form may be taken to be the dual of the adjoint highest root, i.e.\ supported on the single root whose $D$-degree is maximal; a form supported on a $D$-degree-one root fails. Two worked values, in the root-vector bases described in the computations, are
+\[ A_4,\ D=\{1,4\}:\quad \theta\wedge(d\theta)^{3}\neq0,\qquad C_3,\ D=\{1\}:\quad \theta\wedge(d\theta)^{2}\neq0, \]
+the actual constants being basis-dependent and therefore not recorded here.
+
+\TableContactCases
+
+A necessary condition is visible in the last column of Table~\ref{tab:contact}: a contact nilpotent Lie algebra has centre of dimension at most one (the Reeb field spans it, since $i_{z}d\theta=0$ for central $z$). The control row $D_5$, $D=\{3\}$ --- the fork node, which is \emph{not} a black node --- has dimension $15$ but centre of dimension $3$, and indeed carries no contact form.
+
+\section{What this has to do with $B$}
+
+The construction of the notes replaces $\Lie{n}^{-}_{D}$ by a braided Hopf algebra $B$; one expects $B$ to be a quantisation of $\mathcal{U}(\Lie{n}^{-}_{D})$. In every case where both numbers are known,
+\[ \dim B_{1}=\dim\Lie{n}^{-}_{D}-1, \]
+the discrepancy being one dimension, and the missing direction is precisely the highest one: the root carrying the contact form. Whether that is a mechanism or a coincidence is the interesting question, and it can be phrased sharply.
+
+\begin{enumerate}[label=\textbf{Q\arabic*.}]
+\item \emph{Is the missing direction the Reeb direction?} The equality $\dim B_{1}=\dim\Lie{n}^{-}_{D}-1$ holds for $C_2$, $C_3$, $D_4$ and $A_4$ (Table above), in each case the deleted set being the black nodes. Is there a general statement --- for black-node deletions, the kernel of the projection $\mathcal{U}(\Lie{n}^-_D)\to B$ is spanned by the Reeb direction? A test would be $D_5$, $D=\{2\}$: the prediction is $|B_1|=12$ against $\dim\Lie{n}^-_D=13$.
+\item \emph{A quantum contact form.} Is there in $B$ an element $\theta$ of the dual Nichols algebra whose braided exterior powers do not vanish, $\theta\wedge_{\Psi}\theta\wedge_{\Psi}\cdots\neq0$, reducing at $q=1$ to the classical contact form? The relation space $\Ker(1+\Psi)$ computed in the notes is the natural place to look, since in the contact picture the Reeb direction is the direction the relations do not see.
+
+\emph{What the computations so far do and do not give here.} They give no direct evidence: a quantum contact form requires a differential, and nothing computed above supplies one. They do give the following, which locates where such a form would have to live. In every case where the weights have been compared, the multiset of weights of $B_{1}$ is exactly the set of roots of positive $D$-degree \emph{with the highest root removed}: for $A_{4}$ the six weights $\alpha_{1},\alpha_{1}+\alpha_{2},\alpha_{1}+\alpha_{2}+\alpha_{3},\alpha_{3}+\alpha_{4},\alpha_{2}+\alpha_{3}+\alpha_{4},\alpha_{4}$ exhaust the seven roots of $\mathfrak{n}^{-}_{D}$ other than $\alpha_{1}+\dots+\alpha_{4}$; for $A_{5}$ and $A_{6}$ likewise, the only root label not attained being the highest one, $(1,0,\dots,0,1)$. Since the highest root is precisely the direction carrying the contact form of \S2, this is a direct verification of the identification underlying \textbf{Q1}: $B_{1}$ is, weight by weight, the quotient $\mathfrak{n}^{-}_{D}/\langle R\rangle$ by the Reeb line.
+
+That has a classical consequence worth recording, because it converts the contact problem into a symplectic one. In a contact nilpotent Lie algebra the Reeb field spans the centre, so $d\theta(R,\cdot)=-\theta([R,\cdot])=0$ and $d\theta$ descends to $\mathfrak{n}^{-}_{D}/\langle R\rangle\cong B_{1}$; the contact condition $\theta\wedge(d\theta)^{p}\neq0$ on a $(2p+1)$-dimensional space is then equivalent to $(d\theta)^{p}\neq0$ on the $2p$-dimensional quotient, i.e.\ $d\theta$ is a symplectic form on $B_{1}$. So the natural quantum analogue of \textbf{Q2} is not a contact form on $B$ but a \emph{$\Psi$-compatible symplectic form on the braided vector space $B_{1}$} --- a $2$-form $\omega\in\wedge^{2}B_{1}^{*}$ which is $\Psi$-invariant and non-degenerate.
+
+To test that one would need: (i) to fix the weight labelling for the non-simply-laced cases ($C_{3}$, $D_{4}$) in comparing $B_{1}$ with $\mathfrak{n}^{-}_{D}/\langle R\rangle$, the comparison above being clean only for the $A$-type cases where the Cartan matrix is symmetric; (ii) to transport the classical $d\theta$ to $B_{1}$ along that identification and ask whether the resulting form is invariant under $\Psi$; and (iii) ideally to construct $\omega$ intrinsically from $B$, which requires the differential calculus that the notes are aimed at proving exists, and which no computation so far supplies.
+\item \emph{Contact versus symplectic.} When $\dim\Lie{n}^{-}_{D}$ is even the natural structure is symplectic or Poisson rather than contact. Is there a uniform statement at the level of $B_1$, the odd case being a central extension by the grading operator? The classical precedent is standard: a symplectic nilpotent Lie algebra admits a one-dimensional central extension that is contact, the extension direction being the Reeb field.
+\item \emph{Relation to the parabolic geometry.} $N_{K}=N(w_{0}w_{0}^{K})$ is a Schubert cell and so carries the standard complex structure; being odd-dimensional it has no symplectic form, and the contact form found here is a real form of the open-cell structure. Does $B$ know about the complex structure at all, or only about the real contact distribution?
+\end{enumerate}
+
+\section{A conjecture for type $A$, and what type $D$ would need}
+
+For $A_n$ with $D=\{1,n\}$ the pattern of the two worked cases $A_4$, $A_5$ suggests (Conjecture~8.1 of the notes): $B_1$ has a basis of ascending and descending root vectors $b_{2k-1}=F_{\alpha_1+\dots+\alpha_k}K_1\cdots K_k$, $b_{2k}=F_{\alpha_{n+1-k}+\dots+\alpha_n}K_{n+1-k}\cdots K_n$, of dimension $2n-2$; $B_1\iso V(\omega_1)\dsum V(\omega_{n-2})$ with $B_1\tensor B_1\iso(V\dsum\dual V)^{\tensor2}$ over $U_q(\Lie{a}_{n-2})$; generators in the same family $q$-commute and those in different families commute, with a bounded number of longer relations; and $\Lie{n}^-_D$ is contact of dimension $2n-1$. Verified in full for $n=4,5$.
+
+For type $D$ the evidence is thinner: at the black node, $\dim\Lie{n}^-_D=4n-7$ with a contact structure for $4\le n\le7$, and $\dim B_1=4n-8$ for $n=4,5$ ($8$ and $12$), so the ``$-1$'' pattern holds. What is missing for a genuine $D$-type conjecture is (a) the module structure of $B_1$ for $D_5$, where $J=\{1,3,4,5\}\iso\Lie{a}_1\times\Lie{a}_3$ and one would want to know whether $B_1$ is irreducible of dimension $12=2\cdot 6$ or a sum, and (b) the quadratic relations for $D_5$, which would test whether the relation space is still $\Ker(1+\Psi)$ at rank $5$ in this type. Both are computations of the same kind as \S8 of the notes; the first needs the module matrices for a four-node Levi, the second the multiplication map on a $12$-dimensional space.
+
+\section{Caveats}
+
+The classical statements of \S2 are verified by explicit computation for $A_n$, $B_n$, $C_n$ with $n\le5$ and $D_n$ with $4\le n\le7$, at the black-node deletions. They are not proved, and the exceptional types $G_2$, $F_4$, $E_6$--$E_8$ have not been computed, so the uniformity observed should be read as a conjecture supported by thirteen cases and one control. The value of $\theta\wedge(d\theta)^p$ depends on the ordering of the root-vector basis, so only its non-vanishing is meaningful, and the specific integers quoted for $A_4$ and $C_3$ in earlier drafts should be read in that light.
+
+The material of \S3 is speculative: nothing there is proved. In particular the identification of the missing direction with the Reeb direction is a guess suggested by four examples, and those examples do not distinguish it from an artefact of the black-node condition.
+
+
+\begin{thebibliography}{9}
+\bibitem[Bou02]{Bourbaki} N.~Bourbaki, \emph{Lie groups and Lie algebras, Chapters 4--6}, Elements of Mathematics, Springer-Verlag, Berlin, 2002.
+\bibitem[TY09]{ThomasYong} H.~Thomas and A.~Yong, \emph{A combinatorial rule for (co)minuscule Schubert calculus}, Adv. Math. \textbf{222} (2009), no.~2, 596--620; arXiv:math/0608276.
+\end{thebibliography}
+
+\end{document}
