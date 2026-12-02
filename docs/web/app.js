@@ -154,6 +154,22 @@ function tableRows(entry) {
   if (entry.summand_dims && entry.summand_dims.length) {
     rows.push(['tensor-square summands', '[' + entry.summand_dims.join(', ') + ']']);
   }
+  if (entry.dual) {
+    var d = entry.dual;
+    var nich = Object.keys(d.nichols)
+      .sort(function (a, b) { return parseInt(a, 10) - parseInt(b, 10); })
+      .map(function (n) {
+        var r = d.nichols[n];
+        return 'n=' + n + ': ' + r[0] + '/' + r[1];
+      }).join(', ');
+    rows.push(['graded dual B<sup>*</sup>',
+      'dim B<sup>*</sup><sub>n</sub> = dim B<sub>n</sub> for n &le; ' + d.N +
+      '; (B<sup>*</sup><sub>1</sub>)<sup>n</sup> &rarr; B<sup>*</sup><sub>n</sub> ranks ' + nich]);
+    var okStar = Object.keys(d.axioms_Bstar).every(function (k) { return d.axioms_Bstar[k]; });
+    var okB = Object.keys(d.axioms_B).every(function (k) { return d.axioms_B[k]; });
+    rows.push(['dual axioms', (okB && okStar ? 'all eight braided-Hopf axioms hold for B and for B<sup>*</sup>'
+      : 'some axiom fails: see the recorded data')]);
+  }
   if (entry.degree_dims && Object.keys(entry.degree_dims).length) {
     var parts = Object.keys(entry.degree_dims).sort().map(function (d) {
       return 'B<sub>' + d + '</sub> = ' + entry.degree_dims[d];
