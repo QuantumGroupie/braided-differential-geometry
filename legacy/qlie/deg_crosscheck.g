@@ -62,8 +62,8 @@ Deg := function(ty, rk, del, d)
         "  monomials = ", Length(prods), "  dim B", d, " = ", rk3,
         "  (relations = ", n^d - rk3, ")\n");
 end;
-Deg("C",2,[2],3); Deg("C",2,[2],4);
-Deg("C",2,[1],3); Deg("C",2,[1],4);
-Deg("G",2,[1],3); Deg("G",2,[1],4);
-Deg("A",3,[2],3); Deg("A",3,[2],4);
+Deg("C",2,[2],3); Deg("C",2,[2],4); Deg("C",2,[2],5);
+Deg("C",2,[1],3); Deg("C",2,[1],4); Deg("C",2,[1],5);
+Deg("G",2,[1],3); Deg("G",2,[1],4); Deg("G",2,[1],5);
+Deg("A",3,[2],3); Deg("A",3,[2],4); Deg("A",3,[2],5);
 QUIT;

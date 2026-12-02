@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Braided parabolics — case explorer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Braided parabolics — case explorer</h1>
+  <p class="sub">Choose a type and rank, then click the nodes of the Dynkin diagram to delete them.
+  Data already computed for a case is shown immediately; any other case can be computed in your
+  browser.</p>
+</header>
+
+<section class="controls">
+  <label>type <select id="family"></select></label>
+  <label>rank <select id="rank"></select></label>
+  <span class="key" id="key"></span>
+  <button id="reset" class="link">reset to the black nodes</button>
+</section>
+
+<section class="diagram">
+  <svg id="dynkin" viewBox="0 0 640 190" role="img"
+       aria-label="Dynkin diagram; click a node to delete it"></svg>
+  <p class="hint">Filled nodes are deleted. The default for each type is the set of
+  <em>black</em> nodes used in the papers.</p>
+</section>
+
+<section id="result" class="result" aria-live="polite"></section>
+
+<section class="actions">
+  <button id="compute">Compute this case in the browser</button>
+  <button id="download" disabled>Download result as JSON</button>
+  <span id="status" class="status"></span>
+</section>
+
+<section class="howto">
+  <h2>Adding a computed case to the repository</h2>
+  <p>The page runs entirely in your browser, so it cannot write to the repository itself. When you
+  compute a case that is not in the table, download the JSON and merge it:</p>
+  <pre><code>cd braided-parabolics
+python3 bp.py merge ~/Downloads/A3-1.json     # verifies locally, then stores it
+git add -A &amp;&amp; git commit -m "add case A3-1" &amp;&amp; git push</code></pre>
+  <p><code>bp.py merge</code> recomputes the case locally before storing it, so what enters the
+  repository is checked, not whatever the browser happened to produce; it tells you if the two
+  disagree.</p>
+</section>
+
+<section class="about">
+  <h2>What the numbers are</h2>
+  <dl>
+    <dt>dim B<sub>1</sub></dt><dd>dimension of the degree-one part of the braided Hopf algebra
+    <em>B</em>; equals the number of positive roots of deletion-degree one</dd>
+    <dt>weights</dt><dd>the weight of each basis element, in simple-root coordinates</dd>
+    <dt>braiding spectrum</dt><dd>eigenvalues of &Psi; on B<sub>1</sub>&otimes;B<sub>1</sub> and
+    their multiplicities</dd>
+    <dt>quadratic relations</dt><dd>the dimension of ker(B<sub>1</sub>&otimes;B<sub>1</sub> &rarr;
+    B<sub>2</sub>), computed from the products and not from the braiding</dd>
+    <dt>dim B<sub>2</sub>, B<sub>3</sub>, ...</dt><dd>dimensions of the higher graded pieces, where
+    they have been computed</dd>
+  </dl>
+  <p>Two identities worth checking by eye: the multiplicities in the spectrum must add up to
+  (dim B<sub>1</sub>)<sup>2</sup>, and the number of quadratic relations must equal the multiplicity
+  of the eigenvalue &minus;1.</p>
+</section>
+
+<footer>
+  <p>Engine: <span id="engine">unknown</span>. Source and papers:
+  <a href="https://github.com/QuantumGroupie/braided-differential-geometry">the repository</a>.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

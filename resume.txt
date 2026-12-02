@@ -9,6 +9,7 @@ Project root (this is what the Files panel shows):
   README.md                  what the project is and where everything is
   resume.txt                 this file
   docs/student-guide.pdf     how to use the package, for someone new to all of this
+  docs/web/                  the case explorer (static page; see README on GitHub Pages)
 
   braided-parabolics/        THE ENGINE: quantum shuffle model, Python + sympy or Sage
     bp.py                    command line: list / case / check / golden / verify

@@ -27,6 +27,7 @@ A full guide for a new user is `docs/student-guide.pdf` (source `docs/student-gu
 | `braided-parabolics/` | **the engine.** A quantum-shuffle model of the negative quantum Borel and its parabolic coinvariants, exact over ℚ(q). `bp.py` is the command line, `checks.py` the structural checks, `test_parabolics.py` the test suite, `reproduce.py` the LaTeX-table generator |
 | `cases/golden.json` | reference output for the twelve named cases; `bp.py verify` checks against it |
 | `paper/` | the LaTeX sources and PDFs of the six documents: the notes (with §§6–8 and the appendices), the computation report, the summary of the worked cases, the contact-geometry note, the note on Lusztig root vectors, and the session transcript |
+| `docs/web/` | **the case explorer**: a static page where you pick a type and rank, click the Dynkin nodes to delete, and see every computed invariant. Cases not yet computed can be run in the browser (Pyodide), and the result downloaded and merged with `bp.py merge` |
 | `docs/student-guide.pdf` | how to use the package, for someone new to Sage, Python and non-interactive work; Windows and Linux |
 | `legacy/` | the earlier GAP + QuaGroup implementation, archived, and still used as an independent check: see `legacy/README.md` and `cases/degree34-crosscheck.txt` |
 | `refs/arxiv-0706.0455/` | the LaTeX source of the paper, kept for reference |
@@ -34,6 +35,27 @@ A full guide for a new user is `docs/student-guide.pdf` (source `docs/student-gu
 
 The six document PDFs are also copied to the top level of the repository, so they can be found
 without navigating `paper/`.
+
+## The web page
+
+`docs/web/` is a self-contained static site. It needs no server and no database: the precomputed
+cases live in `docs/web/data/cases.json`, which `python3 bp.py webbuild` regenerates from
+`cases/golden.json`, and the engine is copied into `docs/web/engine/` by the same command.
+
+To publish it on GitHub Pages: in the repository, **Settings → Pages → Build and deployment**,
+choose *Deploy from a branch*, branch `main`, folder `/docs`, and save. The explorer is then at
+`https://<user>.github.io/<repo>/web/` and the landing page at `https://<user>.github.io/<repo>/`.
+`docs/.nojekyll` is present so that the files are served as they are.
+
+To try it locally, serve the folder rather than opening the file (the browser blocks `fetch` from
+`file://`):
+
+```sh
+cd docs/web && python3 -m http.server 8000     # then open http://localhost:8000
+```
+
+Computing a new case in the browser uses Pyodide (about 10 MB, downloaded once per session, so it
+needs a network connection); the precomputed cases work offline.
 
 ## Correctness of the model
 
