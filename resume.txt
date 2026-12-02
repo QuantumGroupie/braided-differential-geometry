@@ -1,5 +1,7 @@
 RESUME HERE - braided enveloping algebras / NCDG project
-Last session: 1 December, ending 19:10.  GAP 4.14.0 + QuaGroup 1.8.4, SageMath 10.8, TeX Live.
+Last session: 2 December, ending 17:10.  GAP 4.14.0 + QuaGroup 1.8.4, SageMath 10.8, TeX Live.
+The live question is the dual B* and the positive side B': read the next block
+before anything else.
 
 -------------------------------------------------------------------------------
 WHERE THINGS ARE
@@ -12,14 +14,16 @@ Project root (this is what the Files panel shows):
   docs/web/                  the case explorer (static page; see README on GitHub Pages)
 
   braided-parabolics/        THE ENGINE: quantum shuffle model, Python + sympy or Sage
-    bp.py                    command line: list / case / check / golden / verify
+    bp.py                    command line: list / case / check / golden / verify / dual
     checks.py                structural checks (associativity, antipode, ker m = ker(1+Psi))
+    dual.py                  the graded dual B*
+    selfdual.py              an explicit nondegenerate pairing B x B -> k (needs Sage)
     test_parabolics.py       the package's own ten tests
     reproduce.py             LaTeX table generator
   cases/golden.json          reference output for the twelve named cases
 
-  paper/                     the six documents, sources and PDFs
-  *.pdf at the top level     the same six PDFs, for convenience
+  paper/                     the seven documents, sources and PDFs
+  *.pdf at the top level     the same seven PDFs, for convenience
   legacy/                    the old GAP + QuaGroup implementation, archived
     README.md                why it was retired, what it is still good for
     qlie/                    the scripts, with SETUP.md
@@ -77,8 +81,90 @@ Open:
       was abandoned after 39 minutes; the fix was a different implementation.
 
 -------------------------------------------------------------------------------
-GETTING BACK UP AND RUNNING
+THE DUAL B* AND THE POSITIVE SIDE B' - WHERE THIS STANDS (2 Dec, evening)
 -------------------------------------------------------------------------------
+This is the live question.  Everything below is written up, with the tables, in
+paper/dual-b-prime.pdf (6 pp; source dual-b-prime.tex).  Nothing here is
+committed as a theorem about the paper - read the caveats.
+
+SETTLED, by computation:
+
+1. B' (the positive coinvariant algebra, crossing q^{+G_ij}) IS a braided Hopf
+   algebra: all eight axioms, and Delta', Psi', S' reduce exactly into
+   B'_p (x) B'_q with zero residual in degrees <= 3, on two independent
+   implementations.  Degrees equal: C2-2 1,3,6,10; A3-2 1,4,10,20.
+
+2. B* (graded dual, m* = Delta^T, Delta* = m^T) is dually paired with B, and is
+   a braided Hopf algebra with Psi*_{p,q} = (Psi_{q,p})^T.  The other natural
+   choice, (Psi_{q,p})^{-T}, FAILS the axioms (checked A1-1, A2-2).
+
+3. THE q -> q^-1 MIRROR IS NOT THE GRADED DUAL.  This is the clean new result.
+   Invariant: in rank one, e^2 = c E and Delta E = d e (x) e force c*d to be
+   basis-independent (e -> L e, E -> M E gives c -> L^2 c/M, d -> M d/L^2), and
+   any graded-bialgebra isomorphism preserves it.  For A1 with D={1}:
+        B                    c = 1,              d = (q^2+1)/q^2   cd = (q^2+1)/q^2
+        B*                   c = (q^2+1)/q^2,    d = 1             cd = (q^2+1)/q^2
+        mirror (q->q^-1)     c = 1,              d = q^2+1         cd = q^2+1
+   So the mirror is not isomorphic to B* even as a graded bialgebra.  The
+   earlier swarm's negative results were TRUE, and were about the mirror.
+
+4. B IS DUALLY PAIRED WITH ITSELF - the positive finding.  With G1 = identity
+   (legitimate: the B1 weights are distinct, so weight conservation forces the
+   pairing matrix diagonal), condition (A) <xy,z> = <x(x)y, Delta z> determines
+   G_n from G_1..G_{n-1} because m is surjective, and (B) <x,yz> = <Delta x,
+   y(x)z> is then an identity with no freedom.  Both hold, with det G_n != 0,
+   in degrees <= 3 for: A1-1, A2-2, A2-12, C2-1, A3-2.  For C2-2 the identity
+   matrix fails (3 residual entries in degree 2) and diag(q,1,q) works - the
+   same solution up to rescaling the basis, not a second family.
+   Script: braided-parabolics/selfdual.py (needs Sage; /opt/math/bin/python3).
+
+5. Why 4 is consistent with the paper: B = op(B') via the Cartan involution,
+   which fixes q and swaps E_i <-> F_i.  So "B and B' are dually paired" is
+   realised, in this normalisation, by B pairing with itself, NOT by the mirror.
+   The earlier "dichotomy about the paper" is resolved in the paper's favour at
+   the cost of a correction to the mirror.
+
+6. The joint solve with X1 free (the thing the previous session left as the
+   decisive computation) has been done for A2-2: the ideal of the degree-two
+   system saturated by det X1 is the UNIT ideal - the Groebner basis is all ten
+   quadratic monomials in the four entries of X1, so only X1 = 0 solves it.
+   Condition (A) alone does have invertible solutions off the invariance line
+   (x00=0, x10=x01/q); the second adjunction kills them.  So the previous
+   swarm's restriction to the invariance line was not what produced the
+   negative result - for the mirror there is no pairing even with X1 free.
+
+NOT DONE (these are the next three things, in order):
+
+a. BRAIDING COMPATIBILITY of the self-pairing: <Psi(x(x)y), z(x)w> =
+   <x(x)y, Psi'(z(x)w)>.  Not checked at all.  It is the remaining axiom for a
+   pairing of braided Hopf algebras and it is a finite check per degree.
+b. More degrees: A3-2 to degree 4, A4-14 to degree 3; then look for an
+   induction (if G1 is the unique degree-one solution, every G_n is forced and
+   only the (B)-residual has to vanish in each degree).
+c. op(B') = B EXPLICITLY: write the Cartan involution on the package's bases and
+   check it intertwines products and coproducts, and that it carries the
+   self-pairing to Lusztig's.  That is what would turn item 4 into the paper's
+   theorem.
+
+DISCOUNTED - do not use
+* Evaluating Lusztig's pairing by a recursion that treats a shuffle word as a
+  product of its letters.  A word is not a product: x_1^2 = (1+q^-2)[1,1] and
+  x_1 x_2 = [1,2] + q^2 [2,1] for C2.  The repeated-letter factor (1+q^{-G_ii})
+  is the visible symptom; the distinct-letter case is wrong too.  One swarm
+  member reported 72/705 failures from this and the number means nothing.
+* The claim "no identification exists in ANY normalisation": every failed
+  computation fixed X1 to the Levi-invariance line or to a diagonal character.
+  Item 6 removes that caveat for A2-2, but only for the mirror.
+* Earlier "rank-1 Gram matrix" and "<R,R'> = 0 with the naive tensor pairing":
+  both were artefacts.  Correct statement: R = ker(1+Psi) annihilates B'_n
+  (0 of 18, 0 of 170 for C2; 0 of 60, 0 of 880 for A3).
+
+Swarm records: .ultramath/smx694bxd/ (the first run, m1-m6, six accepted) and
+.ultramath/smx6ckscl/ (this one; stopped by the author before it finished, so
+treat its reports as leads).  m6 of smx6ckscl independently derived the cd
+obstruction above for C2, A3 and A4, which agrees with item 3.
+
+
 Nothing needs reinstalling.  Check, from a shell in the project root:
 
     gap -q                     # then at the prompt:  LoadPackage("quagroup");
@@ -133,8 +219,11 @@ DO NOT RE-ATTEMPT
 -------------------------------------------------------------------------------
 IF YOU WANT AN AI SESSION TO PICK THIS UP
 -------------------------------------------------------------------------------
-Point it at this file and at qlie/SETUP.md, then at paper/root-vectors.pdf for
-the conventions and the two worked examples.  The swarm's accepted reports and
-scripts are under .ultramath/smx50uh8q/ (m1 D4, m2 harness/C3, m3 A5,
-m4 dictionary, m5 recursion, m6 third construction) - each directory has its own
-solution.md or NOTES.md plus logs.
+Point it at this file, then at paper/dual-b-prime.pdf for the dual question (the
+block at the top of the STATE section is the summary; the PDF has the tables and
+the reasoning).  For the root-vector conventions, paper/root-vectors.pdf.
+The earlier swarm's accepted reports are under .ultramath/smx50uh8q/ (m1 D4,
+m2 harness/C3, m3 A5, m4 dictionary, m5 recursion, m6 third construction) and
+.ultramath/smx694bxd/ (the dual; m1-m6 all accepted).  .ultramath/smx6ckscl/ is
+the run that was stopped mid-flight on 2 December: it has useful scripts but
+nothing in it was judged, so treat all of its reports as leads.

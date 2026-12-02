@@ -24,16 +24,16 @@ A full guide for a new user is `docs/student-guide.pdf` (source `docs/student-gu
 
 | path | what it is |
 |---|---|
-| `braided-parabolics/` | **the engine.** A quantum-shuffle model of the negative quantum Borel and its parabolic coinvariants, exact over ℚ(q). `bp.py` is the command line, `checks.py` the structural checks, `dual.py` the graded dual B*, `test_parabolics.py` and `test_dual.py` the test suites, `reproduce.py` the LaTeX-table generator |
+| `braided-parabolics/` | **the engine.** A quantum-shuffle model of the negative quantum Borel and its parabolic coinvariants, exact over ℚ(q). `bp.py` is the command line, `checks.py` the structural checks, `dual.py` the graded dual B*, `selfdual.py` the explicit self-pairing of B, `test_parabolics.py` and `test_dual.py` the test suites, `reproduce.py` the LaTeX-table generator |
 | `cases/golden.json` | reference output for the twelve named cases; `bp.py verify` checks against it |
-| `paper/` | the LaTeX sources and PDFs of the six documents: the notes (with §§6–8 and the appendices), the computation report, the summary of the worked cases, the contact-geometry note, the note on Lusztig root vectors, and the session transcript |
+| `paper/` | the LaTeX sources and PDFs of the seven documents: the notes (with §§6–8 and the appendices), the computation report, the summary of the worked cases, the contact-geometry note, the note on Lusztig root vectors, the note on the dual $B'$, and the session transcript |
 | `docs/web/` | **the case explorer**: a static page where you pick a type and rank, click the Dynkin nodes to delete, and see every computed invariant. Cases not yet computed can be run in the browser (Pyodide), and the result downloaded and merged with `bp.py merge` |
 | `docs/student-guide.pdf` | how to use the package, for someone new to Sage, Python and non-interactive work; Windows and Linux |
 | `legacy/` | the earlier GAP + QuaGroup implementation, archived, and still used as an independent check: see `legacy/README.md` and `cases/degree34-crosscheck.txt` |
 | `refs/arxiv-0706.0455/` | the LaTeX source of the paper, kept for reference |
 | `resume.txt` | where the work stands, how to restart it, and what is open |
 
-The six document PDFs are also copied to the top level of the repository, so they can be found
+The seven document PDFs are also copied to the top level of the repository, so they can be found
 without navigating `paper/`.
 
 ## The web page
@@ -82,9 +82,18 @@ the multiplication and the braided coproduct, checks the eight braided-Hopf axio
 $B^*$, and checks the Nichols criterion $B^*=\mathrm{alg}\langle B^*_1\rangle$ degree by degree.
 It passes in $C_2$, $A_3$ and $D_4$ (to degree two) and $A_4$ (to degree three, where the ranks are
 $6, 22, 62$); `test_dual.py` is the regression suite and the four results are recorded in
-`cases/golden.json` under the key `dual`. Open: a proof for general $n$, containment and
-invariance, and the pairing of the graded dual with the positive-side construction $B'$ that
-double-bosonisation needs. Details in `resume.txt`.
+`cases/golden.json` under the key `dual`.
+
+The positive-side question is now settled in outline (`paper/dual-b-prime.pdf`): $B'$ is a braided
+Hopf algebra, $B^*$ is dually paired with $B$, but the $q\mapsto q^{-1}$ mirror of $B$ is *not*
+$B^*$ — the basis-independent degree-two invariant $c\cdot d$ separates them
+($(q^2+1)/q^2$ against $q^2+1$ for $A_1$ with $D=\{1\}$). What is true instead is that $B$ is
+dually paired **with itself**: `selfdual.py` exhibits an explicit non-degenerate pairing satisfying
+both adjunctions in degrees $\le 3$ for $A_1$, $A_2$, $C_2$ and $A_3$. Since $B\cong\operatorname{op}(B')$
+by the Cartan involution, which fixes $q$, that is the paper's duality realised in this
+normalisation. Open: compatibility of the pairing with the braiding, more degrees, and the explicit
+Cartan-involution map. Open otherwise: a proof for general $n$, containment and invariance.
+Details in `resume.txt`.
 
 ## Provenance
 

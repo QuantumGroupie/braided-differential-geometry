@@ -32,3 +32,6 @@ __pycache__/
 
 # temporary working files
 .tmp_*
+
+# scratch space
+.scratch/
