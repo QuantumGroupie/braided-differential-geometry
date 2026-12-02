@@ -161,8 +161,25 @@ DISCOUNTED - do not use
 
 Swarm records: .ultramath/smx694bxd/ (the first run, m1-m6, six accepted) and
 .ultramath/smx6ckscl/ (this one; stopped by the author before it finished, so
-treat its reports as leads).  m6 of smx6ckscl independently derived the cd
-obstruction above for C2, A3 and A4, which agrees with item 3.
+treat its reports as leads - nothing in it was judged).
+
+Two reports from the stopped run are worth keeping because they agree with item
+3 above by independent routes, and both are sharper than it:
+* m6 proves it in degree 2 for C2, A3, A4 and states the lemma: if e_a^2 is a
+  single basis element z_a and Delta[w,z_a] = 0 for w != (a,a), then (A)_2 and
+  (B)_2 force (r_a(x)r_a)(NM - cd) = 0, with NM the composite of the two
+  degree-two structure maps and cd the invariant above.  Its character-polynomial
+  computation then excludes cd for C2 and A4 and leaves a non-symmetric kernel
+  for A3.
+* m1 gets a two-line certificate for C2 in the reversing basis: (A)_2 is
+  equivalent to G1 = F diag(a,b,c) with b^2 = ac, and then the (B)_2 entry (2,4)
+  equals (q^4-1)a^2 s^2 with s = b/a, while det G1 = -a^3 s^3.  So (B)_2 forces
+  q^4 = 1.  Both also report the q = 1 fibre: (A)_2 becomes vacuous, G1 = I
+  solves degree 2, and the failure is the discontinuity at q^4 = 1.
+* m1 also reports a lead for item (a) below: inserting Psi'(1,1) into the second
+  adjunction makes degree 2 solvable, so the paper may survive in that braided
+  reading.  Degree 3 was not computed.  This is exactly the braiding
+  compatibility that item (a) names, approached from the other side.
 
 
 Nothing needs reinstalling.  Check, from a shell in the project root:
