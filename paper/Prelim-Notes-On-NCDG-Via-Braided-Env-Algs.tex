@@ -1760,16 +1760,16 @@ In Ubuntu, \texttt{conda activate sage}, then \texttt{sage}.  In Sage, \texttt{g
 	\[ \alpha_{1},\ \alpha_{1}+\alpha_{2},\ \alpha_{2},\ 2\alpha_{1}+2\alpha_{2}+\alpha_{3},\ \alpha_{1}+2\alpha_{2}+\alpha_{3},\ \alpha_{1}+\alpha_{2}+\alpha_{3},\ 2\alpha_{2}+\alpha_{3},\ \alpha_{2}+\alpha_{3},\ \alpha_{3}. \]
 \end{itemize}
 
-\subsection*{Which node is black}
+\subsection*{Which node is contact}
 
-The table of \emph{Contact.Nodes} colours a node black precisely when the corresponding fundamental weight occurs with non-zero coefficient in the highest weight $\theta$ of the adjoint representation, and records $\theta=2\omega_{1}$ for $C_{n}$. Thus the black node of $C_{3}$ is node $1$.
+The table of \emph{Contact.Nodes} marks a node precisely when the corresponding fundamental weight occurs with non-zero coefficient in the highest weight $\theta$ of the adjoint representation, and records $\theta=2\omega_{1}$ for $C_{n}$. Thus the contact node of $C_{3}$ is node $1$.
 
 This has to be checked against the numbering used by \texttt{QuaGroup}, which \emph{a priori} could be the mirror image of the Bourbaki one. Two independent facts pin it down.
 \begin{enumerate}[label=(\alph*)]
 	\item \texttt{CartanMatrix} for $C_{3}$ is $\begin{pmatrix} 2&-1&0\\ -1&2&-1\\ 0&-2&2 \end{pmatrix}$, which is the \emph{transpose} of the Bourbaki matrix $a_{ij}=2(\alpha_{i},\alpha_{j})/(\alpha_{i},\alpha_{i})=\begin{pmatrix} 2&-1&0\\ -1&2&-2\\ 0&-1&2 \end{pmatrix}$. Transposing changes which index carries the coroot, not the labelling of the nodes.
 	\item The root lengths computed from the root system are $(\alpha_{1},\alpha_{1})/2,(\alpha_{2},\alpha_{2})/2,(\alpha_{3},\alpha_{3})/2=(1,1,2)$, so node $3$ is long, exactly as in Bourbaki's $C_{3}$; a mirrored numbering would make node $1$ long instead.
 \end{enumerate}
-Finally, writing $\theta=2\alpha_{1}+2\alpha_{2}+\alpha_{3}$ in the fundamental-weight basis gives $(\langle\theta,\alpha_{1}^{\vee}\rangle,\langle\theta,\alpha_{2}^{\vee}\rangle,\langle\theta,\alpha_{3}^{\vee}\rangle)=(2,0,0)$, that is $\theta=2\omega_{1}$, so the black node is node $1$ in this numbering too. Hence \texttt{deletion:=[1]}.
+Finally, writing $\theta=2\alpha_{1}+2\alpha_{2}+\alpha_{3}$ in the fundamental-weight basis gives $(\langle\theta,\alpha_{1}^{\vee}\rangle,\langle\theta,\alpha_{2}^{\vee}\rangle,\langle\theta,\alpha_{3}^{\vee}\rangle)=(2,0,0)$, that is $\theta=2\omega_{1}$, so the contact node is node $1$ in this numbering too. Hence \texttt{deletion:=[1]}.
 
 \subsection*{Initialization}
 
@@ -1845,7 +1845,7 @@ Careful: in this type the simple generators are \texttt{F1}, \texttt{F2}, \textt
 
 \subsection*{Initialization}
 
-\texttt{type:="A";rank:=5;deletion:=[1,5];LogToFileOn:=false;}, then \texttt{Read("qlieinductionbg.g");}. The deleted nodes are the black nodes of $A_{5}$ in Table~\ref{tab:blacknodes}, namely the two ends; the closure takes $2.1$\,s.
+\texttt{type:="A";rank:=5;deletion:=[1,5];LogToFileOn:=false;}, then \texttt{Read("qlieinductionbg.g");}. The deleted nodes are the contact nodes of $A_{5}$ in Table~\ref{tab:contactnodes}, namely the two ends; the closure takes $2.1$\,s.
 
 \subsection{$A_{5}$, $D=\{1,5\}$}
 
@@ -1876,7 +1876,7 @@ Careful: in this type the simple generators are \texttt{F1}, \texttt{F2}, \textt
 
 \subsection*{A conjecture for type $A$}
 
-The two cases $A_{4}$ and $A_{5}$ suggest the following, in which the deleted set is always the pair of black nodes $\{1,n\}$.
+The two cases $A_{4}$ and $A_{5}$ suggest the following, in which the deleted set is always the pair of contact nodes $\{1,n\}$.
 
 \begin{conjecture}\label{conj:A}
 Let $n\ge3$, $\Lie{g}=\Lie{sl}_{n+1}$ and $D=\{1,n\}$, so $J=\{2,\dotsc ,n-1\}$ and $\Lie{g}_{J}\iso\Lie{a}_{n-2}$.
@@ -1918,14 +1918,14 @@ This appendix records, verbatim, the instructions under which the material of \S
 \normalsize
 
 
-\section{Dynkin diagrams, black nodes, and the contact cases}
+\section{Dynkin diagrams, contact nodes, and the contact cases}
 
-The deleted sets used in \S\S 3--7 are the \emph{black} nodes of Table~\ref{tab:blacknodes}: those whose fundamental weight occurs with non-zero coefficient in the adjoint highest weight, which are the deletions for which the associated partial flag is irreducible. For $A_4$ these are the two ends $\{1,4\}$, for $C_3$ the node $\{1\}$; the earlier sections verify in each case that the node numbering used by \texttt{QuaGroup} agrees with the Bourbaki numbering of the table.
+The deleted sets used in \S\S 3--7 are the \emph{contact} nodes of Table~\ref{tab:contactnodes}: those whose fundamental weight occurs with non-zero coefficient in the adjoint highest weight, which are the deletions for which the associated partial flag is irreducible. The name records that these are exactly the deletions at which the classical nilpotent radical is contact, in the cases examined in Table~\ref{tab:contact}. For $A_4$ these are the two ends $\{1,4\}$, for $C_3$ the node $\{1\}$; the earlier sections verify in each case that the node numbering used by \texttt{QuaGroup} agrees with the Bourbaki numbering of the table.
 
 The second table records a phenomenon of the classical nilpotent radicals $\Lie{n}^{-}_{D}$ attached to these deletions: in every classical type and rank examined, $\Lie{n}^{-}_{D}$ has odd dimension and carries a left-invariant contact structure, with the contact form given by the dual of the adjoint highest root. The two cases worked out in \S\S6--7 are the $A_4$ and $C_3$ entries; see the accompanying note on contact geometry for details and for the questions this raises about $B$.
 
 \TableCominusculeNodes
-\TableBlackNodes
+\TableContactNodes
 \TableContactCases
 
 \end{document}

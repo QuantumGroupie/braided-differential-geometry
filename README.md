@@ -1,7 +1,7 @@
 # Braided enveloping algebras and noncommutative differential calculi
 
 Computations and write-up for the braided Hopf algebra $B$ attached to a simple Lie type and a
-set $D$ of deleted Dynkin nodes (the *black nodes*), in the setting of
+set $D$ of deleted Dynkin nodes (the *contact nodes*), in the setting of
 
 * J. E. Grabowski, *Braided enveloping algebras associated to quantum parabolic subalgebras*,
   Comm. Algebra 39 (2011) 3491–3514, arXiv:0706.0455;
