@@ -24,7 +24,7 @@ A full guide for a new user is `docs/student-guide.pdf` (source `docs/student-gu
 
 | path | what it is |
 |---|---|
-| `braided-parabolics/` | **the engine.** A quantum-shuffle model of the negative quantum Borel and its parabolic coinvariants, exact over ℚ(q). `bp.py` is the command line, `checks.py` the structural checks, `test_parabolics.py` the test suite, `reproduce.py` the LaTeX-table generator |
+| `braided-parabolics/` | **the engine.** A quantum-shuffle model of the negative quantum Borel and its parabolic coinvariants, exact over ℚ(q). `bp.py` is the command line, `checks.py` the structural checks, `dual.py` the graded dual B*, `test_parabolics.py` and `test_dual.py` the test suites, `reproduce.py` the LaTeX-table generator |
 | `cases/golden.json` | reference output for the twelve named cases; `bp.py verify` checks against it |
 | `paper/` | the LaTeX sources and PDFs of the six documents: the notes (with §§6–8 and the appendices), the computation report, the summary of the worked cases, the contact-geometry note, the note on Lusztig root vectors, and the session transcript |
 | `docs/web/` | **the case explorer**: a static page where you pick a type and rank, click the Dynkin nodes to delete, and see every computed invariant. Cases not yet computed can be run in the browser (Pyodide), and the result downloaded and merged with `bp.py merge` |
@@ -77,12 +77,14 @@ hand-written relation.
 The degree-one part $B_1$ and the braiding $\Psi$ are understood computationally across all
 finite types: $C_2$, $A_3$, $A_4$, $A_5$, $A_6$, $B_3$, $C_3$, $D_4$, $D_5$, $G_2$ in full and
 $E_6$ partially (spectrum only). The relation space is $\ker(1+\Psi)$ in every case where both
-sides are computable. The graded dual $B^*$ now exists computationally: built by transposing the
-multiplication and the braided coproduct, it is verified to be a braided Hopf algebra satisfying
-all the axioms in $C_2$, $A_3$, $A_4$ (to degree three) and $D_4$ (to degree two), and on the dual
-side the Nichols criterion $B^*=\mathrm{alg}\langle B^*_1\rangle$ holds in those degrees. Open: a
-proof for general $n$, containment and invariance, and the pairing of the graded dual with the
-positive-side construction $B'$ that double-bosonisation needs. Details in `resume.txt`.
+sides are computable. The graded dual $B^*$ is part of the package: `python3 bp.py dual A4-14` builds it by transposing
+the multiplication and the braided coproduct, checks the eight braided-Hopf axioms on $B$ and on
+$B^*$, and checks the Nichols criterion $B^*=\mathrm{alg}\langle B^*_1\rangle$ degree by degree.
+It passes in $C_2$, $A_3$ and $D_4$ (to degree two) and $A_4$ (to degree three, where the ranks are
+$6, 22, 62$); `test_dual.py` is the regression suite and the four results are recorded in
+`cases/golden.json` under the key `dual`. Open: a proof for general $n$, containment and
+invariance, and the pairing of the graded dual with the positive-side construction $B'$ that
+double-bosonisation needs. Details in `resume.txt`.
 
 ## Provenance
 

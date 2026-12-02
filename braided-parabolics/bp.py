@@ -188,6 +188,46 @@ def web_merge(path):
     return 0
 
 
+
+def cmd_dual(name, N, as_json, record):
+    """Build the graded dual of one case, check it, and optionally record it."""
+    if name not in CASES:
+        raise SystemExit("unknown case %r; try 'bp.py list'" % name)
+    import dual as dualmod
+    family, rank, deleted = CASES[name]
+    t = time.time()
+    res = dualmod.summary(family, rank, deleted, N=N)
+    out = {
+        "case": res["case"],
+        "N": res["N"],
+        "dim_B": res["dim_B"],
+        "axioms_B": res["axioms_B"],
+        "axioms_Bstar": res["axioms_Bstar"],
+        "nichols": {str(n): list(v) for n, v in sorted(res["nichols"].items())},
+        "seconds": round(time.time() - t, 1),
+    }
+    if as_json:
+        print(json.dumps(out, indent=2))
+    else:
+        print("%s: dim B_n = %s for n <= %d" % (out["case"], out["dim_B"], N))
+        print("  B  axioms: %s" % ("all hold" if all(out["axioms_B"].values())
+                                   else "FAILED: %s" % [k for k, v in out["axioms_B"].items() if not v]))
+        print("  B* axioms: %s" % ("all hold" if all(out["axioms_Bstar"].values())
+                                   else "FAILED: %s" % [k for k, v in out["axioms_Bstar"].items() if not v]))
+        print("  Nichols: (B*_1)^n -> B*_n, rank vs dim B*_n:")
+        for n, (r, m) in sorted(out["nichols"].items(), key=lambda kv: int(kv[0])):
+            print("     n=%s  rank %d of %d  %s" % (n, r, m, "surjective" if r == m else "NOT surjective"))
+        print("  (%.1f s)" % out["seconds"])
+    if record:
+        golden = json.loads(GOLDEN.read_text())
+        golden[out["case"]]["dual"] = {k: out[k] for k in ("N", "dim_B", "axioms_B",
+                                                           "axioms_Bstar", "nichols")}
+        GOLDEN.write_text(dumps(golden) + "\n")
+        web_build(quiet=True)
+        print("recorded in cases/golden.json and refreshed the web data")
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -209,6 +249,13 @@ def main(argv=None):
     sub.add_parser("webbuild", help="regenerate the data and engine copy used by docs/web")
     mg = sub.add_parser("merge", help="merge a result downloaded from the web page")
     mg.add_argument("file")
+
+    du = sub.add_parser("dual", help="build and check the graded dual B* of one case")
+    du.add_argument("name")
+    du.add_argument("--N", type=int, default=3, help="highest degree (default 3)")
+    du.add_argument("--json", action="store_true")
+    du.add_argument("--record", action="store_true",
+                    help="store the result in ../cases/golden.json")
 
     sub.add_parser("golden", help="regenerate ../cases/golden.json")
     v = sub.add_parser("verify", help="check every case against ../cases/golden.json")
@@ -263,6 +310,9 @@ def main(argv=None):
                                                   time.time() - t))
         print("Serre relations: %s" % ("all types pass" if ok else "FAILURES"))
         return 0 if ok else 1
+
+    if args.command == "dual":
+        return cmd_dual(args.name, args.N, args.json, args.record)
 
     if args.command == "webbuild":
         return web_build()

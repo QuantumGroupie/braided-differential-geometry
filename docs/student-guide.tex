@@ -306,7 +306,21 @@ python3 bp.py golden
 \emph{Caution:} \code{golden} overwrites the reference file. Only do it when you have checked the
 new numbers by hand or against an independent source.
 
-\subsection*{Workflow 6: write your own script}
+\subsection*{Workflow 6: the graded dual}
+
+\begin{lstlisting}
+python3 bp.py dual A4-14          # about fifteen seconds
+\end{lstlisting}
+
+builds $B^*$ by transposing the multiplication and the braided coproduct, checks the eight
+braided-Hopf axioms on $B$ and on $B^*$, and checks the Nichols criterion --- that $B^*_n$ is
+spanned by products of $n$ elements of $B^*_1$. One line per degree gives the rank against the
+dimension, and \code{surjective} means the criterion holds in that degree. \code{--N} sets the
+highest degree (default three) and \code{--record} stores the result in
+\code{cases/golden.json}. The cases verified so far are $C_2$, $A_3$ and $D_4$ (to degree two)
+and $A_4$ (to degree three).
+
+\subsection*{Workflow 7: write your own script}
 
 Everything the command line does is available as a library call. Save this as
 \code{my\_calc.py} inside \code{braided-parabolics} and run it with

@@ -65,11 +65,12 @@ Open:
       descending family for the reversed word at the right end;
   (b) containment in B and invariance under Ad_{E_j}, Ad_{F_j} for j in J,
       which is what would make Conjecture 8.1 a theorem;
-  (c) DONE: the graded dual B* is now built computationally (transpose of the
-      multiplication and of the braided coproduct) and verified to satisfy the
-      braided Hopf axioms, with the Nichols criterion on the dual side, in C2, A3,
-      A4 (degree <= 3) and D4 (degree <= 2).  Still open: the pairing with the
-      positive-side construction B' needed for the double-bosonisation statement.
+  (c) DONE and IN THE PACKAGE: `python3 bp.py dual A4-14` builds the graded dual B*
+      and checks the braided Hopf axioms on B and B* plus the Nichols criterion;
+      passes for C2, A3, A4 (degree <= 3, ranks 6/22/62) and D4 (degree <= 2).
+      Code: braided-parabolics/dual.py, tests: test_dual.py, recorded in
+      cases/golden.json.  Still open: the pairing with the positive-side B' needed
+      for the double-bosonisation statement.
   (d) DONE since this file was first written: the characteristic polynomial of
       Psi at A6 is (x-q^-2)^30 (x+1)^44 (x-1)^24 (x-q^5)(x+q^5), computed by the
       quantum shuffle package in braided-parabolics/ in 0.1 s.  The old GAP run
