@@ -337,14 +337,13 @@ interface''; it is the most useful page in the package.
       skipped by the command line, because it does not fit in memory on a 16\,GB machine. The
       braiding and its spectrum are still computed: for $E_6$ with node $2$ deleted
       ($\dim B_1=20$) the spectrum is available in under a second, while the multiplication is not.
-\item \textbf{Non-simply-laced types.} The ambient shuffle algebra is a correct model of the
-      negative Borel when all roots have the same length ($A_n$, $D_n$, $E_6$--$E_8$), and for
-      the others it is not: for $C_2$ the combination
-      $F_1^2F_2-(q+q^{-1})F_1F_2F_1+F_2F_1^2$ does not vanish in it, so the ambient algebra is
-      larger than $U_q^-$. The degree-one and degree-two data still agree with the independent
-      GAP computation in every case checked ($C_2$ both deletions, $G_2$), so the published
-      numbers stand; but do not quote anything of degree three or more for $B_n$, $C_n$, $F_4$ or
-      $G_2$ from this package without checking it another way.
+\item \textbf{Types.} The engine handles every finite type. Its shuffle model is that of
+      Rosso--Green and Leclerc, which is defined for a general quantum group, and the quantum Serre
+      relations hold in all of them: \code{python3 bp.py serre} checks $A_3$, $B_3$, $C_2$, $C_3$,
+      $D_4$, $F_4$, $G_2$ and $E_6$ and prints \code{all types pass}. If you ever write a Serre
+      relation by hand, remember that the length is $1-a_{ij}$ and the coefficients are symmetric
+      $q_i$-binomials with $q_i=q^{d_i}$; for $C_2$ at node 1 the relation has four terms, not
+      three, and testing three reports a spurious failure.
 \item \textbf{Which part of the quantum group.} The package works with the \emph{negative} Borel
       and its parabolic coinvariants. It does not compute in the full quantum group, and it does not
       yet build the dual algebra $B^*$ (see \code{../README.md}).

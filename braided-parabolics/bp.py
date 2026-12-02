@@ -139,6 +139,9 @@ def main(argv=None):
     k = sub.add_parser("check", help="run the structural checks on one case")
     k.add_argument("name")
 
+    sr = sub.add_parser("serre", help="check the quantum Serre relations in every type")
+    sr.add_argument("--all", action="store_true", help="include E7 and E8 (slow)")
+
     sub.add_parser("golden", help="regenerate ../cases/golden.json")
     v = sub.add_parser("verify", help="check every case against ../cases/golden.json")
 
@@ -173,6 +176,24 @@ def main(argv=None):
             ok = ok and passed
         print("%s: %s   (%.1f s)" % (args.name, "all checks pass" if ok else "FAILURES",
                                      time.time() - t))
+        return 0 if ok else 1
+
+    if args.command == "serre":
+        import checks
+        from braided_parabolics.borel import Borel
+        types = [("A", 3), ("B", 3), ("C", 2), ("C", 3), ("D", 4), ("F", 4),
+                 ("G", 2), ("E", 6)]
+        if args.all:
+            types += [("E", 7), ("E", 8)]
+        ok = True
+        for fam, rank in types:
+            t = time.time()
+            name, passed, detail = checks.check_serre_borel(Borel(fam, rank, deleted=[]))
+            ok = ok and passed
+            print("  %-3s %-30s %s   (%.1f s)" % (fam + str(rank), detail,
+                                                  "ok" if passed else "FAILED",
+                                                  time.time() - t))
+        print("Serre relations: %s" % ("all types pass" if ok else "FAILURES"))
         return 0 if ok else 1
 
     if args.command == "golden":

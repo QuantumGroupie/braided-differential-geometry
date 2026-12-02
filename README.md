@@ -35,15 +35,20 @@ A full guide for a new user is `docs/student-guide.pdf` (source `docs/student-gu
 The six document PDFs are also copied to the top level of the repository, so they can be found
 without navigating `paper/`.
 
-## Known limitation
+## Correctness of the model
 
-The ambient shuffle algebra is a correct model of the negative quantum Borel for the simply-laced
-types. For the others it is not: in $C_2$ the length-three Serre combination
-$F_1^2F_2-(q+q^{-1})F_1F_2F_1+F_2F_1^2$ does not vanish there, so the ambient algebra is strictly
-larger than $U_q^-(C_2)$. Degree-one and degree-two data agree with the independent GAP computation
-in every case checked, including $C_2$ and $G_2$, so the published numbers are unaffected; but
-higher-degree computations for non-simply-laced types should not be trusted from this engine as it
-stands. Found by an independent audit (swarm `smx5x7cf7`, member m5) and reproduced at the time.
+The ambient quantum shuffle algebra is a correct model of the negative quantum Borel in **all**
+finite types, simply-laced or not. `bp.py serre` checks every quantum Serre relation, formed with
+the symmetric $q_i$-binomial of length $1-a_{ij}$ and $q_i=q^{d_i}$, in $A_3$, $B_3$, $C_2$, $C_3$,
+$D_4$, $F_4$, $G_2$ and $E_6$; every one vanishes. This is the model of Rosso--Green and Leclerc
+(arXiv:math/0209133), which is stated for a general quantum enveloping algebra.
+
+A cautionary note, because it cost time: an audit once reported that the model fails for $C_2$. It
+does not. The relation tested was the three-term combination
+$F_1^2F_2-(q+q^{-1})F_1F_2F_1+F_2F_1^2$, which is the relation for $a_{12}=-1$; for $C_2$ at node 1
+$a_{12}=-2$ and the relation has four terms with the $q_1$-binomial $q^2+1+q^{-2}$. With the right
+length and the right $q$-binomial, every relation vanishes. Use `bp.py serre` rather than a
+hand-written relation.
 
 ## Status
 

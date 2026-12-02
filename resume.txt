@@ -53,10 +53,10 @@ Verified cases: A4 and A5 (all elements, exact), D4 with D={2} (all eight
 elements, exact).  All in root-vectors.pdf sections 4-5, with the scripts in the
 swarm directories.
 
-Caveat found by an audit: for NON-SIMPLY-LACED types the engine's ambient shuffle
-algebra is not U_q^- (the C2 length-3 Serre relation fails there).  Degree-one and
-degree-two data still agree with GAP, so the published C2 numbers stand; do not
-quote higher-degree numbers for B/C/F/G types without checking them elsewhere.
+The engine handles ALL finite types.  An audit once reported that the shuffle model
+fails the Serre relations for C2; that was a false alarm -- it tested the three-term
+relation where C2 at node 1 needs the four-term one with q1-binomial q^2+1+q^-2.
+'python3 bp.py serre' checks every Serre relation in A3,B3,C2,C3,D4,F4,G2,E6; all pass.
 
 Open:
   (a) a proof for general n -- the natural statement is that the ascending
