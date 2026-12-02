@@ -45,6 +45,11 @@ in the session's own checkpoint summaries. Only these appear below in quotation 
 \item the written deliverables, which record what was concluded and in what terms.
 \end{enumerate}
 
+\emph{A note on paths: this record was written before the repository was reorganised. The GAP
+scripts it calls \texttt{qlie/} now live in \texttt{legacy/qlie/}, the arXiv source in
+\texttt{refs/arxiv-0706.0455/}, and the computations are now done by the quantum-shuffle
+package in \texttt{braided-parabolics/}. The names are left as they were at the time.}
+
 Everything not in quotation marks is a condensed account of what the assistant did and reported,
 written from those three sources. It is faithful to the substance --- every number below can be
 checked against a named file --- but it is not a transcript of the assistant's prose and should not be
@@ -390,6 +395,12 @@ of magnitude beyond the $A_{5}$ case, where the same linear-algebra solve takes 
 is only the confirmation of the last clause of Conjecture~8.1 at $n=6$ --- the predicted
 $\mathrm{mult}_{-1}(\Psi)=44$ and the multiplicities $30,44,24,1,1$. The relation count at $n=6$
 ($44$ relations, $\dim B_{2}=56$) was computed and is unaffected.
+
+\emph{The number was obtained later the same day, by a different route.} A second agent supplied an
+implementation in a quantum shuffle model of the negative Borel, in Python and SageMath, which does the
+$100$-dimensional braiding in a fraction of a second and gives
+$(x-q^{-2})^{30}(x+1)^{44}(x-1)^{24}(x-q^{5})(x+q^{5})$, with multiplicities $30,44,24,1,1$ --- exactly
+the predicted form. So the closing of this item was a change of implementation, not a longer run.
 
 The one item left open at that point was the $E$-side of $T_{i}$. Six further agents were set on it,
 and it was settled in the course of the evening. The substance belongs in this record, not only in the

@@ -55,7 +55,8 @@ and `products_*.out`.
   system for the braiding matrix on the 100-dimensional $B_1\otimes B_1$ was stopped after
   39 minutes at full CPU with no output, whereas the $A_5$ solve takes 117 ms. The relation
   count at $A_6$ is fine ($\dim B_2=56$, 44 relations); only $\chi_\Psi$ is unavailable.
-  Anything that needs $\mathrm{mult}_{-1}(\Psi)$ at $A_6$ needs a different method.
+  It HAS one: `braided-parabolics/` (a quantum shuffle model of the negative Borel, Python +
+  Sage) does the 100-dimensional case in 0.1 s and gives (x-q^-2)^30 (x+1)^44 (x-1)^24 (x-q^5)(x+q^5).
 * Nothing about Lusztig root vectors: that question is closed. QuaGroup has
   `AutomorphismTalpha(U,i)`, its own implementation of Lusztig's braid action, with the
   Cartan rule `T_i(K_j) = K_j*K_i^-a_ij` (NOT `K_j` -- `K_j` is the fundamental-weight

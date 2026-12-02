@@ -1,0 +1,297 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=22mm,vmargin=16mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTcapwidth}{\textwidth}
+\raggedbottom
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{4pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+{\LARGE Braided enveloping algebras}\\[4pt]
+{\large Calculations for sections 3--5}\\[6pt]
+All calculations use $\mathbb Q(q)$ with indeterminate $q$. The tensor basis is ordered
+lexicographically, and matrices act on columns. The coefficients of $F_i$ in a lowering
+chain use ordinary powers. A Levi highest weight lists Dynkin labels at the retained
+nodes in increasing order. Content is recorded in positive simple-root coordinates.
+\section*{$C_{2}$, \(D=\{2\}\)}
+Write \(t_{ij}=b_i\otimes b_j\). The calculation gives \(\dim B_1=3\) and \(\dim B_2=6\).
+\subsection*{Degree-one generators}
+Each generator is coinvariant and braided primitive, with braided antipode its negative.
+\begin{longtable}{@{}lll@{}}\toprule Generator & Construction & Content \\\midrule
+$b_{1}$ & $F_2K_2$ & $(0, 1)$ \\
+$b_{2}$ & $\operatorname{ad}(F_1)b_{1}$ & $(1, 1)$ \\
+$b_{3}$ & $\operatorname{ad}(F_1)b_{2}$ & $(2, 1)$ \\
+\bottomrule\end{longtable}
+Positive roots by deletion degree \(0\mapsto 1\), \(1\mapsto 3\).
+\subsection*{Tensor square and multiplication}
+\begin{longtable}{@{}lrr@{}}\toprule Levi highest weight & Dimension & Braiding eigenvalue \\\midrule
+$4$ & 5 & $\frac{1}{q^{4}}$ \\
+$2$ & 3 & $-1$ \\
+$0$ & 1 & $q^{2}$ \\
+\bottomrule\end{longtable}
+Braiding spectrum, given as pairs of eigenvalues and multiplicities,
+\[\bigl(-1,\,3\bigr),\qquad \bigl(\frac{1}{q^{4}},\,5\bigr),\qquad \bigl(q^{2},\,1\bigr)\]
+\paragraph{Invariant line.} With its first nonzero tensor coefficient equal to one,
+\begingroup\small\begin{longtable}{@{}ll@{}}
+$H$ & $=t_{13}-q^{2}t_{22}+q^{2}t_{31}$ \\
+\end{longtable}\endgroup
+The product \(m(H)\) is nonzero.
+\paragraph{Quadratic relations from the kernel of multiplication.}
+\begingroup\small\begin{longtable}{@{}ll@{}}
+$0$ & $=b_{1}b_{2}-q^{2}b_{2}b_{1}$ \\
+$0$ & $=b_{1}b_{3}-\left(q^{2}-1\right)b_{2}b_{2}-b_{3}b_{1}$ \\
+$0$ & $=b_{2}b_{3}-q^{2}b_{3}b_{2}$ \\
+\end{longtable}\endgroup
+\subsection*{Braiding on the ordered basis}
+\begingroup\small\begin{longtable}{@{}ll@{}}
+$\Psi(t_{11})$ & $=q^{-4}t_{11}$ \\
+$\Psi(t_{12})$ & $=q^{-2}t_{21}$ \\
+$\Psi(t_{13})$ & $=t_{31}$ \\
+$\Psi(t_{21})$ & $=q^{-2}t_{12}-\left(1-q^{-4}\right)t_{21}$ \\
+$\Psi(t_{22})$ & $=q^{-2}t_{22}-\left(1-q^{-4}\right)t_{31}$ \\
+$\Psi(t_{23})$ & $=q^{-2}t_{32}$ \\
+$\Psi(t_{31})$ & $=t_{13}-\left(q^{2}-q^{-2}\right)t_{22}+\left(q^{2}-1-q^{-2}+q^{-4}\right)t_{31}$ \\
+$\Psi(t_{32})$ & $=q^{-2}t_{23}-\left(1-q^{-4}\right)t_{32}$ \\
+$\Psi(t_{33})$ & $=q^{-4}t_{33}$ \\
+\end{longtable}\endgroup
+\clearpage
+\section*{$C_{2}$, \(D=\{1\}\)}
+Write \(t_{ij}=c_i\otimes c_j\). The calculation gives \(\dim B_1=2\) and \(\dim B_2=4\).
+\subsection*{Degree-one generators}
+Each generator is coinvariant and braided primitive, with braided antipode its negative.
+\begin{longtable}{@{}lll@{}}\toprule Generator & Construction & Content \\\midrule
+$c_{1}$ & $F_1K_1$ & $(1, 0)$ \\
+$c_{2}$ & $\operatorname{ad}(F_2)c_{1}$ & $(1, 1)$ \\
+\bottomrule\end{longtable}
+Positive roots by deletion degree \(0\mapsto 1\), \(1\mapsto 2\), \(2\mapsto 1\).
+\subsection*{Tensor square and multiplication}
+\begin{longtable}{@{}lrr@{}}\toprule Levi highest weight & Dimension & Braiding eigenvalue \\\midrule
+$2$ & 3 & $\frac{1}{q^{2}}$ \\
+$0$ & 1 & $- q^{2}$ \\
+\bottomrule\end{longtable}
+Braiding spectrum, given as pairs of eigenvalues and multiplicities,
+\[\bigl(- q^{2},\,1\bigr),\qquad \bigl(\frac{1}{q^{2}},\,3\bigr)\]
+\paragraph{Invariant line.} With its first nonzero tensor coefficient equal to one,
+\begingroup\small\begin{longtable}{@{}ll@{}}
+$H$ & $=t_{12}-q^{2}t_{21}$ \\
+\end{longtable}\endgroup
+The product \(m(H)\) is nonzero.
+\paragraph{Quadratic relations from the kernel of multiplication.}
+Multiplication is injective in degree two.
+The first relations occur in degree three. With \(a=c_1\) and \(b=c_2\),
+\[a^2b-(1+q^2)aba+q^2ba^2=0,\qquad ab^2-(1+q^2)bab+q^2b^2a=0.\]
+\subsection*{Braiding on the ordered basis}
+\begingroup\small\begin{longtable}{@{}ll@{}}
+$\Psi(t_{11})$ & $=q^{-2}t_{11}$ \\
+$\Psi(t_{12})$ & $=t_{21}$ \\
+$\Psi(t_{21})$ & $=t_{12}-\left(q^{2}-q^{-2}\right)t_{21}$ \\
+$\Psi(t_{22})$ & $=q^{-2}t_{22}$ \\
+\end{longtable}\endgroup
+\clearpage
+\section*{$A_{3}$, \(D=\{2\}\)}
+Write \(t_{ij}=g_i\otimes g_j\). The calculation gives \(\dim B_1=4\) and \(\dim B_2=10\).
+\subsection*{Degree-one generators}
+Each generator is coinvariant and braided primitive, with braided antipode its negative.
+\begin{longtable}{@{}lll@{}}\toprule Generator & Construction & Content \\\midrule
+$g_{1}$ & $F_2K_2$ & $(0, 1, 0)$ \\
+$g_{2}$ & $\operatorname{ad}(F_1)g_{1}$ & $(1, 1, 0)$ \\
+$g_{3}$ & $\operatorname{ad}(F_3)g_{1}$ & $(0, 1, 1)$ \\
+$g_{4}$ & $\operatorname{ad}(F_3)g_{2}$ & $(1, 1, 1)$ \\
+\bottomrule\end{longtable}
+Positive roots by deletion degree \(0\mapsto 2\), \(1\mapsto 4\).
+\subsection*{Tensor square and multiplication}
+\begin{longtable}{@{}lrr@{}}\toprule Levi highest weight & Dimension & Braiding eigenvalue \\\midrule
+$(2, 2)$ & 9 & $\frac{1}{q^{2}}$ \\
+$(0, 2)$ & 3 & $-1$ \\
+$(2, 0)$ & 3 & $-1$ \\
+$(0, 0)$ & 1 & $q^{2}$ \\
+\bottomrule\end{longtable}
+Braiding spectrum, given as pairs of eigenvalues and multiplicities,
+\[\bigl(-1,\,6\bigr),\qquad \bigl(\frac{1}{q^{2}},\,9\bigr),\qquad \bigl(q^{2},\,1\bigr)\]
+\paragraph{Invariant line.} With its first nonzero tensor coefficient equal to one,
+\begingroup\small\begin{longtable}{@{}ll@{}}
+$H$ & $=t_{14}-qt_{23}-qt_{32}$ \\
+ & $+q^{2}t_{41}$ \\
+\end{longtable}\endgroup
+The product \(m(H)\) is nonzero.
+\paragraph{Quadratic relations from the kernel of multiplication.}
+\begingroup\small\begin{longtable}{@{}ll@{}}
+$0$ & $=g_{1}g_{2}-qg_{2}g_{1}$ \\
+$0$ & $=g_{1}g_{3}-qg_{3}g_{1}$ \\
+$0$ & $=g_{2}g_{3}-g_{3}g_{2}$ \\
+$0$ & $=g_{1}g_{4}-\left(q-q^{-1}\right)g_{2}g_{3}-g_{4}g_{1}$ \\
+$0$ & $=g_{2}g_{4}-qg_{4}g_{2}$ \\
+$0$ & $=g_{3}g_{4}-qg_{4}g_{3}$ \\
+\end{longtable}\endgroup
+\subsection*{Braiding on the ordered basis}
+\begingroup\small\begin{longtable}{@{}ll@{}}
+$\Psi(t_{11})$ & $=q^{-2}t_{11}$ \\
+$\Psi(t_{12})$ & $=q^{-1}t_{21}$ \\
+$\Psi(t_{13})$ & $=q^{-1}t_{31}$ \\
+$\Psi(t_{14})$ & $=t_{41}$ \\
+$\Psi(t_{21})$ & $=q^{-1}t_{12}-\left(1-q^{-2}\right)t_{21}$ \\
+$\Psi(t_{22})$ & $=q^{-2}t_{22}$ \\
+$\Psi(t_{23})$ & $=t_{32}-\left(q-q^{-1}\right)t_{41}$ \\
+$\Psi(t_{24})$ & $=q^{-1}t_{42}$ \\
+$\Psi(t_{31})$ & $=q^{-1}t_{13}-\left(1-q^{-2}\right)t_{31}$ \\
+$\Psi(t_{32})$ & $=t_{23}-\left(q-q^{-1}\right)t_{41}$ \\
+$\Psi(t_{33})$ & $=q^{-2}t_{33}$ \\
+$\Psi(t_{34})$ & $=q^{-1}t_{43}$ \\
+$\Psi(t_{41})$ & $=t_{14}-\left(q-q^{-1}\right)t_{23}-\left(q-q^{-1}\right)t_{32}$ \\
+ & $+\left(q^{2}-2+q^{-2}\right)t_{41}$ \\
+$\Psi(t_{42})$ & $=q^{-1}t_{24}-\left(1-q^{-2}\right)t_{42}$ \\
+$\Psi(t_{43})$ & $=q^{-1}t_{34}-\left(1-q^{-2}\right)t_{43}$ \\
+$\Psi(t_{44})$ & $=q^{-2}t_{44}$ \\
+\end{longtable}\endgroup
+\clearpage
+\section*{$D_{4}$, \(D=\{2\}\)}
+Write \(t_{ij}=h_i\otimes h_j\). The calculation gives \(\dim B_1=8\) and \(\dim B_2=37\).
+\subsection*{Degree-one generators}
+Each generator is coinvariant and braided primitive, with braided antipode its negative.
+\begin{longtable}{@{}lll@{}}\toprule Generator & Construction & Content \\\midrule
+$h_{1}$ & $F_2K_2$ & $(0, 1, 0, 0)$ \\
+$h_{2}$ & $\operatorname{ad}(F_1)h_{1}$ & $(1, 1, 0, 0)$ \\
+$h_{3}$ & $\operatorname{ad}(F_3)h_{1}$ & $(0, 1, 1, 0)$ \\
+$h_{4}$ & $\operatorname{ad}(F_4)h_{1}$ & $(0, 1, 0, 1)$ \\
+$h_{5}$ & $\operatorname{ad}(F_3)h_{2}$ & $(1, 1, 1, 0)$ \\
+$h_{6}$ & $\operatorname{ad}(F_4)h_{2}$ & $(1, 1, 0, 1)$ \\
+$h_{7}$ & $\operatorname{ad}(F_4)h_{3}$ & $(0, 1, 1, 1)$ \\
+$h_{8}$ & $\operatorname{ad}(F_4)h_{5}$ & $(1, 1, 1, 1)$ \\
+\bottomrule\end{longtable}
+Positive roots by deletion degree \(0\mapsto 3\), \(1\mapsto 8\), \(2\mapsto 1\).
+\subsection*{Tensor square and multiplication}
+\begin{longtable}{@{}lrr@{}}\toprule Levi highest weight & Dimension & Braiding eigenvalue \\\midrule
+$(2, 2, 2)$ & 27 & $\frac{1}{q^{2}}$ \\
+$(0, 2, 2)$ & 9 & $-1$ \\
+$(2, 0, 2)$ & 9 & $-1$ \\
+$(2, 2, 0)$ & 9 & $-1$ \\
+$(0, 0, 2)$ & 3 & $q^{2}$ \\
+$(0, 2, 0)$ & 3 & $q^{2}$ \\
+$(2, 0, 0)$ & 3 & $q^{2}$ \\
+$(0, 0, 0)$ & 1 & $- q^{4}$ \\
+\bottomrule\end{longtable}
+Braiding spectrum, given as pairs of eigenvalues and multiplicities,
+\[\bigl(-1,\,27\bigr),\qquad \bigl(- q^{4},\,1\bigr),\qquad \bigl(\frac{1}{q^{2}},\,27\bigr),\qquad \bigl(q^{2},\,9\bigr)\]
+\paragraph{Invariant line.} With its first nonzero tensor coefficient equal to one,
+\begingroup\small\begin{longtable}{@{}ll@{}}
+$H$ & $=t_{18}-qt_{27}-qt_{36}$ \\
+ & $-qt_{45}+q^{2}t_{54}+q^{2}t_{63}$ \\
+ & $+q^{2}t_{72}-q^{3}t_{81}$ \\
+\end{longtable}\endgroup
+The product \(m(H)\) is nonzero.
+\paragraph{Quadratic relations from the kernel of multiplication.}
+\begingroup\small\begin{longtable}{@{}ll@{}}
+$0$ & $=h_{1}h_{2}-qh_{2}h_{1}$ \\
+$0$ & $=h_{1}h_{3}-qh_{3}h_{1}$ \\
+$0$ & $=h_{1}h_{4}-qh_{4}h_{1}$ \\
+$0$ & $=h_{2}h_{3}-h_{3}h_{2}$ \\
+$0$ & $=h_{1}h_{5}-\left(q-q^{-1}\right)h_{2}h_{3}-h_{5}h_{1}$ \\
+$0$ & $=h_{2}h_{4}-h_{4}h_{2}$ \\
+$0$ & $=h_{1}h_{6}-\left(q-q^{-1}\right)h_{2}h_{4}-h_{6}h_{1}$ \\
+$0$ & $=h_{3}h_{4}-h_{4}h_{3}$ \\
+$0$ & $=h_{1}h_{7}-\left(q-q^{-1}\right)h_{3}h_{4}-h_{7}h_{1}$ \\
+$0$ & $=h_{3}h_{6}-h_{4}h_{5}+q^{-1}h_{5}h_{4}$ \\
+ & $-q^{-1}h_{6}h_{3}$ \\
+$0$ & $=h_{2}h_{7}-h_{4}h_{5}+q^{-1}h_{5}h_{4}$ \\
+ & $-q^{-1}h_{7}h_{2}$ \\
+$0$ & $=h_{1}h_{8}-\left(q-q^{-1}\right)h_{2}h_{7}-\left(q-q^{-1}\right)h_{3}h_{6}$ \\
+ & $+qh_{4}h_{5}-\left(2-q^{-2}\right)h_{5}h_{4}-q^{-1}h_{8}h_{1}$ \\
+$0$ & $=h_{2}h_{5}-qh_{5}h_{2}$ \\
+$0$ & $=h_{2}h_{6}-qh_{6}h_{2}$ \\
+$0$ & $=h_{5}h_{6}-h_{6}h_{5}$ \\
+$0$ & $=h_{2}h_{8}-\left(q-q^{-1}\right)h_{5}h_{6}-h_{8}h_{2}$ \\
+$0$ & $=h_{3}h_{5}-qh_{5}h_{3}$ \\
+$0$ & $=h_{3}h_{7}-qh_{7}h_{3}$ \\
+$0$ & $=h_{5}h_{7}-h_{7}h_{5}$ \\
+$0$ & $=h_{3}h_{8}-\left(q-q^{-1}\right)h_{5}h_{7}-h_{8}h_{3}$ \\
+$0$ & $=h_{4}h_{6}-qh_{6}h_{4}$ \\
+$0$ & $=h_{4}h_{7}-qh_{7}h_{4}$ \\
+$0$ & $=h_{6}h_{7}-h_{7}h_{6}$ \\
+$0$ & $=h_{4}h_{8}-\left(q-q^{-1}\right)h_{6}h_{7}-h_{8}h_{4}$ \\
+$0$ & $=h_{5}h_{8}-qh_{8}h_{5}$ \\
+$0$ & $=h_{6}h_{8}-qh_{8}h_{6}$ \\
+$0$ & $=h_{7}h_{8}-qh_{8}h_{7}$ \\
+\end{longtable}\endgroup
+\paragraph{Root content.} The element \(\underline{\rm ad}(h_1)h_2\) has content \((1, 2, 0, 0)\). The invariant product has content \((1, 2, 1, 1)\).
+\subsection*{Braiding on the ordered basis}
+\begingroup\small\begin{longtable}{@{}ll@{}}
+$\Psi(t_{11})$ & $=q^{-2}t_{11}$ \\
+$\Psi(t_{12})$ & $=q^{-1}t_{21}$ \\
+$\Psi(t_{13})$ & $=q^{-1}t_{31}$ \\
+$\Psi(t_{14})$ & $=q^{-1}t_{41}$ \\
+$\Psi(t_{15})$ & $=t_{51}$ \\
+$\Psi(t_{16})$ & $=t_{61}$ \\
+$\Psi(t_{17})$ & $=t_{71}$ \\
+$\Psi(t_{18})$ & $=qt_{81}$ \\
+$\Psi(t_{21})$ & $=q^{-1}t_{12}-\left(1-q^{-2}\right)t_{21}$ \\
+$\Psi(t_{22})$ & $=q^{-2}t_{22}$ \\
+$\Psi(t_{23})$ & $=t_{32}-\left(q-q^{-1}\right)t_{51}$ \\
+$\Psi(t_{24})$ & $=t_{42}-\left(q-q^{-1}\right)t_{61}$ \\
+$\Psi(t_{25})$ & $=q^{-1}t_{52}$ \\
+$\Psi(t_{26})$ & $=q^{-1}t_{62}$ \\
+$\Psi(t_{27})$ & $=qt_{72}-\left(q^{2}-1\right)t_{81}$ \\
+$\Psi(t_{28})$ & $=t_{82}$ \\
+$\Psi(t_{31})$ & $=q^{-1}t_{13}-\left(1-q^{-2}\right)t_{31}$ \\
+$\Psi(t_{32})$ & $=t_{23}-\left(q-q^{-1}\right)t_{51}$ \\
+$\Psi(t_{33})$ & $=q^{-2}t_{33}$ \\
+$\Psi(t_{34})$ & $=t_{43}-\left(q-q^{-1}\right)t_{71}$ \\
+$\Psi(t_{35})$ & $=q^{-1}t_{53}$ \\
+$\Psi(t_{36})$ & $=qt_{63}-\left(q^{2}-1\right)t_{81}$ \\
+$\Psi(t_{37})$ & $=q^{-1}t_{73}$ \\
+$\Psi(t_{38})$ & $=t_{83}$ \\
+$\Psi(t_{41})$ & $=q^{-1}t_{14}-\left(1-q^{-2}\right)t_{41}$ \\
+$\Psi(t_{42})$ & $=t_{24}-\left(q-q^{-1}\right)t_{61}$ \\
+$\Psi(t_{43})$ & $=t_{34}-\left(q-q^{-1}\right)t_{71}$ \\
+$\Psi(t_{44})$ & $=q^{-2}t_{44}$ \\
+$\Psi(t_{45})$ & $=qt_{54}-\left(q^{2}-1\right)t_{81}$ \\
+$\Psi(t_{46})$ & $=q^{-1}t_{64}$ \\
+$\Psi(t_{47})$ & $=q^{-1}t_{74}$ \\
+$\Psi(t_{48})$ & $=t_{84}$ \\
+$\Psi(t_{51})$ & $=t_{15}-\left(q-q^{-1}\right)t_{23}-\left(q-q^{-1}\right)t_{32}$ \\
+ & $+\left(q^{2}-2+q^{-2}\right)t_{51}$ \\
+$\Psi(t_{52})$ & $=q^{-1}t_{25}-\left(1-q^{-2}\right)t_{52}$ \\
+$\Psi(t_{53})$ & $=q^{-1}t_{35}-\left(1-q^{-2}\right)t_{53}$ \\
+$\Psi(t_{54})$ & $=qt_{45}-\left(q^{2}-1\right)t_{63}-\left(q^{2}-1\right)t_{72}$ \\
+ & $+\left(q^{3}-2q+q^{-1}\right)t_{81}$ \\
+$\Psi(t_{55})$ & $=q^{-2}t_{55}$ \\
+$\Psi(t_{56})$ & $=t_{65}-\left(q-q^{-1}\right)t_{82}$ \\
+$\Psi(t_{57})$ & $=t_{75}-\left(q-q^{-1}\right)t_{83}$ \\
+$\Psi(t_{58})$ & $=q^{-1}t_{85}$ \\
+$\Psi(t_{61})$ & $=t_{16}-\left(q-q^{-1}\right)t_{24}-\left(q-q^{-1}\right)t_{42}$ \\
+ & $+\left(q^{2}-2+q^{-2}\right)t_{61}$ \\
+$\Psi(t_{62})$ & $=q^{-1}t_{26}-\left(1-q^{-2}\right)t_{62}$ \\
+$\Psi(t_{63})$ & $=qt_{36}-\left(q^{2}-1\right)t_{54}-\left(q^{2}-1\right)t_{72}$ \\
+ & $+\left(q^{3}-2q+q^{-1}\right)t_{81}$ \\
+$\Psi(t_{64})$ & $=q^{-1}t_{46}-\left(1-q^{-2}\right)t_{64}$ \\
+$\Psi(t_{65})$ & $=t_{56}-\left(q-q^{-1}\right)t_{82}$ \\
+$\Psi(t_{66})$ & $=q^{-2}t_{66}$ \\
+$\Psi(t_{67})$ & $=t_{76}-\left(q-q^{-1}\right)t_{84}$ \\
+$\Psi(t_{68})$ & $=q^{-1}t_{86}$ \\
+$\Psi(t_{71})$ & $=t_{17}-\left(q-q^{-1}\right)t_{34}-\left(q-q^{-1}\right)t_{43}$ \\
+ & $+\left(q^{2}-2+q^{-2}\right)t_{71}$ \\
+$\Psi(t_{72})$ & $=qt_{27}-\left(q^{2}-1\right)t_{54}-\left(q^{2}-1\right)t_{63}$ \\
+ & $+\left(q^{3}-2q+q^{-1}\right)t_{81}$ \\
+$\Psi(t_{73})$ & $=q^{-1}t_{37}-\left(1-q^{-2}\right)t_{73}$ \\
+$\Psi(t_{74})$ & $=q^{-1}t_{47}-\left(1-q^{-2}\right)t_{74}$ \\
+$\Psi(t_{75})$ & $=t_{57}-\left(q-q^{-1}\right)t_{83}$ \\
+$\Psi(t_{76})$ & $=t_{67}-\left(q-q^{-1}\right)t_{84}$ \\
+$\Psi(t_{77})$ & $=q^{-2}t_{77}$ \\
+$\Psi(t_{78})$ & $=q^{-1}t_{87}$ \\
+$\Psi(t_{81})$ & $=qt_{18}-\left(q^{2}-1\right)t_{27}-\left(q^{2}-1\right)t_{36}$ \\
+ & $-\left(q^{2}-1\right)t_{45}+\left(q^{3}-2q+q^{-1}\right)t_{54}+\left(q^{3}-2q+q^{-1}\right)t_{63}$ \\
+ & $+\left(q^{3}-2q+q^{-1}\right)t_{72}-\left(q^{4}-3q^{2}+3-q^{-2}\right)t_{81}$ \\
+$\Psi(t_{82})$ & $=t_{28}-\left(q-q^{-1}\right)t_{56}-\left(q-q^{-1}\right)t_{65}$ \\
+ & $+\left(q^{2}-2+q^{-2}\right)t_{82}$ \\
+$\Psi(t_{83})$ & $=t_{38}-\left(q-q^{-1}\right)t_{57}-\left(q-q^{-1}\right)t_{75}$ \\
+ & $+\left(q^{2}-2+q^{-2}\right)t_{83}$ \\
+$\Psi(t_{84})$ & $=t_{48}-\left(q-q^{-1}\right)t_{67}-\left(q-q^{-1}\right)t_{76}$ \\
+ & $+\left(q^{2}-2+q^{-2}\right)t_{84}$ \\
+$\Psi(t_{85})$ & $=q^{-1}t_{58}-\left(1-q^{-2}\right)t_{85}$ \\
+$\Psi(t_{86})$ & $=q^{-1}t_{68}-\left(1-q^{-2}\right)t_{86}$ \\
+$\Psi(t_{87})$ & $=q^{-1}t_{78}-\left(1-q^{-2}\right)t_{87}$ \\
+$\Psi(t_{88})$ & $=q^{-2}t_{88}$ \\
+\end{longtable}\endgroup
+\end{document}

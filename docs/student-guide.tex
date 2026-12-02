@@ -1,0 +1,424 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{black!40},
+  backgroundcolor=\color{black!4},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em,
+  aboveskip=0.8em,
+  belowskip=0.8em
+}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Linux}{\textsc{Linux}}
+\newcommand{\Windows}{\textsc{Windows}}
+
+\title{\bfseries Using the \texttt{braided-parabolics} package\\[2pt]
+\large a guide for a new user}
+\author{Written for the project \emph{Noncommutative differential calculi via
+braided enveloping algebras}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{What this guide is for}
+
+This is a handbook for someone who has not used SageMath, has not written much Python, and has
+never run a program non-interactively from a terminal. It tells you what to install, what to
+type, and what the output means. Everything here has been run and checked; the expected outputs
+quoted are real.
+
+The subject matter is the algebra $B$ attached to a simple Lie type and a set $D$ of deleted
+Dynkin nodes (the \emph{black nodes} of the papers). The package computes, exactly over the field
+$\mathbb{Q}(q)$ of rational functions in a parameter $q$:
+
+\begin{itemize}[nosep]
+\item the degree-one part $B_1$: its dimension and its weights;
+\item the braiding $\Psi$ on $B_1\otimes B_1$: its eigenvalues and their multiplicities, and a
+      criterion for whether it is diagonalisable;
+\item the kernel of the multiplication map $B_1\otimes B_1\to B_2$, i.e.\ the quadratic relations,
+      computed from the products themselves and independently of $\Psi$;
+\item the decomposition of $B_1\otimes B_1$ into simple modules over the Levi subalgebra;
+\item relations in higher degree, if you ask for them.
+\end{itemize}
+
+You do not need to understand the mathematics to run the calculations, but you do need to know
+which case you want. A \emph{case} is a triple: the Cartan type (\code{A}, \code{B}, \dots,
+\code{G}), the rank, and the list of deleted nodes in Bourbaki numbering. For example
+\code{A4-14} means type $A_4$ with nodes $1$ and $4$ deleted; \code{D4-2} means $D_4$ with node
+$2$ deleted.
+
+\section{What you need installed}
+
+There are two ways to run the package. \textbf{Start with the first}; it is enough for everything
+in the papers, and it is much easier to install.
+
+\begin{center}
+\begin{tabular}{@{}lp{6.6cm}p{3.6cm}@{}}
+\toprule
+& what it is & when you need it \\
+\midrule
+\textbf{Plain Python $+$ sympy} & Python 3.10 or newer, with the \code{sympy} library & always; this is enough \\
+\textbf{SageMath} (optional) & a large mathematics system that includes Python & only if you want speed on big cases \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The package detects which one it is running under and says so at the end of every run
+(\code{engine: SageMath} or \code{engine: sympy}). The answers are identical; Sage is roughly
+five to ten times faster on the large cases. For reference, the biggest case in the papers,
+$A_6$ with nodes $1,6$ deleted (a $100\times100$ matrix of rational functions), takes about
+$0.1$\,s under Sage and $0.8$\,s under plain Python on an ordinary laptop.
+
+\subsection{On Linux (Ubuntu, Debian, or WSL)}
+
+Open a terminal. Python is almost certainly already installed; check with
+
+\begin{lstlisting}
+python3 --version
+\end{lstlisting}
+
+You want a line like \code{Python 3.12.x} or anything $\ge 3.10$. Then install sympy:
+
+\begin{lstlisting}
+sudo apt update
+sudo apt install python3-sympy
+\end{lstlisting}
+
+That is the whole installation. (If you prefer \code{pip}, use \code{python3 -m pip install --user sympy};
+on recent Ubuntu versions a bare \code{pip install} into the system Python is blocked by design, so
+the \code{apt} route above is simpler.)
+
+\textbf{Optional: SageMath on Linux.} The official recommendation is conda-forge:
+
+\begin{lstlisting}
+conda create -n sage sage python=3.12
+conda activate sage
+\end{lstlisting}
+
+Distributions that package Sage directly include Arch (\code{sudo pacman -S sagemath}), Void, Nix
+and Gentoo. Do not use a distribution package older than Sage 9.5; the official installation guide
+says so explicitly.
+
+\subsection{On Windows}
+
+SageMath has \textbf{no native Windows build}; the official guide's Windows instructions are to
+enable WSL and install Ubuntu, then Sage inside it. So you have two routes.
+
+\paragraph{Route A (simplest): plain Python on Windows.} Download the installer from
+\url{https://www.python.org/downloads/windows/} and run it. \textbf{Tick ``Add python.exe to PATH''}
+on the first screen --- if you miss it, the commands below will not be found. Then open
+\emph{PowerShell} (Start menu, type \code{powershell}) and type
+
+\begin{lstlisting}
+py --version
+py -m pip install sympy
+\end{lstlisting}
+
+This is enough for every workflow in this guide.
+
+\paragraph{Route B (if you want Sage): WSL.} In an administrator PowerShell run
+
+\begin{lstlisting}
+wsl --install
+\end{lstlisting}
+
+restart when asked, set a Linux username and password when Ubuntu first starts (no spaces in the
+username), and then follow the Linux instructions above \emph{inside the Ubuntu terminal}. To reach
+your files, note that your Windows \code{C:} drive appears in WSL under \code{/mnt/c/}, so a folder
+\code{C:\\work\\braided-parabolics} is \code{/mnt/c/work/braided-parabolics} in Ubuntu.
+
+\section{First run: five minutes to a result}
+
+Copy the project folder somewhere convenient and open a terminal in it. The folder
+\code{braided-parabolics} contains \code{bp.py}, the command-line driver, and the library
+\code{braided_parabolics/}. The folder \code{cases} (its sibling, one level up) holds the
+reference data.
+
+\paragraph{Linux and WSL}
+\begin{lstlisting}
+cd /path/to/project/braided-parabolics
+python3 bp.py list
+\end{lstlisting}
+
+\paragraph{Windows PowerShell}
+\begin{lstlisting}
+cd C:\path\to\project\braided-parabolics
+py bp.py list
+\end{lstlisting}
+
+Either way you should see the twelve named cases and, at the bottom, which engine was found:
+
+\begin{lstlisting}
+C2-2    C2, deleted [2]
+C2-1    C2, deleted [1]
+A3-2    A3, deleted [2]
+...
+E6-2    E6, deleted [2]
+
+engine: SageMath
+\end{lstlisting}
+
+(You will see \code{engine: sympy} if you did not install Sage.) Now compute a case:
+
+\begin{lstlisting}
+python3 bp.py case A4-14          # on Windows: py bp.py case A4-14
+\end{lstlisting}
+
+\begin{lstlisting}
+A4-14   type A4, deleted [1, 4]
+  dim B1                = 6
+  weights               = (1,0,0,0), (0,0,0,1), (1,1,0,0), (0,0,1,1), (1,1,1,0), (0,1,1,1)
+  braiding spectrum     = -1:14, -q^3:1, 1:8, 1/q^2:12, q^3:1
+  quadratic relations   = 14   (so dim B2 = 22)
+  tensor-square summands= [6, 6, 3, 3, 1, 1]
+  (0.02 s, SageMath)
+\end{lstlisting}
+
+\section{How to read that output}
+
+\begin{center}
+\begin{tabular}{@{}p{4.2cm}p{10.6cm}@{}}
+\toprule
+line & meaning \\
+\midrule
+\code{dim B1} & the dimension of the degree-one part; this is the number the papers call
+$|B_1|$ or $\dim B_1$ \\
+\code{weights} & the weight of each basis element, in simple-root coordinates; they are the
+positive roots of deletion-degree one \\
+\code{braiding spectrum} & eigenvalues of $\Psi$ on $B_1\otimes B_1$ and their multiplicities;
+\code{-1:14} means the eigenvalue $-1$ occurs $14$ times \\
+\code{quadratic relations} & the dimension of $\ker(B_1\otimes B_1\to B_2)$, computed from the
+products and \emph{not} from the braiding \\
+\code{dim B2} & $\dim(B_1^{\otimes 2})$ minus the number of relations \\
+\code{tensor-square summands} & dimensions of the simple summands of $B_1\otimes B_1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Three checks you should always make.} They catch almost every kind of mistake,
+including a mistyped deletion set.
+
+\begin{enumerate}[nosep]
+\item The multiplicities in the spectrum must add up to $(\dim B_1)^2$. For \code{A4-14}:
+      $14+1+8+12+1=36=6^2$. \checkmark
+\item The number of quadratic relations must equal the multiplicity of the eigenvalue $-1$.
+      For \code{A4-14}: $14=14$. \checkmark\ (This is a theorem of the notes, not an accident; if
+      it fails, you have found something interesting or made an error.)
+\item The weights must all have coefficient $1$ at the deleted nodes. For \code{A4-14} each
+      weight has exactly one $1$ in positions $1$ and $4$. \checkmark
+\end{enumerate}
+
+\section{Workflows}
+
+\subsection*{Workflow 1: reproduce the published numbers}
+
+From the \code{braided-parabolics} directory:
+
+\begin{lstlisting}
+python3 bp.py case C2-2
+python3 bp.py case C2-1
+python3 bp.py case A3-2
+python3 bp.py case D4-2
+\end{lstlisting}
+
+These are the four cases of \S\S3--5 of the preliminary notes. Compare against
+the table at the end of this guide. If your numbers differ, stop and check the engine line: you have
+probably mistyped a deletion set.
+
+\subsection*{Workflow 2: compute a case nobody has done}
+
+Pick a type and a deletion set. The deleted nodes in the papers are the \emph{black} nodes: for
+$A_n$ the two ends $\{1,n\}$, for $B_n$ node $2$, for $C_n$ node $1$, for $D_n$ node $2$, for $E_6$
+node $2$. Run it:
+
+\begin{lstlisting}
+python3 bp.py case A6-16
+\end{lstlisting}
+
+To try a case that is not on the list, add it in two places: the \code{CASES} dictionary near the
+top of \code{bp.py} (one line, following the pattern), and then run it. Note the size limit
+discussed in \S6: up to $\dim B_1\le 12$ everything is computed; beyond that the multiplication map
+is skipped automatically.
+
+\subsection*{Workflow 3: put a table in the paper}
+
+\begin{lstlisting}
+python3 bp.py case A5-15 --tex a5-table.tex
+\end{lstlisting}
+
+writes a standalone \code{tabular} you can \verb|\input| into a paper. The columns
+are the case, $\dim B_1$, the number of quadratic relations, and the spectrum. For the full
+braiding matrices, the original author's script produces complete LaTeX tables:
+
+\begin{lstlisting}
+python3 reproduce.py --case A4-14 --tex a4-full.tex
+\end{lstlisting}
+
+\subsection*{Workflow 4: check the structural identities}
+
+\begin{lstlisting}
+python3 bp.py check D4-2
+\end{lstlisting}
+
+\begin{lstlisting}
+  associativity of the product                  ok   (sampled 64 triples)
+  coassociativity of the coproduct              ok   (on 12 elements)
+  antipode axiom                                ok   (on 8 elements)
+  ker m = ker(1 + Psi) in degree two            ok   (27 relations, all in ker(1+Psi); mult(-1)=27; dim B2 = 37)
+D4-2: all checks pass   (0.6 s)
+\end{lstlisting}
+
+Run this on any case you intend to quote. It checks the algebra axioms on a sample and the
+degree-two theorem in full.
+
+\subsection*{Workflow 5: regression testing}
+
+\begin{lstlisting}
+python3 bp.py verify
+\end{lstlisting}
+
+compares every named case against \code{cases/golden.json} and prints \code{ok} or \code{FAIL} for
+each. Run it after any change to the code, and before you believe a new number. If you add a case
+and are confident in its output, record it as the new reference with
+
+\begin{lstlisting}
+python3 bp.py golden
+\end{lstlisting}
+
+\emph{Caution:} \code{golden} overwrites the reference file. Only do it when you have checked the
+new numbers by hand or against an independent source.
+
+\subsection*{Workflow 6: write your own script}
+
+Everything the command line does is available as a library call. Save this as
+\code{my\_calc.py} inside \code{braided-parabolics} and run it with
+\code{python3 my\_calc.py}:
+
+\begin{lstlisting}
+from braided_parabolics import Parabolic
+
+P = Parabolic("D", 5, deleted=[2])        # type, rank, deleted nodes
+print("dim B1 =", P.dim)
+print("weights:", P.weights)
+print("spectrum:", P.spectrum())
+
+Psi = P.braiding_matrix()                  # matrix of Psi on B1 tensor B1
+print("minimal polynomial:", P.minimal_polynomial())
+
+for v in P.quadratic_relations():          # the relations, as vectors
+    print(P.expression(v))
+\end{lstlisting}
+
+The full list of what \code{P} can do is in the package \code{README.md}, under ``Calculation
+interface''; it is the most useful page in the package.
+
+\section{Limits you should know about}
+
+\begin{itemize}
+\item \textbf{Size.} Above $\dim B_1=12$ the multiplication map (and hence the relation count) is
+      skipped by the command line, because it does not fit in memory on a 16\,GB machine. The
+      braiding and its spectrum are still computed: for $E_6$ with node $2$ deleted
+      ($\dim B_1=20$) the spectrum is available in under a second, while the multiplication is not.
+\item \textbf{Non-simply-laced types.} The ambient shuffle algebra is a correct model of the
+      negative Borel when all roots have the same length ($A_n$, $D_n$, $E_6$--$E_8$), and for
+      the others it is not: for $C_2$ the combination
+      $F_1^2F_2-(q+q^{-1})F_1F_2F_1+F_2F_1^2$ does not vanish in it, so the ambient algebra is
+      larger than $U_q^-$. The degree-one and degree-two data still agree with the independent
+      GAP computation in every case checked ($C_2$ both deletions, $G_2$), so the published
+      numbers stand; but do not quote anything of degree three or more for $B_n$, $C_n$, $F_4$ or
+      $G_2$ from this package without checking it another way.
+\item \textbf{Which part of the quantum group.} The package works with the \emph{negative} Borel
+      and its parabolic coinvariants. It does not compute in the full quantum group, and it does not
+      yet build the dual algebra $B^*$ (see \code{../README.md}).
+\item \textbf{$q$ is generic.} The code assumes $q$ is not a root of unity. Where a characteristic
+      polynomial fails to split over $\mathbb{Q}(q)$ it raises an error rather than returning a
+      wrong answer.
+\item \textbf{Time.} Anything quoted as a fraction of a second was measured on an ordinary
+      laptop; expect a factor of a few either way.
+\end{itemize}
+
+\section{When something goes wrong}
+
+\begin{center}
+\begin{tabular}{@{}p{5.4cm}p{9.4cm}@{}}
+\toprule
+what you see & what it means and what to do \\
+\midrule
+\code{python3: command not found} & Python is not installed or not on the PATH. On Windows use
+\code{py} instead of \code{python3}; on Linux install \code{python3}. \\
+\code{ModuleNotFoundError: No module named 'sympy'} & sympy is missing: \code{sudo apt install
+python3-sympy}, or \code{python3 -m pip install --user sympy}, or on Windows
+\code{py -m pip install sympy}. \\
+\code{No such file or directory: .../cases/golden.json} & you moved \code{bp.py} away from the
+project. Keep \code{cases/} as a sibling of \code{braided-parabolics/}, or run \code{bp.py golden}
+once to regenerate it. \\
+\code{unknown case 'X'} & the name is not in the \code{CASES} dictionary; \code{bp.py list} shows
+the ones that are. \\
+the process is killed with no message & out of memory, at large $\dim B_1$. Stay at or below 12,
+or use a bigger machine; nothing has gone wrong mathematically. \\
+\code{Characteristic polynomial does not split over QQ(q)} & the eigenvalue computation needs the
+factorisation to be into linear factors; report this, it has not happened on the cases in the
+papers. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Reference table of computed cases}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+case & $\dim B_1$ & relations & spectrum \\
+\midrule
+\code{C2-2} & 3 & 3 & $q^{-4}(5),\,-1(3),\,q^{2}(1)$ \\
+\code{C2-1} & 2 & 0 & $q^{-2}(3),\,-q^{2}(1)$ \\
+\code{A3-2} & 4 & 6 & $q^{-2}(9),\,-1(6),\,q^{2}(1)$ \\
+\code{A4-14} & 6 & 14 & $q^{-2}(12),\,-1(14),\,1(8),\,\pm q^{3}$ \\
+\code{A5-15} & 8 & 27 & $q^{-2}(20),\,-1(27),\,1(15),\,\pm q^{4}$ \\
+\code{A6-16} & 10 & 44 & $q^{-2}(30),\,-1(44),\,1(24),\,\pm q^{5}$ \\
+\code{D4-2} & 8 & 27 & $q^{-2}(27),\,-1(27),\,q^{2}(9),\,-q^{4}(1)$ \\
+\code{D5-2} & 12 & 65 & $q^{-2}(60),\,-1(65),\,q^{2}(15),\,q^{4}(3),\,-q^{6}(1)$ \\
+\code{B3-2} & 6 & 14 & $q^{-4}(15),\,-1(14),\,q^{2}(3),\,q^{4}(3),\,-q^{6}(1)$ \\
+\code{C3-1} & 4 & 5 & $q^{-2}(10),\,-1(5),\,-q^{4}(1)$ \\
+\code{G2-1} & 2 & 0 & $q^{-2}(3),\,-q^{4}(1)$ \\
+\code{E6-2} & 20 & not computed & $q^{-2}(175),\,-1(189),\,q^{4}(35),\,-q^{10}(1)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\noindent The numbers in the first four rows are the ones in the papers, obtained originally by a
+completely different implementation in GAP; their agreement is the reason to trust the rest.
+
+\section*{Where to look next}
+
+\begin{itemize}[nosep]
+\item \code{braided-parabolics/README.md} --- the package's own documentation, especially the
+      table of calculations and the conventions.
+\item \code{braided-parabolics/test_parabolics.py} --- ten tests, readable as examples of what
+      the package guarantees, including the Yang--Baxter equation.
+\item \code{paper/root-vectors.pdf} and \code{paper/qlie-report.pdf} --- the mathematics behind the
+      checks, and the record of the earlier implementation and its defects.
+\item \code{resume.txt} --- where the project stands and what is open.
+\end{itemize}
+
+\end{document}

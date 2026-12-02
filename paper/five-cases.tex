@@ -150,7 +150,7 @@ This case was computed to test the counting pattern of the conjecture, and it co
 \[ \underbrace{m(m-1)}_{q\text{-commutations}}+\underbrace{m(m-1)}_{\text{commutations}}+\underbrace{(m-1)}_{\text{longer}}=(m-1)(2m+1)\quad\text{relations},\qquad \dim B_{2}=2m^{2}+m+1, \]
 which gives $14,27,44$ and $22,37,56$ for $m=3,4,5$, matching the computed values in all three cases. The same pattern predicts
 \[ \chi_{\Psi}(x)=(x-q^{-2})^{m(m+1)}(x+1)^{2m^{2}-m-1}(x-1)^{m^{2}-1}(x-q^{m})(x+q^{m}), \]
-which reproduces the computed polynomials for $m=3$ ($A_{4}$) and $m=4$ ($A_{5}$). At $n=6$ the polynomial itself was not computed: the braiding run is out of reach of the present implementation and was abandoned, so the $n=6$ case tests the relation count only.
+which reproduces the computed polynomials for $m=3$ ($A_{4}$) and $m=4$ ($A_{5}$). At $n=6$ the polynomial has since been computed by a second implementation, in a quantum shuffle model, and is $(x-q^{-2})^{30}(x+1)^{44}(x-1)^{24}(x-q^{5})(x+q^{5})$, again the predicted form; the earlier GAP run could not reach it.
 
 \section{Comparisons}
 

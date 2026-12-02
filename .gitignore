@@ -7,6 +7,12 @@ paper/*.toc
 paper/*.blg
 paper/*.out
 paper/*.synctex.gz
+docs/*.aux
+docs/*.log
+docs/*.fls
+docs/*.fdb_latexmk
+docs/*.toc
+docs/*.out
 
 # Python
 __pycache__/

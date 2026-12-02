@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "braided-parabolics"
+version = "0.1.0"
+description = "Exact SageMath calculations for braided enveloping algebras of negative quantum parabolic radicals"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+sympy = ["sympy>=1.12"]
+
+[tool.setuptools]
+packages = ["braided_parabolics"]

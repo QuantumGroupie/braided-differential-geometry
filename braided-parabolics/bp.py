@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Command-line driver for the braided parabolics package.
+
+    python3 bp.py list
+    python3 bp.py case A6-16
+    python3 bp.py case D4-2 --json
+    python3 bp.py case A4-14 --tex table.tex
+    python3 bp.py check A4-14
+    python3 bp.py golden
+    python3 bp.py verify
+
+Works under plain Python 3.10+ with sympy, and under SageMath (``sage bp.py ...``),
+which is faster on the larger cases.  See ../docs/student-guide.pdf.
+"""
+import argparse
+import json
+import re
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+from braided_parabolics import Parabolic                      # noqa: E402
+from braided_parabolics.exact import SAGE, public_scalar      # noqa: E402
+
+GOLDEN = HERE.parent / "cases" / "golden.json"
+
+# The cases named in the papers, plus a few useful larger ones.
+CASES = {
+    "C2-2":  ("C", 2, [2]),
+    "C2-1":  ("C", 2, [1]),
+    "A3-2":  ("A", 3, [2]),
+    "A4-14": ("A", 4, [1, 4]),
+    "A5-15": ("A", 5, [1, 5]),
+    "A6-16": ("A", 6, [1, 6]),
+    "B3-2":  ("B", 3, [2]),
+    "C3-1":  ("C", 3, [1]),
+    "D4-2":  ("D", 4, [2]),
+    "D5-2":  ("D", 5, [2]),
+    "G2-1":  ("G", 2, [1]),
+    "E6-2":  ("E", 6, [2]),
+}
+
+
+def build(name):
+    if name not in CASES:
+        raise SystemExit("unknown case %r; try 'bp.py list'" % name)
+    return Parabolic(*CASES[name])
+
+
+MAX_FULL = 12   # above this the multiplication map is too large on a 16 GB machine
+
+
+def canon(root):
+    """A string for an eigenvalue that does not depend on Sage vs sympy spelling.
+
+    Sage prints 1/q^2 and q^-4; sympy prints q**(-2) and q**(-4).  Normalise to the
+    first form so that cases/golden.json can be compared under either engine.
+    """
+    s = str(root).replace("**", "^").replace(" ", "")
+    m = re.fullmatch(r"q\^\((-?\d+)\)", s)
+    if m:
+        k = int(m.group(1))
+        return "1/q^%d" % -k if k < 0 else "q^%d" % k
+    m = re.fullmatch(r"q\^(-?\d+)", s)
+    if m:
+        return "1/q^%d" % -int(m.group(1)) if m.group(1).startswith("-") else s
+    return s
+
+
+def summary(P, name, full=None):
+    """Everything we can compute at this size.
+
+    ``full`` forces (True) or skips (False) the two expensive steps: the kernel of
+    multiplication and the tensor-square summands.  The default is a size test.
+    """
+    spec = {canon(public_scalar(r)): c for r, c in P.spectrum().items()}
+    if full is None:
+        full = P.dim <= MAX_FULL
+    rels = P.quadratic_relations() if full else None
+    return {
+        "case": name,
+        "family": P.family,
+        "rank": P.H.rank,
+        "deleted": sorted(P.deleted),
+        "dim_B1": P.dim,
+        "weights": [list(w) for w in P.weights],
+        "spectrum": spec,
+        "quadratic_relations": len(rels) if rels is not None else None,
+        "dim_B2": P.dim ** 2 - len(rels) if rels is not None else None,
+        "summand_dims": (sorted((len(s.basis) for s in P.summands()), reverse=True)
+                         if full else None),
+    }
+
+
+def show(d):
+    print("%s   type %s%d, deleted %s" % (d["case"], d["family"], d["rank"], d["deleted"]))
+    print("  dim B1                = %d" % d["dim_B1"])
+    print("  weights               = %s" % ", ".join(str(tuple(w)) for w in d["weights"]))
+    print("  braiding spectrum     = %s" % ", ".join(
+        "%s:%d" % (r, c) for r, c in sorted(d["spectrum"].items())))
+    if d["quadratic_relations"] is None:
+        print("  quadratic relations   = not computed (dim B1 > %d: the multiplication"
+              " map does not fit)" % MAX_FULL)
+        print("  tensor-square summands= not computed")
+    else:
+        print("  quadratic relations   = %d   (so dim B2 = %d)" % (
+            d["quadratic_relations"], d["dim_B2"]))
+        print("  tensor-square summands= %s" % d["summand_dims"])
+
+
+def tex_table(rows, path):
+    lines = [r"\begin{tabular}{@{}lrrl@{}}", r"\toprule",
+             r"case & $\dim B_1$ & rel. & spectrum \\", r"\midrule"]
+    for d in rows:
+        spec = ", ".join("%s^{%d}" % (r, c) if c > 1 else str(r)
+                         for r, c in sorted(d["spectrum"].items()))
+        lines.append(r"%s & %d & %d & $%s$ \\" % (
+            d["case"].replace("-", r",\,"), d["dim_B1"], d["quadratic_relations"], spec))
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    Path(path).write_text("\n".join(lines) + "\n")
+    print("wrote %s" % path)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="command", required=True)
+
+    sub.add_parser("list", help="list the named cases")
+
+    c = sub.add_parser("case", help="compute one case")
+    c.add_argument("name")
+    c.add_argument("--json", action="store_true")
+    c.add_argument("--tex", metavar="FILE")
+
+    k = sub.add_parser("check", help="run the structural checks on one case")
+    k.add_argument("name")
+
+    sub.add_parser("golden", help="regenerate ../cases/golden.json")
+    v = sub.add_parser("verify", help="check every case against ../cases/golden.json")
+
+    args = ap.parse_args(argv)
+
+    if args.command == "list":
+        for name in CASES:
+            print("%-7s %s%d, deleted %s" % (name, CASES[name][0], CASES[name][1], CASES[name][2]))
+        print("\nengine: %s" % ("SageMath" if SAGE else "sympy"))
+        return 0
+
+    if args.command == "case":
+        t = time.time()
+        d = summary(build(args.name), args.name)
+        if args.tex:
+            tex_table([d], args.tex)
+        if args.json:
+            print(json.dumps(d, indent=2))
+        elif not args.tex:
+            show(d)
+        print("  (%.2f s, %s)" % (time.time() - t, "SageMath" if SAGE else "sympy"),
+              file=sys.stderr)
+        return 0
+
+    if args.command == "check":
+        import checks
+        t = time.time()
+        P, results = checks.run(*CASES[args.name])
+        ok = True
+        for name, passed, detail in results:
+            print("  %-45s %s   (%s)" % (name, "ok" if passed else "FAILED", detail))
+            ok = ok and passed
+        print("%s: %s   (%.1f s)" % (args.name, "all checks pass" if ok else "FAILURES",
+                                     time.time() - t))
+        return 0 if ok else 1
+
+    if args.command == "golden":
+        data = {}
+        for name in CASES:
+            t = time.time()
+            data[name] = summary(build(name), name)
+            print("  %-7s %.2f s" % (name, time.time() - t), file=sys.stderr)
+        GOLDEN.parent.mkdir(parents=True, exist_ok=True)
+        GOLDEN.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+        print("wrote %s (%d cases)" % (GOLDEN, len(data)))
+        return 0
+
+    if args.command == "verify":
+        expected = json.loads(GOLDEN.read_text())
+        bad = 0
+        for name, want in sorted(expected.items()):
+            got = summary(build(name), name)
+            for key in ("dim_B1", "quadratic_relations", "spectrum", "weights"):
+                if got[key] != want[key]:
+                    bad += 1
+                    print("FAIL %s: %s = %r, expected %r" % (name, key, got[key], want[key]))
+            if got["dim_B1"] == want["dim_B1"] and got["spectrum"] == want["spectrum"]:
+                print("ok   %s" % name)
+        print("%d case(s), %d failure(s)" % (len(expected), bad))
+        return 0 if bad == 0 else 1
+
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

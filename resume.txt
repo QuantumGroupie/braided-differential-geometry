@@ -6,20 +6,24 @@ WHERE THINGS ARE
 -------------------------------------------------------------------------------
 Project root (this is what the Files panel shows):
 
-  A4-notes-with-section6.pdf   your notes with sections 6-8 and Appendices A,B added  (60 pp)
-  A4-report.pdf                results, defects D1-D9, suggestions, theorems T1-T9 (10 pp)
-  five-cases.pdf               the summary of the worked cases, seven of them (8 pp)
-  contact-geometry.pdf         the contact phenomenon, Q1-Q4, symplectic reframing (6 pp)
-  root-vectors.pdf             Lusztig root vectors, conventions, worked A4 + D4 (8 pp)
-  transcript.pdf               record of the working session (8 pp)
-  qlie-a4-work.tar.gz          snapshot of paper/ and qlie/ (2.3 MB)
+  README.md                  what the project is and where everything is
+  resume.txt                 this file
+  docs/student-guide.pdf     how to use the package, for someone new to all of this
 
-  paper/     the LaTeX sources of the six documents, plus qca-tables.tex (shared tables),
-             biblio.bib and halpha.bst.  transcript.tex is new.
-  qlie/      all GAP and Python scripts.  qlie/SETUP.md is the operational readme:
-             how to run a case, the environment, the conventions that cost time.
-  .ultramath/smx50uh8q/    the verification swarm's records: six members, six
-             accepted solutions, each in its own directory with scripts and logs.
+  braided-parabolics/        THE ENGINE: quantum shuffle model, Python + sympy or Sage
+    bp.py                    command line: list / case / check / golden / verify
+    checks.py                structural checks (associativity, antipode, ker m = ker(1+Psi))
+    test_parabolics.py       the package's own ten tests
+    reproduce.py             LaTeX table generator
+  cases/golden.json          reference output for the twelve named cases
+
+  paper/                     the six documents, sources and PDFs
+  *.pdf at the top level     the same six PDFs, for convenience
+  legacy/                    the old GAP + QuaGroup implementation, archived
+    README.md                why it was retired, what it is still good for
+    qlie/                    the scripts, with SETUP.md
+  refs/arxiv-0706.0455/      the published paper's LaTeX source
+  .ultramath/                verification swarms' records (excluded from git)
 
 -------------------------------------------------------------------------------
 STATE OF THE WORK
@@ -49,14 +53,21 @@ Verified cases: A4 and A5 (all elements, exact), D4 with D={2} (all eight
 elements, exact).  All in root-vectors.pdf sections 4-5, with the scripts in the
 swarm directories.
 
+Caveat found by an audit: for NON-SIMPLY-LACED types the engine's ambient shuffle
+algebra is not U_q^- (the C2 length-3 Serre relation fails there).  Degree-one and
+degree-two data still agree with GAP, so the published C2 numbers stand; do not
+quote higher-degree numbers for B/C/F/G types without checking them elsewhere.
+
 Open:
   (a) a proof for general n -- the natural statement is that the ascending
       family is F_beta K_beta for the convex word at the left end and the
       descending family for the reversed word at the right end;
   (b) containment in B and invariance under Ad_{E_j}, Ad_{F_j} for j in J,
       which is what would make Conjecture 8.1 a theorem;
-  (c) optional: the characteristic polynomial of Psi at A6.  The braiding run
-      was abandoned after 39 minutes (see below); it needs a different method.
+  (c) DONE since this file was first written: the characteristic polynomial of
+      Psi at A6 is (x-q^-2)^30 (x+1)^44 (x-1)^24 (x-q^5)(x+q^5), computed by the
+      quantum shuffle package in braided-parabolics/ in 0.1 s.  The old GAP run
+      was abandoned after 39 minutes; the fix was a different implementation.
 
 -------------------------------------------------------------------------------
 GETTING BACK UP AND RUNNING
@@ -71,10 +82,14 @@ If QuaGroup is missing, reinstall (pure GAP, no compilation):
     curl -sSL -o /tmp/q.tar.gz https://github.com/gap-packages/quagroup/releases/download/v1.8.4/quagroup-1.8.4.tar.gz
     mkdir -p ~/.gap/pkg && tar xzf /tmp/q.tar.gz -C ~/.gap/pkg && mv ~/.gap/pkg/quagroup-1.8.4 ~/.gap/pkg/quagroup
 
-Run a case (from inside qlie/):
+Run a case (the engine, from braided-parabolics/):
 
-    type:="A";; rank:=4;; deletion:=[1,4];; LogToFileOn:=false;; Read("qlieinduction.g");
-    Length(BGens);
+    python3 bp.py list          # the named cases
+    python3 bp.py case A4-14    # dimension, spectrum, relation count
+    python3 bp.py verify        # every case against cases/golden.json
+
+The old GAP route still works if you install QuaGroup (see legacy/README.md and
+legacy/qlie/SETUP.md), but nothing needs it any more.
 
 Rebuild any document (from paper/):
 
@@ -104,9 +119,8 @@ PITFALLS - all of these have cost time at least once
   2-dimensional).  Compare with the chain from the deleted node.
 
 DO NOT RE-ATTEMPT
-* The A6 braiding run: 39 minutes at full CPU, no matrix.  A5 takes 117 ms for
-  the same solve; A6 is two orders of magnitude beyond.  The relation count at
-  A6 is fine (dim B_2 = 56, 44 relations); only chi_Psi is unavailable.
+* The A6 braiding run IN GAP: 39 minutes at full CPU, no matrix.  Do not repeat
+  it.  Use braided-parabolics/ instead: same answer in 0.1 s.
 * Implementing T_i by hand on words.  AutomorphismTalpha exists.
 
 -------------------------------------------------------------------------------
