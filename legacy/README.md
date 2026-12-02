@@ -31,6 +31,23 @@ comparing the two is what exposed the defects above, and it is the natural regre
 the four published cases $C_2$ (both deletions), $A_3$ and $D_4$. It is also the only place the
 notes' original function names (`Dbar`, `Sbar`, `Braiding`, `Lg`) survive.
 
+## Degree-n cross-check
+
+`qlie/deg_crosscheck.g` computes $\dim B_n$ independently: it forms the $n$-fold products of
+`BGens` in $U_q$ and takes the rank over $\mathbb{Q}(q)$ in QuaGroup's monomial basis. That is a
+different definition from the engine's (which counts the relations in $B_1^{\otimes n}$), so it is a
+genuine check. `cases/degree34-crosscheck.txt` records the output:
+
+| case | $\dim B_1$ | $\dim B_3$ | $\dim B_4$ |
+|---|---:|---:|---:|
+| $C_2$, $D=\{2\}$ | 3 | 10 | 15 |
+| $C_2$, $D=\{1\}$ | 2 | 6 | 9 |
+| $G_2$, $D=\{1\}$ | 2 | 8 | 13 |
+| $A_3$, $D=\{2\}$ | 4 | 20 | 35 |
+
+The engine gives the same numbers, so the non-simply-laced cases agree with GAP in degree three and
+four as well as in degree two.
+
 ## Running it
 
 QuaGroup must be installed (pure GAP, no compilation):

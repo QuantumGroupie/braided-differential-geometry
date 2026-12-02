@@ -28,7 +28,7 @@ A full guide for a new user is `docs/student-guide.pdf` (source `docs/student-gu
 | `cases/golden.json` | reference output for the twelve named cases; `bp.py verify` checks against it |
 | `paper/` | the LaTeX sources and PDFs of the six documents: the notes (with §§6–8 and the appendices), the computation report, the summary of the worked cases, the contact-geometry note, the note on Lusztig root vectors, and the session transcript |
 | `docs/student-guide.pdf` | how to use the package, for someone new to Sage, Python and non-interactive work; Windows and Linux |
-| `legacy/` | the earlier GAP + QuaGroup implementation, archived. See `legacy/README.md` |
+| `legacy/` | the earlier GAP + QuaGroup implementation, archived, and still used as an independent check: see `legacy/README.md` and `cases/degree34-crosscheck.txt` |
 | `refs/arxiv-0706.0455/` | the LaTeX source of the paper, kept for reference |
 | `resume.txt` | where the work stands, how to restart it, and what is open |
 
