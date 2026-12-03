@@ -103,8 +103,16 @@ class Element:
 class Borel:
     """H = U_q^{<=}, its grading, and the Radford–Majid maps for a node deletion."""
 
-    def __init__(self, family, rank, deleted):
+    def __init__(self, family, rank, deleted, side="-"):
         self.rank = index(rank)
+        if side not in ("-", "+"):
+            raise ValueError("side must be '-' (negative Borel) or '+' (positive Borel)")
+        self.side = side
+        # Every q-exponent in the model reverses on the positive side, because
+        # that is the negative Borel with q -> q^-1 (the letter is then E_i,
+        # undressed, instead of F_i K_i).  flip = +1 reproduces the negative
+        # Borel exactly, so existing behaviour is untouched.
+        self.flip = 1 if side == "-" else -1
         self.gram = cartan_form(family, rank)
         self.nodes = tuple(range(1, self.rank+1))
         self.deleted = frozenset(map(index, deleted))
@@ -152,14 +160,23 @@ class Borel:
         w = self.weight((self._node(i),))
         return self.monomial(((), tuple(index(exponent)*v for v in w)))
 
+    def E(self, i):
+        """The undressed generator E_i; a letter only on the positive side."""
+        if self.side != "+":
+            raise ValueError("E_i does not lie in the negative Borel; there the letter is F_iK_i")
+        return self.x(i)
+
     def F(self, i):
+        """The undressed generator F_i; not an element of the positive Borel."""
+        if self.side != "-":
+            raise ValueError("F_i does not lie in the positive Borel")
         return self.x(i) * self.K(i, -1)
 
     def _shuffle(self, u, v):
         if not u or not v:
             return {u+v: one}
         out = {(u[0],)+w: a for w, a in self.shuffle(u[1:], v).items()}
-        cross = power(-sum(self.gram[i-1][v[0]-1] for i in u))
+        cross = power(-self.flip * sum(self.gram[i-1][v[0]-1] for i in u))
         for w, a in self.shuffle(u, v[1:]).items():
             add_to(out, (v[0],)+w, cross*a)
         return out
@@ -170,7 +187,7 @@ class Borel:
         for (u, t), a in x.terms.items():
             for (v, s), b in y.terms.items():
                 torus = tuple(i+j for i, j in zip(t, s))
-                factor = a*b*power(-self.pair(t, self.weight(v)))
+                factor = a*b*power(-self.flip * self.pair(t, self.weight(v)))
                 for w, c in self.shuffle(u, v).items():
                     add_to(out, (w, torus), factor*c)
         return Element(self, out)
@@ -192,7 +209,7 @@ class Borel:
             wt = self.weight(w)
             rev_cross = sum(self.gram[i-1][j-1] for k, i in enumerate(w) for j in w[:k])
             torus = tuple(-i-j for i, j in zip(t, wt))
-            exponent = -self.pair(torus, wt) - rev_cross
+            exponent = self.flip * (-self.pair(torus, wt) - rev_cross)
             add_to(out, (w[::-1], torus), (-1)**len(w)*power(exponent)*a)
         return Element(self, out)
 
@@ -218,10 +235,26 @@ class Borel:
     def in_B(self, x):
         return self.projected_delta(x, 1) == self.tensor(x, self.unit)
 
+    def in_factor(self, x, coaction="right"):
+        """Is x in the right- or the left-coinvariant space of this Borel?"""
+        if coaction == "right":
+            return self.in_B(x)
+        if coaction == "left":
+            return self.projected_delta(x, 0) == self.tensor(self.unit, x)
+        raise ValueError("coaction must be 'right' or 'left'")
+
     def coinvariant_projection(self, x):
         out = {}
         for (u, v), a in self.projected_delta(x, 1).items():
             term = self.monomial(u) * self.antipode(self.monomial(v))
+            add_scaled(out, term.terms, a)
+        return Element(self, out)
+
+    def left_projection(self, x):
+        """Projection onto the left coinvariants, m(S (x) id)(pi (x) id)Delta."""
+        out = {}
+        for (u, v), a in self.projected_delta(x, 0).items():
+            term = self.antipode(self.monomial(u)) * self.monomial(v)
             add_scaled(out, term.terms, a)
         return Element(self, out)
 
@@ -237,22 +270,33 @@ class Borel:
         return self.adjoint(self.antipode(h), x)
 
     def levi_action(self, op, i, x):
-        """Adjoint E,F,K on a coinvariant. E removes a leading j by the skew derivative."""
+        """Adjoint E, F, K on a coinvariant, on either side.
+
+        On the negative Borel ``E`` is the skew derivative valid on B (fast path).
+        On the positive Borel ``E`` is the undressed letter, and the adjoint is
+        computed from the coproduct; ``F`` is unavailable there because F_i is
+        not an element of the positive Borel (it acts on C from the Levi, but
+        that action is not needed to generate C_1).
+        """
         self.check(x)
         if i not in self.levi:
             raise ValueError("Use a retained Levi node")
-        if op == "F":
-            return self.adjoint(self.F(i), x)
         if op in ("K", "Kinv"):
             return self.adjoint(self.K(i, 1 if op == "K" else -1), x)
-        if op != "E":
-            raise ValueError("op must be E, F, K, or Kinv")
-        if not self.in_B(x):
-            raise ValueError("E is implemented on B")
-        d = self.gram[i-1][i-1]//2
-        factor = -one/(power(d)-power(-d))
-        return Element(self, {(w[1:], t): a*factor for (w, t), a in x.terms.items()
-                              if w and w[0] == i})
+        if op == "F":
+            if self.side != "-":
+                raise ValueError("ad F_j is not implemented on the positive Borel")
+            return self.adjoint(self.F(i), x)
+        if op == "E":
+            if self.side == "+":
+                return self.adjoint(self.E(i), x)
+            if not self.in_B(x):
+                raise ValueError("E is implemented on B")
+            d = self.gram[i-1][i-1]//2
+            factor = -one/(power(d)-power(-d))
+            return Element(self, {(w[1:], t): a*factor for (w, t), a in x.terms.items()
+                                  if w and w[0] == i})
+        raise ValueError("op must be E, F, K, or Kinv")
 
     def braided_coproduct(self, b):
         out = {}
