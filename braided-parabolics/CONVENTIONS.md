@@ -39,6 +39,18 @@ programs agree line for line, and the dictionary is
     H_i (paper) = \tilde K_i (Lusztig) = K_i (QuaGroup) = K(i) (engine) = K_{c_i a_i^vee}
     bare K_i (paper) = bare K_i (Lusztig) = K_{a_i^vee}      <- coroot, in neither program
 
+**Jantzen** (4.3) is indexed by *roots*, not nodes, and is the safest of the
+three texts to quote from because the convention is written into the symbol:
+
+    E_a F_b - F_b E_a = delta_{ab} (K_a - K_a^{-1})/(q_a - q_a^{-1}),
+    q_a = q^{(a,a)/2}.
+
+So his `K_a` is the dressed root operator: for `a = a_i` it is exactly
+Lusztig's `\tilde K_i`, the paper's `H_i`, and QuaGroup's / the engine's `K_i`.
+There is no coroot/dressed ambiguity to resolve in Jantzen — the subscript on
+`q_a` announces which one it is.
+
+
 The two implementations agree with each other and with the paper's `H`-notation
 in every column. The only real transfer risk is the Cartan matrix: QuaGroup's
 `CartanMatrix` is the **transpose** of Bourbaki's, but neither the code nor the
@@ -114,24 +126,29 @@ rho(e_d) = e_d (x) 1             (right coinvariant, as required)
 Both coactions come out as the note says they should, with the one-unit
 exponent. Using `-c_d e_d` would break both.
 
-## 4. What is not verified here
+## 4. Verification status of the literature rows
 
 **Lusztig is now filled in** from the author's own copy: 3.1 gives
 `E_iF_j - F_jE_i = \delta_ij (\tilde K_i - \tilde K_{-i})/(v_i - v_i^{-1})` with
 `\tilde K_i = K_{(i\cdot i/2)i}`, and 3.1.4 gives
 `\Delta F_i = F_i (x) \tilde K_{-i} + 1 (x) F_i`. That is the paper's (R4) and
 coproduct verbatim with `H_i = \tilde K_i` and `q = v`, so the paper is
-following Lusztig exactly, and no row of the table is now in doubt for the two
-sources that matter.
+following Lusztig exactly.
 
-**Jantzen remains open**, and it is the one row with a real failure mode. If
-Jantzen's `K_i` satisfies `K_i E_j K_i^{-1} = v^{a_ij} E_j` with the Cartan
-integer `a_ij` — which is the convention I expect but have not seen on paper —
-then his `K_i` is the coroot generator (Lusztig's bare `K_i`), and his
-`\Delta E_i = E_i (x) K_i + 1 (x) E_i` is *not* portable into this code: it
-would be off by `c_i` at every non-simply-laced node. The safe test, from any
-source, is the exponent in `K_i E_j K_i^{-1}`: `a_ij` means coroot-indexed,
-`(a_i,a_j)` means dressed. QuaGroup and the engine are the second kind; the
-paper and Lusztig use the first in their bare `K` and the second in `H`/`\tilde K`.
 
-Klimyk-Schmuedgen is also unchecked. Neither book is on this machine.
+**Jantzen is now filled in** as well, from 4.3:
+
+    E_a F_b - F_b E_a = delta_{ab} (K_a - K_a^{-1})/(q_a - q_a^{-1}),
+    q_a = q^{(a,a)/2},
+
+so his `K_a` is the dressed root operator — the same convention as QuaGroup and
+the engine, and for `a = a_i` literally Lusztig's `\tilde K_i`. The caution I
+raised earlier, that a coroot-indexed `K_i` would make his formulas off by `c_i`
+at every non-simply-laced node, does not apply. **The only unchecked row is
+Klimyk-Schmuedgen ch. 3**, which is not on this machine and is not decisive: it
+can corroborate the dictionary but cannot disturb it.
+
+The lesson worth keeping even with the books to hand: the exponent in
+`K_i E_j K_i^{-1}` identifies the convention. `a_ij` (the Cartan integer) means
+coroot-indexed; `(a_i,a_j)` means dressed. Check any formula against that
+before copying it into the engine.
