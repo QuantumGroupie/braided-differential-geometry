@@ -24,7 +24,7 @@ A full guide for a new user is `docs/student-guide.pdf` (source `docs/student-gu
 
 | path | what it is |
 |---|---|
-| `braided-parabolics/` | **the engine.** A quantum-shuffle model of the negative quantum Borel and its parabolic coinvariants, exact over ℚ(q). `bp.py` is the command line, `checks.py` the structural checks, `dual.py` the graded dual B*, `selfdual.py` the explicit self-pairing of B, `test_parabolics.py` and `test_dual.py` the test suites, `reproduce.py` the LaTeX-table generator |
+| `braided-parabolics/` | **the engine.** A quantum-shuffle model of the negative quantum Borel and its parabolic coinvariants, exact over ℚ(q). `bp.py` is the command line, `checks.py` the structural checks, `dual.py` the graded dual B*, `selfdual.py` the explicit self-pairing of B, `factors.py` the three braided factors B, C and C̄, `CONVENTIONS.md` the table of what K_i means in each source, `test_parabolics.py` and `test_dual.py` the test suites, `reproduce.py` the LaTeX-table generator |
 | `cases/golden.json` | reference output for the twelve named cases; `bp.py verify` checks against it |
 | `paper/` | the LaTeX sources and PDFs of the seven documents: the notes (with §§6–8 and the appendices), the computation report, the summary of the worked cases, the contact-geometry note, the note on Lusztig root vectors, the note on the dual $B'$, and the session transcript |
 | `docs/web/` | **the case explorer**: a static page where you pick a type and rank, click the Dynkin nodes to delete, and see every computed invariant. Cases not yet computed can be run in the browser (Pyodide), and the result downloaded and merged with `bp.py merge` |
@@ -92,8 +92,15 @@ dually paired **with itself**: `selfdual.py` exhibits an explicit non-degenerate
 both adjunctions in degrees $\le 3$ for $A_1$, $A_2$, $C_2$ and $A_3$. Since $B\cong\operatorname{op}(B')$
 by the Cartan involution, which fixes $q$, that is the paper's duality realised in this
 normalisation. Open: compatibility of the pairing with the braiding, more degrees, and the explicit
-Cartan-involution map. Open otherwise: a proof for general $n$, containment and invariance.
-Details in `resume.txt`.
+Cartan-involution map.
+
+In progress: the two positive factors $C$ and $\overline C=S(C)=(B')^{\mathrm{op}}$, with the same
+functionality as $B$. `borel.py` is parametrised by `side`, so the positive Borel is the same model
+with every $q$-exponent reversed; `factors.py` carries the seeds and the degree-one basis, and
+$\dim C_1=\dim B_1$ in $A_3$, $C_2$ and $A_4$. The open point is the construction of $C_1$ and
+$\overline C_1$ as spans of the coinvariant projections rather than by a raising search — see
+`resume.txt`. The torus convention that everything rests on is in `CONVENTIONS.md`.
+Open otherwise: a proof for general $n$, containment and invariance. Details in `resume.txt`.
 
 ## Provenance
 

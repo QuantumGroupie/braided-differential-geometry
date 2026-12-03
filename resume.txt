@@ -1,7 +1,97 @@
 RESUME HERE - braided enveloping algebras / NCDG project
-Last session: 2 December, ending 17:10.  GAP 4.14.0 + QuaGroup 1.8.4, SageMath 10.8, TeX Live.
-The live question is the dual B* and the positive side B': read the next block
-before anything else.
+Last session: 3 December, ending here.  GAP 4.14.0 + QuaGroup 1.8.4, SageMath 10.8, TeXLive.
+
+TWO THREADS ARE LIVE.  Read this block first.
+
+A. THE THREE FACTORS C AND Cbar (the current work).  Jan asked for the code to
+   build, besides B, the positive right-coinvariant factor C and the positive
+   left-coinvariant factor (was called Z, now written Cbar) with the same
+   functionality as B, starting with Phases 1-4 and leaving the graded dual and
+   the web plumbing for later.  Naming agreed: in the code Factor(side=...,
+   coaction=...), written names B, C, Cbar; in the write-up B, C and Cbar = Z =
+   (B')^op = S(C).  See braided-parabolics/factors.py and CONVENTIONS.md.
+
+   DONE (Phase 1, commit 4c418fa):
+   * Borel(family, rank, deleted, side='-') in borel.py.  side='+' is the
+     positive Borel: every q-exponent reverses (crossing q^{+G}, torus
+     amplitude, antipode) and the letter is E_i instead of F_iK_i.  side='-'
+     is bit-identical to the old behaviour; all 16 tests still pass.
+   * E(i), F(i) each refuse on the side where the generator is not in the
+     Borel; in_factor(x, coaction), left_projection, and levi_action now
+     dispatches on the side (ad E_j is the skew derivative on B, the honest
+     adjoint on the positive side).
+   * Verified on the positive side: associativity; Delta is an algebra map
+     (81/16/16 products in A3, A2, C2, no failures); antipode axiom;
+     Delta(x_d) = x_d(x)1 + K_d(x)x_d; S(x_d) = -q^{-2c_d}x_dK_d^{-1}, which is
+     SE_i = -H_i^{-1}E_i.
+   * factors.py: Factor and factor('B'|'C'|'Cbar', ...).  dim C_1 = dim B_1 in
+     A3 D={3}, C2 D={2}, A4 D={1,4} (3/3, 3/3, 6/6); the A3 D={3} basis is
+     [3], [2,3], [1,2,3] = the note's x1, x2, x3 up to scalar.
+
+   NEXT, IN THIS ORDER (the first one is a real obstacle, not a formality):
+   1. Build C_1 and Cbar_1 as the spans of Pi_R(w) and Pi_L(w) over words w of
+      degree one, with Pi_R = Borel.coinvariant_projection and
+      Pi_L = Borel.left_projection.  Why: the naive breadth-first search with
+      the Levi raising operator terminates on B and on C only because the Serre
+      relations kill the orbit (in A3, (ad E_2)^2 E_3 = 0 IS the Serre
+      relation).  For a torus-dressed seed the torus does not commute with the
+      raising operator, so (ad E_2)^2 (H_3^{-1}E_3) is not a multiple of
+      (ad E_2)^2 E_3 and the ambient orbit is infinite.  It is finite only in
+      the coinvariant space.  Factor('Cbar', ...) currently raises a diagnostic
+      rather than returning a wrong answer.
+   2. The braided coproduct, braiding and antipode on C and Cbar, checked to
+      land in the factor tensor the factor with zero residual.  For Cbar the
+      braiding is the right-right one, Psi_Z(z(x)w) = sum w_(1) (x)
+      S(pi_+(w_(2))) z pi_+(w_(3)) -- the second factor acts.
+   3. Phases 3-4: the same functionality as B (spectrum, eigenspaces,
+      quadratic and homogeneous relations, the structural checks), then the
+      note's four concrete claims as regression tests: dim C_n = dim B_n at
+      fixed q; the rank-one scalars q_d^{-2} for B, B' and q_d^{+2} for C,
+      Cbar; the A3 D={3} presentation x_i x_j = q^{-1} x_j x_i for i<j with
+      Psi_C(x_1(x)x_2) = q x_2(x)x_1 and Psi_C(x_2(x)x_1) = q x_1(x)x_2 +
+      (q^2-1) x_2(x)x_1, eigenvalues q^2 and -1 on the two mixed tensors; and
+      T = S omega : B -> C, T(F_dH_d) = -E_d, checked on bases.
+      S : C -> Cbar is S(E_d) = -H_d^{-1}E_d.
+
+B. THE DUAL B* (paused, not abandoned).  paper/dual-b-prime.pdf.  Settled: the
+   q -> q^-1 mirror is not B* (the degree-two invariant c.d separates them), and
+   B is dually paired with itself in degrees <= 3.  Open: braiding compatibility
+   of that pairing, more degrees, and the explicit op(B') = B map.  Nothing has
+   changed here since 2 December.
+
+-------------------------------------------------------------------------------
+CONVENTIONS: SETTLED, DO NOT RE-OPEN
+-------------------------------------------------------------------------------
+Read braided-parabolics/CONVENTIONS.md for the table and the measurements.  The
+short version:
+
+    H_i (Grabowski) = \tilde K_i (Lusztig 3.1) = K_a at a=a_i (Jantzen 4.3)
+                    = K_i (QuaGroup) = K(i) (this engine) = K_{c_i a_i^vee}
+
+and the BARE K_i of Grabowski and of Lusztig is K_{a_i^vee}, the coroot
+generator, which no program implements and which is not even expressible in the
+engine's lattice when c_i > 1 (it would need the exponent e_i/c_i).
+
+Consequences that matter:
+* The note's H_d = K_d^{c_d} is correct in the PAPER's bracket and IS the
+  engine's K(d).  Applying the c_d power to the engine's K(d) would be an error
+  of exactly c_d, visible only when c_d != 1, i.e. at the long nodes of
+  B_n, C_n, F4, G2 -- invisible in A, D, E.
+* The seed of Cbar is x(d)*K(d,-1): ONE unit of torus, not c_d units.
+* Lusztig's v is our q; q_i = q^{c_i} everywhere.
+* QuaGroup's CartanMatrix is Bourbaki's transpose; the engine's gram equals
+  QuaGroup's BilinearFormMatNF entry for entry in A3, B2, B3, C2, C3, D4, F4,
+  G2, and equals c_i C_ij.  Since neither the paper nor the engine ever uses a
+  Cartan matrix (only the symmetric form) the transposition is inert.
+* The test to apply to any source: the exponent in K_i E_j K_i^{-1}.  a_ij (the
+  Cartan integer) means coroot-indexed; (a_i,a_j) means dressed.
+* Trap that cost time twice: GeneratorsOfAlgebra in QuaGroup orders root vectors
+  by CONVEX order, so in C2 its G[2] is the vector of 2a_1+a_2, not a_2.
+* Klimyk-Schmuedgen ch. 3 is the only unchecked literature row; it cannot
+  change the answer.
+
+Swarm smx7ps14r (6 members, all accepted 3 December) verified this six ways.
+Its records are in .ultramath/smx7ps14r/.
 
 -------------------------------------------------------------------------------
 WHERE THINGS ARE
@@ -18,6 +108,8 @@ Project root (this is what the Files panel shows):
     checks.py                structural checks (associativity, antipode, ker m = ker(1+Psi))
     dual.py                  the graded dual B*
     selfdual.py              an explicit nondegenerate pairing B x B -> k (needs Sage)
+    factors.py               THE THREE FACTORS B, C, Cbar: seeds, degree-one basis
+    CONVENTIONS.md           what K_i means in each source; read before touching the torus
     test_parabolics.py       the package's own ten tests
     reproduce.py             LaTeX table generator
   cases/golden.json          reference output for the twelve named cases
@@ -236,11 +328,19 @@ DO NOT RE-ATTEMPT
 -------------------------------------------------------------------------------
 IF YOU WANT AN AI SESSION TO PICK THIS UP
 -------------------------------------------------------------------------------
-Point it at this file, then at paper/dual-b-prime.pdf for the dual question (the
-block at the top of the STATE section is the summary; the PDF has the tables and
-the reasoning).  For the root-vector conventions, paper/root-vectors.pdf.
-The earlier swarm's accepted reports are under .ultramath/smx50uh8q/ (m1 D4,
-m2 harness/C3, m3 A5, m4 dictionary, m5 recursion, m6 third construction) and
-.ultramath/smx694bxd/ (the dual; m1-m6 all accepted).  .ultramath/smx6ckscl/ is
-the run that was stopped mid-flight on 2 December: it has useful scripts but
-nothing in it was judged, so treat all of its reports as leads.
+Read this file, then braided-parabolics/CONVENTIONS.md before touching anything
+that involves the torus, then the block at the top of the STATE section.
+
+For thread A (the factors C and Cbar): the work is in braided-parabolics/
+factors.py and the parametrised borel.py; the first thing to build is the
+projection-based degree-one basis described in the NEXT list above.  The note
+being implemented is paper/parabolic-braidings.tex, whose four concrete claims
+are the regression tests (Phase 4).
+
+For thread B (the dual): paper/dual-b-prime.pdf has the tables and the
+reasoning; .ultramath/smx694bxd/ has the six accepted reports from that run.
+For the conventions audit: .ultramath/smx7ps14r/ (six accepted reports).
+For root vectors: paper/root-vectors.pdf and .ultramath/smx50uh8q/.
+
+The swarms are ephemeral and their directories are git-ignored; everything that
+matters has been copied into the committed files above.
