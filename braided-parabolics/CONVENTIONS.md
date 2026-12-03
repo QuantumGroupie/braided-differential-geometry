@@ -6,30 +6,38 @@ does the `K` of the code, the `K` of Grabowski's paper, and the `H` of
 
 **Answer: no single symbol agrees, but there is no mathematical conflict.**
 
-* the note's `H_d` = QuaGroup's `K_d` = the code's `K(d)`;
-* the paper's bare `K_d` is a *finer* generator (coroot-indexed) that appears in
-  neither implementation and cannot be expressed in the code's lattice when
-  `c_d > 1`.
+* the note's `H_d` = Lusztig's `\tilde K_d` = QuaGroup's `K_d` = the code's `K(d)`;
+* the paper's bare `K_d` (= Lusztig's bare `K_d`) is a *finer* generator
+  (coroot-indexed) that appears in neither implementation and cannot be
+  expressed in the code's lattice when `c_d > 1`.
 
-So the note is correct as written, and the code is correct as written; only the
-name `K` has been recycled. The rest of this file is the evidence.
+So the note is correct as written, the code is correct as written, and the
+paper follows Lusztig verbatim; only the name `K` has been recycled. The rest
+of this file is the evidence.
 
 ## 1. Side by side
 
 Notation: `(,)` is the symmetric invariant form, `c_i = (a_i,a_i)/2`,
 `C_ij = 2(a_i,a_j)/(a_i,a_i)` (Bourbaki's Cartan matrix), `q_i = q^{c_i}`.
 
-| | Grabowski, arXiv:0706.0455 (Def. 3.1) | QuaGroup 1.8.4 | braided-parabolics | parabolic-braidings.tex |
-|---|---|---|---|---|
-| torus generators | `K_mu`, `mu` in `Z = Z[i_1(I)]`, the **coroot** lattice | `K_i`, one per node | `K(i)` = exponent vector `e_i` in alpha-coordinates | `H_i = K_i^{c_i}` |
-| what `K_i` acts by on `E_j` | `q^{C_ij}` | `q^{(a_i,a_j)}` (measured) | `q^{(a_i,a_j)}` (measured) | — |
-| what `K_i` acts by on `F_j` | `q^{-C_ij}` | `q^{-(a_i,a_j)}` (measured) | `q^{-(a_i,a_j)}` (measured) | — |
-| so the element named `K_i` is | `K_{a_i^vee}` (coroot) | `K_{c_i a_i^vee}` | `K_{c_i a_i^vee}` | `K_{c_i a_i^vee}` |
-| coproduct on `E_i` | `E_i(x)1 + H_i (x) E_i` | `E_i(x)1 + K_i(x)E_i` | `e_i(x)1 + K_i(x)e_i` | `e_d(x)1 + H_d(x)e_d` |
-| coproduct on `F_i` | `F_i(x)H_i^{-1} + 1(x)F_i` | `F_i(x)K_i^{-1} + 1(x)F_i` | `x_i(x)1 + K_i(x)x_i`, `x_i = F_iK_i` | `b_d(x)1 + H_d(x)b_d`, `b_d = F_dH_d` |
-| `q_i` | `q^{c_i}` | `q^{B[i][i]/2}` = `q^{c_i}` | implicit in `gram` | `q^{c_i}` |
-| Cartan matrix stored | `C_ij = <i_1(i),i_2(j)>` | `CartanMatrix(R)` = `C^T` | none; `gram` = `c_i C_ij` | — |
-| symmetric form | `(,)` on `Z[I]` | `BilinearFormMatNF(R)` = `(a_i,a_j)` | `cartan_form()` = `(a_i,a_j)` | — |
+| | Grabowski, arXiv:0706.0455 (Def. 3.1) | Lusztig, *Introd. to Quantum Groups*, ch. 3 | QuaGroup 1.8.4 | braided-parabolics | parabolic-braidings.tex |
+|---|---|---|---|---|---|
+| torus generators | `K_mu`, `mu` in `Z = Z[i_1(I)]`, the **coroot** lattice | `K_mu`, `mu` in `Y` (coroot lattice); bare `K_i = K_{i_1(i)}` | `K_i`, one per node | `K(i)` = exponent vector `e_i` in alpha-coordinates | `H_i = K_i^{c_i}` |
+| the element used in the relations | `H_i := K_i^{c_i}` | `\tilde K_i := K_{(i.i/2)i}` (3.1) | `K_i` | `K(i)` | `H_i` |
+| `K_i` acts on `E_j` | `q^{C_ij}` | `\tilde K_i`: `v^{(i,j)}`; bare `K_i`: `v^{C_ij}` | `q^{(a_i,a_j)}` *(measured)* | `q^{(a_i,a_j)}` *(measured)* | — |
+| `K_i` acts on `F_j` | `q^{-C_ij}` | `\tilde K_i`: `v^{-(i,j)}` | `q^{-(a_i,a_j)}` *(measured)* | `q^{-(a_i,a_j)}` *(measured)* | — |
+| so the element named `K_i` is | `K_{a_i^vee}` (coroot) | bare `K_i` = coroot; `\tilde K_i` = `K_{c_i a_i^vee}` | `K_{c_i a_i^vee}` | `K_{c_i a_i^vee}` | `K_{c_i a_i^vee}` |
+| coproduct on `E_i` | `E_i(x)1 + H_i (x) E_i` | — | `E_i(x)1 + K_i(x)E_i` | `e_i(x)1 + K_i(x)e_i` | `e_d(x)1 + H_d(x)e_d` |
+| coproduct on `F_i` | `F_i(x)H_i^{-1} + 1(x)F_i` | `F_i(x)\tilde K_{-i} + 1(x)F_i` (3.1.4) | `F_i(x)K_i^{-1} + 1(x)F_i` | `x_i(x)1 + K_i(x)x_i`, `x_i = F_iK_i` | `b_d(x)1 + H_d(x)b_d` |
+| `q_i` | `q^{c_i}` | `v_i = v^{i.i/2} = v^{c_i}` | `q^{B[i][i]/2}` = `q^{c_i}` | implicit in `gram` | `q^{c_i}` |
+| Cartan matrix | `C_ij = <i_1(i),i_2(j)>` | `a_ij = <i,j>` on `Y x X` | `CartanMatrix(R)` = `C^T` | not used; `gram` = `c_i C_ij` | — |
+| symmetric form | `(,)` on `Z[I]` | `(,)` on `Z[I]` | `BilinearFormMatNF(R)` = `(a_i,a_j)` | `cartan_form()` = `(a_i,a_j)` | — |
+
+Lusztig's `v` is our `q`. With that substitution the three texts and both
+programs agree line for line, and the dictionary is
+
+    H_i (paper) = \tilde K_i (Lusztig) = K_i (QuaGroup) = K(i) (engine) = K_{c_i a_i^vee}
+    bare K_i (paper) = bare K_i (Lusztig) = K_{a_i^vee}      <- coroot, in neither program
 
 The two implementations agree with each other and with the paper's `H`-notation
 in every column. The only real transfer risk is the Cartan matrix: QuaGroup's
@@ -79,8 +87,8 @@ six checked). So the algebra the shuffle model builds is the paper's
 
 ## 3. Consequence for the new factors
 
-With `H_d` = the code's `K(d)` = one unit of torus, the degree-one seeds of the
-three factors are:
+With `H_d` = the code's `K(d)` = Lusztig's `\tilde K_d` = one unit of torus, the
+degree-one seeds of the three factors are:
 
 | factor | seed | code representative | torus exponent |
 |---|---|---|---|
@@ -91,7 +99,10 @@ three factors are:
 The trap: written in the paper's own symbols `z_d = K_d^{-c_d}E_d`, which
 suggests the exponent `-c_d` — two units at the long node of `C_2`. That is
 wrong in the code's coordinates, because the code's `K_d` *already is*
-`H_d = K_d^{c_d}`. Verified for `C_2`, `D={2}`:
+`H_d = K_d^{c_d}`. Lusztig writes the same thing unambiguously as
+`z_d = \tilde K_d^{-1}E_d`; the ambiguity is purely the paper's reuse of the
+letter `K`, first bare (coroot) and then dressed (`H = K^{c}`). Verified for
+`C_2`, `D={2}`:
 
 ```
 z_d = [2]K^(0,-1)        Delta z_d = 1 (x) z_d + z_d (x) K^(0,-1)
@@ -105,10 +116,22 @@ exponent. Using `-c_d e_d` would break both.
 
 ## 4. What is not verified here
 
-The literature rows (Lusztig, Introd. to Quantum Groups 3.1.1-3.1.2; Jantzen
-4.1-4.2; Klimyk-Schmuedgen ch. 3) are not in this table: none of the three books
-is on this machine, and a convention stated from memory is exactly what this
-file exists to avoid. The paper itself says its definition "is close to that of
-Lusztig", with `K_mu` indexed by `Y` there rather than by `Z`, and that it
-"resembles Jantzen". Those two rows should be filled from the printed texts
-before the paper's prose is changed.
+**Lusztig is now filled in** from the author's own copy: 3.1 gives
+`E_iF_j - F_jE_i = \delta_ij (\tilde K_i - \tilde K_{-i})/(v_i - v_i^{-1})` with
+`\tilde K_i = K_{(i\cdot i/2)i}`, and 3.1.4 gives
+`\Delta F_i = F_i (x) \tilde K_{-i} + 1 (x) F_i`. That is the paper's (R4) and
+coproduct verbatim with `H_i = \tilde K_i` and `q = v`, so the paper is
+following Lusztig exactly, and no row of the table is now in doubt for the two
+sources that matter.
+
+**Jantzen remains open**, and it is the one row with a real failure mode. If
+Jantzen's `K_i` satisfies `K_i E_j K_i^{-1} = v^{a_ij} E_j` with the Cartan
+integer `a_ij` — which is the convention I expect but have not seen on paper —
+then his `K_i` is the coroot generator (Lusztig's bare `K_i`), and his
+`\Delta E_i = E_i (x) K_i + 1 (x) E_i` is *not* portable into this code: it
+would be off by `c_i` at every non-simply-laced node. The safe test, from any
+source, is the exponent in `K_i E_j K_i^{-1}`: `a_ij` means coroot-indexed,
+`(a_i,a_j)` means dressed. QuaGroup and the engine are the second kind; the
+paper and Lusztig use the first in their bare `K` and the second in `H`/`\tilde K`.
+
+Klimyk-Schmuedgen is also unchecked. Neither book is on this machine.
