@@ -298,6 +298,15 @@ class Borel:
                                   if w and w[0] == i})
         raise ValueError("op must be E, F, K, or Kinv")
 
+    def right_action(self, h, z):
+        """z <| h = sum S(h_(1)) z h_(2), the action on the right coinvariants' mirror."""
+        self.check(h, z)
+        out = {}
+        for (u, v), a in self.coproduct(h).items():
+            term = self.antipode(self.monomial(u)) * z * self.monomial(v)
+            add_scaled(out, term.terms, a)
+        return Element(self, out)
+
     def braided_coproduct(self, b):
         out = {}
         for (u, v), a in self.coproduct(b).items():
