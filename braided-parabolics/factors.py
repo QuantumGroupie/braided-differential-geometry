@@ -45,8 +45,25 @@ construction:
 Status: degrees 0 and 1.  The braided coproduct, braiding and antipode of C and
 Cbar are the next step; B already has them in model.py and dual.py.
 """
+from itertools import product
+
 from braided_parabolics.borel import Borel
-from braided_parabolics.exact import ColumnReducer
+from braided_parabolics.exact import ColumnReducer, add_to
+
+
+def reduce_by_weight(pairs):
+    """Kill linear dependence inside each weight class; keep a basis."""
+    groups = {}
+    for w, e in pairs:
+        groups.setdefault(w, []).append(e)
+    out = []
+    for w in sorted(groups):
+        red, kept = ColumnReducer(), []
+        for e in groups[w]:
+            if red.insert(len(kept), dict(e.terms)) is None:
+                kept.append(e)
+        out.extend(kept)
+    return out
 
 # written name -> (side, coaction)
 NAMED = {
@@ -141,6 +158,54 @@ class Factor:
 
     def braided_antipode(self, x):
         return self.H.braided_antipode(x)
+
+    # -- higher degrees and the landing test -----------------------------
+    def degree_basis(self, n):
+        """A basis of the degree-n part, as reduced products of degree-one elements."""
+        if n == 0:
+            return [self.H.unit]
+        elems = []
+        for idx in product(range(self.dim), repeat=n):
+            e = self.basis[idx[0]]
+            for k in idx[1:]:
+                e = e * self.basis[k]
+            if e:
+                elems.append((self.H.weight(next(iter(e.terms))[0]), e))
+        return reduce_by_weight(elems)
+
+    def tensor_reducer(self, p, q):
+        """(reducer, rank) for the subspace F_p (x) F_q of the ambient tensor square."""
+        bp, bq = self.degree_basis(p), self.degree_basis(q)
+        red = ColumnReducer()
+        k = 0
+        for u in bp:
+            for v in bq:
+                col = {}
+                for k1, c1 in u.terms.items():
+                    for k2, c2 in v.terms.items():
+                        add_to(col, (k1, k2), c1*c2)
+                red.insert(k, col)
+                k += 1
+        return red, len(bp)*len(bq)
+
+    def coproduct_residual(self, n):
+        """Residual monomials when Delta_F is reduced into F_p (x) F_q, summed over degree n.
+
+        Reduce the whole tensor, not its individual factors: a factor of a summand
+        need not lie in the factor even when the tensor does (the same trap as in
+        dual.py).  Testing the factors separately gives spurious failures.
+        """
+        H, total = self.H, 0
+        for z in self.degree_basis(n):
+            cop = self.braided_coproduct(z)
+            splits = {(H.degree(k[0][0]), H.degree(k[1][0])) for k in cop}
+            for (p, q) in splits:
+                red, _ = self.tensor_reducer(p, q)
+                terms = {k: c for k, c in cop.items()
+                         if H.degree(k[0][0]) == p and H.degree(k[1][0]) == q}
+                residual, _ = red.reduce(terms)
+                total += len(residual)
+        return total
 
     def __repr__(self):
         return "<Factor %s%d D=%s side=%r coaction=%r dim_1=%d stable at length %s>" % (

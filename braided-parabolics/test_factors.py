@@ -118,3 +118,17 @@ def test_braided_coproduct_is_primitive_on_seeds():
             zk = min(z.terms)
             unit = f.H.unit_key
             assert dict(f.braided_coproduct(z)) == {(zk, unit): 1, (unit, zk): 1}, (case, name)
+
+
+def test_braided_coproduct_lands_in_the_factor_tensor_the_factor():
+    """Zero residual in F_p (x) F_q, degrees 1 and 2, both positive factors.
+
+    Reduced at the level of the whole tensor: a single summand's factors need not
+    lie in the factor even when the tensor does, and testing them separately gives
+    spurious failures (this is what misled two members of the swarm).
+    """
+    for case in [("A", 3, [3]), ("C", 2, [2]), ("B", 2, [2])]:
+        for name in ("C", "Cbar"):
+            f = factors.factor(name, *case)
+            for n in (1, 2):
+                assert f.coproduct_residual(n) == 0, (case, name, n, f.coproduct_residual(n))
