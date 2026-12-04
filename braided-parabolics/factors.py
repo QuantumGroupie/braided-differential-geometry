@@ -124,6 +124,24 @@ class Factor:
         self._index = seen
         self.dim = len(basis)
 
+    # -- braided structure ----------------------------------------------
+    def braided_coproduct(self, x):
+        """Delta_F(x), projected onto F (x) F in each degree split."""
+        H = self.H
+        if self.coaction == "right":
+            return H.braided_coproduct(x)
+        return H.braided_coproduct_left(x)
+
+    def braiding(self, x, y):
+        """Psi_F(x (x) y): left-left YD on C, right-right YD on Cbar."""
+        H = self.H
+        if self.coaction == "right":
+            return H.braiding(x, y)
+        return H.right_braiding(x, y)
+
+    def braided_antipode(self, x):
+        return self.H.braided_antipode(x)
+
     def __repr__(self):
         return "<Factor %s%d D=%s side=%r coaction=%r dim_1=%d stable at length %s>" % (
             self.family, self.rank, self.deleted, self.side, self.coaction,

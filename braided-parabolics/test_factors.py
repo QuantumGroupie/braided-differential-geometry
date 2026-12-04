@@ -94,3 +94,27 @@ def test_positive_antipode_axiom_on_seeds():
             for k, val in term.terms.items():
                 tot[k] = tot.get(k, 0) + c * val
         assert {k: v for k, v in tot.items() if v} == {}
+
+
+def test_rank_one_braiding_scalars():
+    """The note: q_d^-2 for B, q_d^+2 for C and Cbar, on the seed's tensor square."""
+    from braided_parabolics.exact import power
+    for case in [("A", 1, [1]), ("A", 3, [3]), ("C", 2, [2]), ("G", 2, [1])]:
+        for name, sign in (("B", -1), ("C", 1), ("Cbar", 1)):
+            f = factors.factor(name, *case)
+            d = f.deleted[0]
+            z = f.basis[0]
+            c = f.H.gram[d - 1][d - 1] // 2
+            p = f.braiding(z, z)
+            assert len(p) == 1, (case, name, p)
+            assert list(p.values())[0] == power(sign * 2 * c), (case, name, p)
+
+
+def test_braided_coproduct_is_primitive_on_seeds():
+    for case in [("A", 1, [1]), ("A", 3, [3]), ("C", 2, [2]), ("G", 2, [1])]:
+        for name in ("C", "Cbar"):
+            f = factors.factor(name, *case)
+            z = f.basis[0]
+            zk = min(z.terms)
+            unit = f.H.unit_key
+            assert dict(f.braided_coproduct(z)) == {(zk, unit): 1, (unit, zk): 1}, (case, name)

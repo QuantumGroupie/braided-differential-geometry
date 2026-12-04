@@ -307,6 +307,29 @@ class Borel:
             add_scaled(out, term.terms, a)
         return Element(self, out)
 
+    def braided_coproduct_left(self, z):
+        """Braided coproduct on the left coinvariants: (id (x) Pi_L) Delta."""
+        out = {}
+        for (u, v), a in self.coproduct(z).items():
+            p = self.left_projection(self.monomial(v))
+            for k, c in p.terms.items():
+                add_to(out, (u, k), a*c)
+        return out
+
+    def right_braiding(self, z, w):
+        """Psi_Z(z (x) w) = sum w_(0) (x) (z <| w_(1)), the right-right braiding.
+
+        delta_R(w) = (id (x) pi)Delta(w) = sum w_(0) (x) w_(1) is the right
+        coaction; this is the note's sum w_(1) (x) S(pi w_(2)) z pi(w_(3)),
+        rewritten with the coaction and the right action z <| h.
+        """
+        out = {}
+        for (u, v), a in self.projected_delta(w, 1).items():
+            act = self.right_action(self.monomial(v), z)
+            for k, c in act.terms.items():
+                add_to(out, (u, k), a*c)
+        return out
+
     def braided_coproduct(self, b):
         out = {}
         for (u, v), a in self.coproduct(b).items():
