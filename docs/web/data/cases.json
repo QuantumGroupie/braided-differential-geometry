@@ -1,5 +1,305 @@
 {
  "cases": {
+  "A1-1": {
+   "case": "A1-1",
+   "degree_dims": {
+    "3": 1,
+    "4": 1,
+    "5": 1
+   },
+   "deleted": [
+    1
+   ],
+   "dim_B1": 1,
+   "dim_B2": 1,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 1,
+   "provenance": "",
+   "quadratic_relations": 0,
+   "rank": 1,
+   "spectrum": {
+    "1/q^2": 1
+   },
+   "weights": [
+    [
+     1
+    ]
+   ]
+  },
+  "A2-1": {
+   "case": "A2-1",
+   "degree_dims": {
+    "3": 4,
+    "4": 5,
+    "5": 6
+   },
+   "deleted": [
+    1
+   ],
+   "dim_B1": 2,
+   "dim_B2": 3,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 3,
+   "provenance": "",
+   "quadratic_relations": 1,
+   "rank": 2,
+   "spectrum": {
+    "-1": 1,
+    "1/q^2": 3
+   },
+   "weights": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "A2-12": {
+   "case": "A2-12",
+   "degree_dims": {
+    "3": 6,
+    "4": 9,
+    "5": 12
+   },
+   "deleted": [
+    1,
+    2
+   ],
+   "dim_B1": 2,
+   "dim_B2": 4,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 3,
+   "provenance": "",
+   "quadratic_relations": 0,
+   "rank": 2,
+   "spectrum": {
+    "-q": 1,
+    "1/q^2": 2,
+    "q": 1
+   },
+   "weights": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  "A2-2": {
+   "case": "A2-2",
+   "degree_dims": {
+    "3": 4,
+    "4": 5,
+    "5": 6
+   },
+   "deleted": [
+    2
+   ],
+   "dim_B1": 2,
+   "dim_B2": 3,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 3,
+   "provenance": "",
+   "quadratic_relations": 1,
+   "rank": 2,
+   "spectrum": {
+    "-1": 1,
+    "1/q^2": 3
+   },
+   "weights": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "A3-1": {
+   "case": "A3-1",
+   "degree_dims": {
+    "3": 10,
+    "4": 15,
+    "5": 21
+   },
+   "deleted": [
+    1
+   ],
+   "dim_B1": 3,
+   "dim_B2": 6,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 6,
+   "provenance": "",
+   "quadratic_relations": 3,
+   "rank": 3,
+   "spectrum": {
+    "-1": 3,
+    "1/q^2": 6
+   },
+   "weights": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "A3-12": {
+   "case": "A3-12",
+   "degree_dims": {
+    "3": 16
+   },
+   "deleted": [
+    1,
+    2
+   ],
+   "dim_B1": 3,
+   "dim_B2": 8,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 6,
+   "provenance": "",
+   "quadratic_relations": 1,
+   "rank": 3,
+   "spectrum": {
+    "-1": 1,
+    "-q": 2,
+    "1/q^2": 4,
+    "q": 2
+   },
+   "weights": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "A3-123": {
+   "case": "A3-123",
+   "degree_dims": {
+    "3": 17
+   },
+   "deleted": [
+    1,
+    2,
+    3
+   ],
+   "dim_B1": 3,
+   "dim_B2": 8,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 6,
+   "provenance": "",
+   "quadratic_relations": 1,
+   "rank": 3,
+   "spectrum": {
+    "-1": 1,
+    "-q": 2,
+    "1": 1,
+    "1/q^2": 3,
+    "q": 2
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "A3-13": {
+   "case": "A3-13",
+   "degree_dims": {
+    "3": 24,
+    "4": 46
+   },
+   "deleted": [
+    1,
+    3
+   ],
+   "dim_B1": 4,
+   "dim_B2": 11,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 6,
+   "provenance": "",
+   "quadratic_relations": 5,
+   "rank": 3,
+   "spectrum": {
+    "-1": 5,
+    "-q^2": 1,
+    "1": 3,
+    "1/q^2": 6,
+    "q^2": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  },
   "A3-2": {
    "case": "A3-2",
    "degree_dims": {
@@ -43,6 +343,9 @@
     }
    },
    "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 6,
+   "provenance": "GAP 3-5",
    "quadratic_relations": 6,
    "rank": 3,
    "spectrum": {
@@ -79,15 +382,65 @@
     ]
    ]
   },
+  "A3-23": {
+   "case": "A3-23",
+   "degree_dims": {
+    "3": 16,
+    "4": 30,
+    "5": 50
+   },
+   "deleted": [
+    2,
+    3
+   ],
+   "dim_B1": 3,
+   "dim_B2": 8,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 6,
+   "provenance": "",
+   "quadratic_relations": 1,
+   "rank": 3,
+   "spectrum": {
+    "-1": 1,
+    "-q": 2,
+    "1/q^2": 4,
+    "q": 2
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  },
   "A3-3": {
    "case": "A3-3",
-   "degree_dims": {},
+   "degree_dims": {
+    "3": 10,
+    "4": 15,
+    "5": 21
+   },
    "deleted": [
     3
    ],
    "dim_B1": 3,
    "dim_B2": 6,
    "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 6,
+   "provenance": "",
    "quadratic_relations": 3,
    "rank": 3,
    "spectrum": {
@@ -116,9 +469,397 @@
     ]
    ]
   },
+  "A4-1": {
+   "case": "A4-1",
+   "degree_dims": {
+    "3": 20
+   },
+   "deleted": [
+    1
+   ],
+   "dim_B1": 4,
+   "dim_B2": 10,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 10,
+   "provenance": "",
+   "quadratic_relations": 6,
+   "rank": 4,
+   "spectrum": {
+    "-1": 6,
+    "1/q^2": 10
+   },
+   "weights": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "A4-12": {
+   "case": "A4-12",
+   "degree_dims": {
+    "3": 32
+   },
+   "deleted": [
+    1,
+    2
+   ],
+   "dim_B1": 4,
+   "dim_B2": 13,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 10,
+   "provenance": "",
+   "quadratic_relations": 3,
+   "rank": 4,
+   "spectrum": {
+    "-1": 3,
+    "-q": 3,
+    "1/q^2": 7,
+    "q": 3
+   },
+   "weights": [
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A4-123": {
+   "case": "A4-123",
+   "degree_dims": {
+    "3": 34
+   },
+   "deleted": [
+    1,
+    2,
+    3
+   ],
+   "dim_B1": 4,
+   "dim_B2": 13,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 10,
+   "provenance": "",
+   "quadratic_relations": 3,
+   "rank": 4,
+   "spectrum": {
+    "-1": 3,
+    "-q": 3,
+    "1": 2,
+    "1/q^2": 5,
+    "q": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A4-1234": {
+   "case": "A4-1234",
+   "degree_dims": {
+    "3": 34
+   },
+   "deleted": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "dim_B1": 4,
+   "dim_B2": 13,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 10,
+   "provenance": "",
+   "quadratic_relations": 3,
+   "rank": 4,
+   "spectrum": {
+    "-1": 3,
+    "-q": 3,
+    "1": 3,
+    "1/q^2": 4,
+    "q": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A4-124": {
+   "case": "A4-124",
+   "degree_dims": {
+    "3": 51
+   },
+   "deleted": [
+    1,
+    2,
+    4
+   ],
+   "dim_B1": 5,
+   "dim_B2": 18,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 10,
+   "provenance": "",
+   "quadratic_relations": 7,
+   "rank": 4,
+   "spectrum": {
+    "-1": 7,
+    "-q": 2,
+    "-q^2": 1,
+    "1": 5,
+    "1/q^2": 7,
+    "q": 2,
+    "q^2": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A4-13": {
+   "case": "A4-13",
+   "degree_dims": {
+    "3": 68
+   },
+   "deleted": [
+    1,
+    3
+   ],
+   "dim_B1": 6,
+   "dim_B2": 23,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 10,
+   "provenance": "",
+   "quadratic_relations": 13,
+   "rank": 4,
+   "spectrum": {
+    "-1": 13,
+    "-q^2": 2,
+    "1": 6,
+    "1/q^2": 12,
+    "q^2": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "A4-134": {
+   "case": "A4-134",
+   "degree_dims": {
+    "3": 51
+   },
+   "deleted": [
+    1,
+    3,
+    4
+   ],
+   "dim_B1": 5,
+   "dim_B2": 18,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 10,
+   "provenance": "",
+   "quadratic_relations": 7,
+   "rank": 4,
+   "spectrum": {
+    "-1": 7,
+    "-q": 2,
+    "-q^2": 1,
+    "1": 5,
+    "1/q^2": 7,
+    "q": 2,
+    "q^2": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
   "A4-14": {
    "case": "A4-14",
-   "degree_dims": {},
+   "degree_dims": {
+    "3": 62,
+    "4": 148
+   },
    "deleted": [
     1,
     4
@@ -160,6 +901,9 @@
     }
    },
    "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 10,
+   "provenance": "",
    "quadratic_relations": 14,
    "rank": 4,
    "spectrum": {
@@ -218,9 +962,1488 @@
     ]
    ]
   },
+  "A4-2": {
+   "case": "A4-2",
+   "degree_dims": {
+    "3": 56
+   },
+   "deleted": [
+    2
+   ],
+   "dim_B1": 6,
+   "dim_B2": 21,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 10,
+   "provenance": "",
+   "quadratic_relations": 15,
+   "rank": 4,
+   "spectrum": {
+    "-1": 15,
+    "1/q^2": 18,
+    "q^2": 3
+   },
+   "weights": [
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "A4-23": {
+   "case": "A4-23",
+   "degree_dims": {
+    "3": 36
+   },
+   "deleted": [
+    2,
+    3
+   ],
+   "dim_B1": 4,
+   "dim_B2": 14,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 10,
+   "provenance": "",
+   "quadratic_relations": 2,
+   "rank": 4,
+   "spectrum": {
+    "-1": 2,
+    "-q": 4,
+    "1/q^2": 6,
+    "q": 4
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "A4-234": {
+   "case": "A4-234",
+   "degree_dims": {
+    "3": 34
+   },
+   "deleted": [
+    2,
+    3,
+    4
+   ],
+   "dim_B1": 4,
+   "dim_B2": 13,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 10,
+   "provenance": "",
+   "quadratic_relations": 3,
+   "rank": 4,
+   "spectrum": {
+    "-1": 3,
+    "-q": 3,
+    "1": 2,
+    "1/q^2": 5,
+    "q": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "A4-24": {
+   "case": "A4-24",
+   "degree_dims": {
+    "3": 68
+   },
+   "deleted": [
+    2,
+    4
+   ],
+   "dim_B1": 6,
+   "dim_B2": 23,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 10,
+   "provenance": "",
+   "quadratic_relations": 13,
+   "rank": 4,
+   "spectrum": {
+    "-1": 13,
+    "-q^2": 2,
+    "1": 6,
+    "1/q^2": 12,
+    "q^2": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "A4-3": {
+   "case": "A4-3",
+   "degree_dims": {
+    "3": 56
+   },
+   "deleted": [
+    3
+   ],
+   "dim_B1": 6,
+   "dim_B2": 21,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 10,
+   "provenance": "",
+   "quadratic_relations": 15,
+   "rank": 4,
+   "spectrum": {
+    "-1": 15,
+    "1/q^2": 18,
+    "q^2": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "A4-34": {
+   "case": "A4-34",
+   "degree_dims": {
+    "3": 32
+   },
+   "deleted": [
+    3,
+    4
+   ],
+   "dim_B1": 4,
+   "dim_B2": 13,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 10,
+   "provenance": "",
+   "quadratic_relations": 3,
+   "rank": 4,
+   "spectrum": {
+    "-1": 3,
+    "-q": 3,
+    "1/q^2": 7,
+    "q": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "A4-4": {
+   "case": "A4-4",
+   "degree_dims": {
+    "3": 20
+   },
+   "deleted": [
+    4
+   ],
+   "dim_B1": 4,
+   "dim_B2": 10,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 10,
+   "provenance": "",
+   "quadratic_relations": 6,
+   "rank": 4,
+   "spectrum": {
+    "-1": 6,
+    "1/q^2": 10
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "A5-1": {
+   "case": "A5-1",
+   "degree_dims": {
+    "3": 35
+   },
+   "deleted": [
+    1
+   ],
+   "dim_B1": 5,
+   "dim_B2": 15,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 10,
+   "rank": 5,
+   "spectrum": {
+    "-1": 10,
+    "1/q^2": 15
+   },
+   "weights": [
+    [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "A5-12": {
+   "case": "A5-12",
+   "degree_dims": {
+    "3": 55
+   },
+   "deleted": [
+    1,
+    2
+   ],
+   "dim_B1": 5,
+   "dim_B2": 19,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 6,
+   "rank": 5,
+   "spectrum": {
+    "-1": 6,
+    "-q": 4,
+    "1/q^2": 11,
+    "q": 4
+   },
+   "weights": [
+    [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-123": {
+   "case": "A5-123",
+   "degree_dims": {
+    "3": 58
+   },
+   "deleted": [
+    1,
+    2,
+    3
+   ],
+   "dim_B1": 5,
+   "dim_B2": 19,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 6,
+   "rank": 5,
+   "spectrum": {
+    "-1": 6,
+    "-q": 4,
+    "1": 3,
+    "1/q^2": 8,
+    "q": 4
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-1234": {
+   "case": "A5-1234",
+   "degree_dims": {
+    "3": 58
+   },
+   "deleted": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "dim_B1": 5,
+   "dim_B2": 19,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 6,
+   "rank": 5,
+   "spectrum": {
+    "-1": 6,
+    "-q": 4,
+    "1": 5,
+    "1/q^2": 6,
+    "q": 4
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-12345": {
+   "case": "A5-12345",
+   "degree_dims": {
+    "3": 58
+   },
+   "deleted": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "dim_B1": 5,
+   "dim_B2": 19,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 6,
+   "rank": 5,
+   "spectrum": {
+    "-1": 6,
+    "-q": 4,
+    "1": 6,
+    "1/q^2": 5,
+    "q": 4
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-1235": {
+   "case": "A5-1235",
+   "degree_dims": {
+    "3": 83
+   },
+   "deleted": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "dim_B1": 6,
+   "dim_B2": 25,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 11,
+   "rank": 5,
+   "spectrum": {
+    "-1": 11,
+    "-q": 3,
+    "-q^2": 1,
+    "1": 9,
+    "1/q^2": 8,
+    "q": 3,
+    "q^2": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-124": {
+   "case": "A5-124",
+   "degree_dims": {
+    "3": 114
+   },
+   "deleted": [
+    1,
+    2,
+    4
+   ],
+   "dim_B1": 7,
+   "dim_B2": 32,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 17,
+   "rank": 5,
+   "spectrum": {
+    "-1": 17,
+    "-q": 2,
+    "-q^2": 2,
+    "1": 10,
+    "1/q^2": 13,
+    "q": 2,
+    "q^2": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-1245": {
+   "case": "A5-1245",
+   "degree_dims": {
+    "3": 88
+   },
+   "deleted": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "dim_B1": 6,
+   "dim_B2": 26,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 10,
+   "rank": 5,
+   "spectrum": {
+    "-1": 10,
+    "-q": 4,
+    "-q^2": 1,
+    "1": 8,
+    "1/q^2": 8,
+    "q": 4,
+    "q^2": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-125": {
+   "case": "A5-125",
+   "degree_dims": {
+    "3": 113
+   },
+   "deleted": [
+    1,
+    2,
+    5
+   ],
+   "dim_B1": 7,
+   "dim_B2": 32,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 17,
+   "rank": 5,
+   "spectrum": {
+    "-1": 17,
+    "-q": 3,
+    "-q^3": 1,
+    "1": 11,
+    "1/q^2": 13,
+    "q": 3,
+    "q^3": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-13": {
+   "case": "A5-13",
+   "degree_dims": {
+    "3": 144
+   },
+   "deleted": [
+    1,
+    3
+   ],
+   "dim_B1": 8,
+   "dim_B2": 39,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 25,
+   "rank": 5,
+   "spectrum": {
+    "-1": 25,
+    "-q^2": 3,
+    "1": 9,
+    "1/q^2": 21,
+    "q^2": 6
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-134": {
+   "case": "A5-134",
+   "degree_dims": {
+    "3": 88
+   },
+   "deleted": [
+    1,
+    3,
+    4
+   ],
+   "dim_B1": 6,
+   "dim_B2": 26,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 10,
+   "rank": 5,
+   "spectrum": {
+    "-1": 10,
+    "-q": 4,
+    "-q^2": 1,
+    "1": 7,
+    "1/q^2": 9,
+    "q": 4,
+    "q^2": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-1345": {
+   "case": "A5-1345",
+   "degree_dims": {
+    "3": 83
+   },
+   "deleted": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "dim_B1": 6,
+   "dim_B2": 25,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 11,
+   "rank": 5,
+   "spectrum": {
+    "-1": 11,
+    "-q": 3,
+    "-q^2": 1,
+    "1": 9,
+    "1/q^2": 8,
+    "q": 3,
+    "q^2": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-135": {
+   "case": "A5-135",
+   "degree_dims": {
+    "3": 153
+   },
+   "deleted": [
+    1,
+    3,
+    5
+   ],
+   "dim_B1": 8,
+   "dim_B2": 40,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 24,
+   "rank": 5,
+   "spectrum": {
+    "-1": 24,
+    "-q^2": 4,
+    "1": 16,
+    "1/q^2": 15,
+    "q^2": 5
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-14": {
+   "case": "A5-14",
+   "degree_dims": {},
+   "deleted": [
+    1,
+    4
+   ],
+   "dim_B1": 9,
+   "dim_B2": 47,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 34,
+   "rank": 5,
+   "spectrum": {
+    "-1": 34,
+    "-q^3": 2,
+    "1": 16,
+    "1/q^2": 24,
+    "q^2": 3,
+    "q^3": 2
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-145": {
+   "case": "A5-145",
+   "degree_dims": {
+    "3": 113
+   },
+   "deleted": [
+    1,
+    4,
+    5
+   ],
+   "dim_B1": 7,
+   "dim_B2": 32,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 17,
+   "rank": 5,
+   "spectrum": {
+    "-1": 17,
+    "-q": 3,
+    "-q^3": 1,
+    "1": 11,
+    "1/q^2": 13,
+    "q": 3,
+    "q^3": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
   "A5-15": {
    "case": "A5-15",
-   "degree_dims": {},
+   "degree_dims": {
+    "3": 128
+   },
    "deleted": [
     1,
     5
@@ -228,6 +2451,9 @@
    "dim_B1": 8,
    "dim_B2": 37,
    "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
    "quadratic_relations": 27,
    "rank": 5,
    "spectrum": {
@@ -306,9 +2532,1093 @@
     ]
    ]
   },
+  "A5-2": {
+   "case": "A5-2",
+   "degree_dims": {
+    "3": 120
+   },
+   "deleted": [
+    2
+   ],
+   "dim_B1": 8,
+   "dim_B2": 36,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 28,
+   "rank": 5,
+   "spectrum": {
+    "-1": 28,
+    "1/q^2": 30,
+    "q^2": 6
+   },
+   "weights": [
+    [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "A5-23": {
+   "case": "A5-23",
+   "degree_dims": {
+    "3": 65
+   },
+   "deleted": [
+    2,
+    3
+   ],
+   "dim_B1": 5,
+   "dim_B2": 21,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 4,
+   "rank": 5,
+   "spectrum": {
+    "-1": 4,
+    "-q": 6,
+    "1/q^2": 9,
+    "q": 6
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-234": {
+   "case": "A5-234",
+   "degree_dims": {
+    "3": 59
+   },
+   "deleted": [
+    2,
+    3,
+    4
+   ],
+   "dim_B1": 5,
+   "dim_B2": 19,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 6,
+   "rank": 5,
+   "spectrum": {
+    "-1": 6,
+    "-q": 4,
+    "1": 4,
+    "1/q^2": 7,
+    "q": 4
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-2345": {
+   "case": "A5-2345",
+   "degree_dims": {
+    "3": 58
+   },
+   "deleted": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "dim_B1": 5,
+   "dim_B2": 19,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 6,
+   "rank": 5,
+   "spectrum": {
+    "-1": 6,
+    "-q": 4,
+    "1": 5,
+    "1/q^2": 6,
+    "q": 4
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-235": {
+   "case": "A5-235",
+   "degree_dims": {
+    "3": 88
+   },
+   "deleted": [
+    2,
+    3,
+    5
+   ],
+   "dim_B1": 6,
+   "dim_B2": 26,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 10,
+   "rank": 5,
+   "spectrum": {
+    "-1": 10,
+    "-q": 4,
+    "-q^2": 1,
+    "1": 7,
+    "1/q^2": 9,
+    "q": 4,
+    "q^2": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-24": {
+   "case": "A5-24",
+   "degree_dims": {
+    "3": 152
+   },
+   "deleted": [
+    2,
+    4
+   ],
+   "dim_B1": 8,
+   "dim_B2": 40,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 24,
+   "rank": 5,
+   "spectrum": {
+    "-1": 24,
+    "-q^2": 4,
+    "1": 12,
+    "1/q^2": 18,
+    "q^2": 6
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-245": {
+   "case": "A5-245",
+   "degree_dims": {
+    "3": 114
+   },
+   "deleted": [
+    2,
+    4,
+    5
+   ],
+   "dim_B1": 7,
+   "dim_B2": 32,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 17,
+   "rank": 5,
+   "spectrum": {
+    "-1": 17,
+    "-q": 2,
+    "-q^2": 2,
+    "1": 10,
+    "1/q^2": 13,
+    "q": 2,
+    "q^2": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-25": {
+   "case": "A5-25",
+   "degree_dims": {},
+   "deleted": [
+    2,
+    5
+   ],
+   "dim_B1": 9,
+   "dim_B2": 47,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 34,
+   "rank": 5,
+   "spectrum": {
+    "-1": 34,
+    "-q^3": 2,
+    "1": 16,
+    "1/q^2": 24,
+    "q^2": 3,
+    "q^3": 2
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "A5-3": {
+   "case": "A5-3",
+   "degree_dims": {},
+   "deleted": [
+    3
+   ],
+   "dim_B1": 9,
+   "dim_B2": 45,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 36,
+   "rank": 5,
+   "spectrum": {
+    "-1": 36,
+    "1/q^2": 36,
+    "q^2": 9
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "A5-34": {
+   "case": "A5-34",
+   "degree_dims": {
+    "3": 65
+   },
+   "deleted": [
+    3,
+    4
+   ],
+   "dim_B1": 5,
+   "dim_B2": 21,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 4,
+   "rank": 5,
+   "spectrum": {
+    "-1": 4,
+    "-q": 6,
+    "1/q^2": 9,
+    "q": 6
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-345": {
+   "case": "A5-345",
+   "degree_dims": {
+    "3": 58
+   },
+   "deleted": [
+    3,
+    4,
+    5
+   ],
+   "dim_B1": 5,
+   "dim_B2": 19,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 6,
+   "rank": 5,
+   "spectrum": {
+    "-1": 6,
+    "-q": 4,
+    "1": 3,
+    "1/q^2": 8,
+    "q": 4
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "A5-35": {
+   "case": "A5-35",
+   "degree_dims": {
+    "3": 144
+   },
+   "deleted": [
+    3,
+    5
+   ],
+   "dim_B1": 8,
+   "dim_B2": 39,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 25,
+   "rank": 5,
+   "spectrum": {
+    "-1": 25,
+    "-q^2": 3,
+    "1": 9,
+    "1/q^2": 21,
+    "q^2": 6
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "A5-4": {
+   "case": "A5-4",
+   "degree_dims": {
+    "3": 120
+   },
+   "deleted": [
+    4
+   ],
+   "dim_B1": 8,
+   "dim_B2": 36,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 28,
+   "rank": 5,
+   "spectrum": {
+    "-1": 28,
+    "1/q^2": 30,
+    "q^2": 6
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "A5-45": {
+   "case": "A5-45",
+   "degree_dims": {
+    "3": 55
+   },
+   "deleted": [
+    4,
+    5
+   ],
+   "dim_B1": 5,
+   "dim_B2": 19,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 6,
+   "rank": 5,
+   "spectrum": {
+    "-1": 6,
+    "-q": 4,
+    "1/q^2": 11,
+    "q": 4
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "A5-5": {
+   "case": "A5-5",
+   "degree_dims": {
+    "3": 35
+   },
+   "deleted": [
+    5
+   ],
+   "dim_B1": 5,
+   "dim_B2": 15,
+   "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 15,
+   "provenance": "",
+   "quadratic_relations": 10,
+   "rank": 5,
+   "spectrum": {
+    "-1": 10,
+    "1/q^2": 15
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ]
+  },
   "A6-16": {
    "case": "A6-16",
-   "degree_dims": {},
+   "degree_dims": {
+    "3": 230
+   },
    "deleted": [
     1,
     6
@@ -316,6 +3626,9 @@
    "dim_B1": 10,
    "dim_B2": 56,
    "family": "A",
+   "ker_agrees": true,
+   "n_positive_roots": 21,
+   "provenance": "",
    "quadratic_relations": 44,
    "rank": 6,
    "spectrum": {
@@ -418,15 +3731,313 @@
     ]
    ]
   },
+  "B2-1": {
+   "case": "B2-1",
+   "degree_dims": {
+    "3": 10,
+    "4": 15,
+    "5": 21
+   },
+   "deleted": [
+    1
+   ],
+   "dim_B1": 3,
+   "dim_B2": 6,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 4,
+   "provenance": "",
+   "quadratic_relations": 3,
+   "rank": 2,
+   "spectrum": {
+    "-1": 3,
+    "1/q^4": 5,
+    "q^2": 1
+   },
+   "weights": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  "B2-12": {
+   "case": "B2-12",
+   "degree_dims": {
+    "3": 7
+   },
+   "deleted": [
+    1,
+    2
+   ],
+   "dim_B1": 2,
+   "dim_B2": 4,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 4,
+   "provenance": "",
+   "quadratic_relations": 0,
+   "rank": 2,
+   "spectrum": {
+    "-q^2": 1,
+    "1/q^2": 1,
+    "1/q^4": 1,
+    "q^2": 1
+   },
+   "weights": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  "B2-2": {
+   "case": "B2-2",
+   "degree_dims": {
+    "3": 6,
+    "4": 9,
+    "5": 12
+   },
+   "deleted": [
+    2
+   ],
+   "dim_B1": 2,
+   "dim_B2": 4,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 4,
+   "provenance": "",
+   "quadratic_relations": 0,
+   "rank": 2,
+   "spectrum": {
+    "-q^2": 1,
+    "1/q^2": 3
+   },
+   "weights": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "B3-1": {
+   "case": "B3-1",
+   "degree_dims": {
+    "3": 35
+   },
+   "deleted": [
+    1
+   ],
+   "dim_B1": 5,
+   "dim_B2": 15,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 9,
+   "provenance": "",
+   "quadratic_relations": 10,
+   "rank": 3,
+   "spectrum": {
+    "-1": 10,
+    "1/q^4": 14,
+    "q^6": 1
+   },
+   "weights": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     1,
+     2,
+     2
+    ]
+   ]
+  },
+  "B3-12": {
+   "case": "B3-12",
+   "degree_dims": {
+    "3": 33
+   },
+   "deleted": [
+    1,
+    2
+   ],
+   "dim_B1": 4,
+   "dim_B2": 13,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 9,
+   "provenance": "",
+   "quadratic_relations": 3,
+   "rank": 3,
+   "spectrum": {
+    "-1": 3,
+    "-q^2": 3,
+    "1/q^4": 6,
+    "q^2": 4
+   },
+   "weights": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "B3-123": {
+   "case": "B3-123",
+   "degree_dims": {
+    "3": 18
+   },
+   "deleted": [
+    1,
+    2,
+    3
+   ],
+   "dim_B1": 3,
+   "dim_B2": 8,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 9,
+   "provenance": "",
+   "quadratic_relations": 1,
+   "rank": 3,
+   "spectrum": {
+    "-1": 1,
+    "-q^2": 2,
+    "1": 1,
+    "1/q^2": 1,
+    "1/q^4": 2,
+    "q^2": 2
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "B3-13": {
+   "case": "B3-13",
+   "degree_dims": {
+    "3": 30
+   },
+   "deleted": [
+    1,
+    3
+   ],
+   "dim_B1": 4,
+   "dim_B2": 12,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 9,
+   "provenance": "",
+   "quadratic_relations": 4,
+   "rank": 3,
+   "spectrum": {
+    "-1": 4,
+    "-q^2": 1,
+    "-q^4": 1,
+    "1": 3,
+    "1/q^2": 3,
+    "1/q^4": 3,
+    "q^4": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  },
   "B3-2": {
    "case": "B3-2",
-   "degree_dims": {},
+   "degree_dims": {
+    "3": 62
+   },
    "deleted": [
     2
    ],
    "dim_B1": 6,
    "dim_B2": 22,
    "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 9,
+   "provenance": "",
    "quadratic_relations": 14,
    "rank": 3,
    "spectrum": {
@@ -477,6 +4088,1023 @@
     ]
    ]
   },
+  "B3-23": {
+   "case": "B3-23",
+   "degree_dims": {
+    "3": 18
+   },
+   "deleted": [
+    2,
+    3
+   ],
+   "dim_B1": 3,
+   "dim_B2": 8,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 9,
+   "provenance": "",
+   "quadratic_relations": 1,
+   "rank": 3,
+   "spectrum": {
+    "-1": 1,
+    "-q^2": 2,
+    "1/q^2": 1,
+    "1/q^4": 3,
+    "q^2": 2
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "B3-3": {
+   "case": "B3-3",
+   "degree_dims": {
+    "3": 19
+   },
+   "deleted": [
+    3
+   ],
+   "dim_B1": 3,
+   "dim_B2": 9,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 9,
+   "provenance": "",
+   "quadratic_relations": 0,
+   "rank": 3,
+   "spectrum": {
+    "-q^2": 3,
+    "1/q^2": 6
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "B4-1": {
+   "case": "B4-1",
+   "degree_dims": {},
+   "deleted": [
+    1
+   ],
+   "dim_B1": 7,
+   "dim_B2": 28,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 21,
+   "rank": 4,
+   "spectrum": {
+    "-1": 21,
+    "1/q^4": 27,
+    "q^10": 1
+   },
+   "weights": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     2
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     1,
+     2,
+     2,
+     2
+    ]
+   ]
+  },
+  "B4-12": {
+   "case": "B4-12",
+   "degree_dims": {
+    "3": 87
+   },
+   "deleted": [
+    1,
+    2
+   ],
+   "dim_B1": 6,
+   "dim_B2": 26,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 10,
+   "rank": 4,
+   "spectrum": {
+    "-1": 10,
+    "-q^2": 5,
+    "1/q^4": 15,
+    "q^2": 5,
+    "q^6": 1
+   },
+   "weights": [
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2,
+     2
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "B4-123": {
+   "case": "B4-123",
+   "degree_dims": {
+    "3": 59
+   },
+   "deleted": [
+    1,
+    2,
+    3
+   ],
+   "dim_B1": 5,
+   "dim_B2": 19,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 6,
+   "rank": 4,
+   "spectrum": {
+    "-1": 6,
+    "-q^2": 4,
+    "1": 3,
+    "1/q^4": 7,
+    "q^2": 5
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "B4-1234": {
+   "case": "B4-1234",
+   "degree_dims": {
+    "3": 35
+   },
+   "deleted": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "dim_B1": 4,
+   "dim_B2": 13,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 3,
+   "rank": 4,
+   "spectrum": {
+    "-1": 3,
+    "-q^2": 3,
+    "1": 3,
+    "1/q^2": 1,
+    "1/q^4": 3,
+    "q^2": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "B4-124": {
+   "case": "B4-124",
+   "degree_dims": {
+    "3": 58
+   },
+   "deleted": [
+    1,
+    2,
+    4
+   ],
+   "dim_B1": 5,
+   "dim_B2": 19,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 6,
+   "rank": 4,
+   "spectrum": {
+    "-1": 6,
+    "-q^2": 3,
+    "-q^4": 1,
+    "1": 5,
+    "1/q^2": 3,
+    "1/q^4": 4,
+    "q^2": 2,
+    "q^4": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "B4-13": {
+   "case": "B4-13",
+   "degree_dims": {
+    "3": 154
+   },
+   "deleted": [
+    1,
+    3
+   ],
+   "dim_B1": 8,
+   "dim_B2": 40,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 24,
+   "rank": 4,
+   "spectrum": {
+    "-1": 24,
+    "-q^4": 3,
+    "-q^6": 1,
+    "1": 9,
+    "1/q^4": 18,
+    "q^2": 3,
+    "q^4": 6
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     2
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "B4-134": {
+   "case": "B4-134",
+   "degree_dims": {
+    "3": 53
+   },
+   "deleted": [
+    1,
+    3,
+    4
+   ],
+   "dim_B1": 5,
+   "dim_B2": 18,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 7,
+   "rank": 4,
+   "spectrum": {
+    "-1": 7,
+    "-q^2": 2,
+    "-q^4": 1,
+    "1": 5,
+    "1/q^2": 1,
+    "1/q^4": 6,
+    "q^2": 2,
+    "q^4": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "B4-14": {
+   "case": "B4-14",
+   "degree_dims": {
+    "3": 83
+   },
+   "deleted": [
+    1,
+    4
+   ],
+   "dim_B1": 6,
+   "dim_B2": 25,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 11,
+   "rank": 4,
+   "spectrum": {
+    "-1": 11,
+    "-q^2": 3,
+    "-q^6": 1,
+    "1": 8,
+    "1/q^2": 6,
+    "1/q^4": 6,
+    "q^6": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "B4-2": {
+   "case": "B4-2",
+   "degree_dims": {},
+   "deleted": [
+    2
+   ],
+   "dim_B1": 10,
+   "dim_B2": 56,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 44,
+   "rank": 4,
+   "spectrum": {
+    "-1": 44,
+    "-q^10": 1,
+    "1/q^4": 42,
+    "q^4": 10,
+    "q^6": 3
+   },
+   "weights": [
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2,
+     2
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     2
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ]
+   ]
+  },
+  "B4-23": {
+   "case": "B4-23",
+   "degree_dims": {
+    "3": 67
+   },
+   "deleted": [
+    2,
+    3
+   ],
+   "dim_B1": 5,
+   "dim_B2": 21,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 4,
+   "rank": 4,
+   "spectrum": {
+    "-1": 4,
+    "-q^2": 6,
+    "1/q^4": 8,
+    "q^2": 7
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "B4-234": {
+   "case": "B4-234",
+   "degree_dims": {
+    "3": 35
+   },
+   "deleted": [
+    2,
+    3,
+    4
+   ],
+   "dim_B1": 4,
+   "dim_B2": 13,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 3,
+   "rank": 4,
+   "spectrum": {
+    "-1": 3,
+    "-q^2": 3,
+    "1": 2,
+    "1/q^2": 1,
+    "1/q^4": 4,
+    "q^2": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "B4-24": {
+   "case": "B4-24",
+   "degree_dims": {
+    "3": 78
+   },
+   "deleted": [
+    2,
+    4
+   ],
+   "dim_B1": 6,
+   "dim_B2": 24,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 12,
+   "rank": 4,
+   "spectrum": {
+    "-1": 12,
+    "-q^2": 1,
+    "-q^4": 2,
+    "1": 6,
+    "1/q^2": 3,
+    "1/q^4": 9,
+    "q^4": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "B4-3": {
+   "case": "B4-3",
+   "degree_dims": {},
+   "deleted": [
+    3
+   ],
+   "dim_B1": 9,
+   "dim_B2": 48,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 33,
+   "rank": 4,
+   "spectrum": {
+    "-1": 33,
+    "-q^6": 3,
+    "1/q^4": 30,
+    "q^2": 6,
+    "q^4": 9
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     2
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     2
+    ]
+   ]
+  },
+  "B4-34": {
+   "case": "B4-34",
+   "degree_dims": {
+    "3": 35
+   },
+   "deleted": [
+    3,
+    4
+   ],
+   "dim_B1": 4,
+   "dim_B2": 13,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 3,
+   "rank": 4,
+   "spectrum": {
+    "-1": 3,
+    "-q^2": 3,
+    "1/q^2": 1,
+    "1/q^4": 6,
+    "q^2": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "B4-4": {
+   "case": "B4-4",
+   "degree_dims": {
+    "3": 44
+   },
+   "deleted": [
+    4
+   ],
+   "dim_B1": 4,
+   "dim_B2": 16,
+   "family": "B",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 0,
+   "rank": 4,
+   "spectrum": {
+    "-q^2": 6,
+    "1/q^2": 10
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ]
+   ]
+  },
   "C2-1": {
    "case": "C2-1",
    "degree_dims": {
@@ -490,6 +5118,9 @@
    "dim_B1": 2,
    "dim_B2": 4,
    "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 4,
+   "provenance": "GAP 3-5",
    "quadratic_relations": 0,
    "rank": 2,
    "spectrum": {
@@ -508,6 +5139,40 @@
     [
      1,
      1
+    ]
+   ]
+  },
+  "C2-12": {
+   "case": "C2-12",
+   "degree_dims": {
+    "3": 7
+   },
+   "deleted": [
+    1,
+    2
+   ],
+   "dim_B1": 2,
+   "dim_B2": 4,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 4,
+   "provenance": "",
+   "quadratic_relations": 0,
+   "rank": 2,
+   "spectrum": {
+    "-q^2": 1,
+    "1/q^2": 1,
+    "1/q^4": 1,
+    "q^2": 1
+   },
+   "weights": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
     ]
    ]
   },
@@ -554,6 +5219,9 @@
     }
    },
    "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 4,
+   "provenance": "GAP 3-5",
    "quadratic_relations": 3,
    "rank": 2,
    "spectrum": {
@@ -583,13 +5251,18 @@
   },
   "C3-1": {
    "case": "C3-1",
-   "degree_dims": {},
+   "degree_dims": {
+    "3": 24
+   },
    "deleted": [
     1
    ],
    "dim_B1": 4,
    "dim_B2": 11,
    "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 9,
+   "provenance": "",
    "quadratic_relations": 5,
    "rank": 3,
    "spectrum": {
@@ -625,9 +5298,1700 @@
     ]
    ]
   },
+  "C3-12": {
+   "case": "C3-12",
+   "degree_dims": {
+    "3": 20
+   },
+   "deleted": [
+    1,
+    2
+   ],
+   "dim_B1": 3,
+   "dim_B2": 9,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 9,
+   "provenance": "",
+   "quadratic_relations": 0,
+   "rank": 3,
+   "spectrum": {
+    "-q": 2,
+    "-q^2": 1,
+    "1/q^2": 4,
+    "q": 2
+   },
+   "weights": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "C3-123": {
+   "case": "C3-123",
+   "degree_dims": {
+    "3": 18
+   },
+   "deleted": [
+    1,
+    2,
+    3
+   ],
+   "dim_B1": 3,
+   "dim_B2": 8,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 9,
+   "provenance": "",
+   "quadratic_relations": 1,
+   "rank": 3,
+   "spectrum": {
+    "-1": 1,
+    "-q": 1,
+    "-q^2": 1,
+    "1": 1,
+    "1/q^2": 2,
+    "1/q^4": 1,
+    "q": 1,
+    "q^2": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "C3-13": {
+   "case": "C3-13",
+   "degree_dims": {
+    "3": 46
+   },
+   "deleted": [
+    1,
+    3
+   ],
+   "dim_B1": 5,
+   "dim_B2": 17,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 9,
+   "provenance": "",
+   "quadratic_relations": 8,
+   "rank": 3,
+   "spectrum": {
+    "-1": 8,
+    "-q^3": 2,
+    "1": 4,
+    "1/q^2": 3,
+    "1/q^4": 5,
+    "q^2": 1,
+    "q^3": 2
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "C3-2": {
+   "case": "C3-2",
+   "degree_dims": {
+    "3": 32
+   },
+   "deleted": [
+    2
+   ],
+   "dim_B1": 4,
+   "dim_B2": 13,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 9,
+   "provenance": "",
+   "quadratic_relations": 3,
+   "rank": 3,
+   "spectrum": {
+    "-1": 3,
+    "-q^2": 3,
+    "1/q^2": 9,
+    "q^4": 1
+   },
+   "weights": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "C3-23": {
+   "case": "C3-23",
+   "degree_dims": {
+    "3": 19
+   },
+   "deleted": [
+    2,
+    3
+   ],
+   "dim_B1": 3,
+   "dim_B2": 8,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 9,
+   "provenance": "",
+   "quadratic_relations": 1,
+   "rank": 3,
+   "spectrum": {
+    "-1": 1,
+    "-q^2": 2,
+    "1/q^2": 3,
+    "1/q^4": 1,
+    "q^2": 2
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "C3-3": {
+   "case": "C3-3",
+   "degree_dims": {
+    "3": 56
+   },
+   "deleted": [
+    3
+   ],
+   "dim_B1": 6,
+   "dim_B2": 21,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 9,
+   "provenance": "",
+   "quadratic_relations": 15,
+   "rank": 3,
+   "spectrum": {
+    "-1": 15,
+    "1/q^4": 15,
+    "q^2": 6
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     2,
+     1
+    ],
+    [
+     2,
+     2,
+     1
+    ]
+   ]
+  },
+  "C4-1": {
+   "case": "C4-1",
+   "degree_dims": {
+    "3": 62
+   },
+   "deleted": [
+    1
+   ],
+   "dim_B1": 6,
+   "dim_B2": 22,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 14,
+   "rank": 4,
+   "spectrum": {
+    "-1": 14,
+    "-q^6": 1,
+    "1/q^2": 21
+   },
+   "weights": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     2,
+     2,
+     1
+    ]
+   ]
+  },
+  "C4-12": {
+   "case": "C4-12",
+   "degree_dims": {
+    "3": 61
+   },
+   "deleted": [
+    1,
+    2
+   ],
+   "dim_B1": 5,
+   "dim_B2": 20,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 5,
+   "rank": 4,
+   "spectrum": {
+    "-1": 5,
+    "-q": 4,
+    "-q^4": 1,
+    "1/q^2": 11,
+    "q": 4
+   },
+   "weights": [
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "C4-123": {
+   "case": "C4-123",
+   "degree_dims": {
+    "3": 39
+   },
+   "deleted": [
+    1,
+    2,
+    3
+   ],
+   "dim_B1": 4,
+   "dim_B2": 14,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 2,
+   "rank": 4,
+   "spectrum": {
+    "-1": 2,
+    "-q": 3,
+    "-q^2": 1,
+    "1": 2,
+    "1/q^2": 5,
+    "q": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "C4-1234": {
+   "case": "C4-1234",
+   "degree_dims": {
+    "3": 35
+   },
+   "deleted": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "dim_B1": 4,
+   "dim_B2": 13,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 3,
+   "rank": 4,
+   "spectrum": {
+    "-1": 3,
+    "-q": 2,
+    "-q^2": 1,
+    "1": 3,
+    "1/q^2": 3,
+    "1/q^4": 1,
+    "q": 2,
+    "q^2": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "C4-124": {
+   "case": "C4-124",
+   "degree_dims": {
+    "3": 83
+   },
+   "deleted": [
+    1,
+    2,
+    4
+   ],
+   "dim_B1": 6,
+   "dim_B2": 25,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 11,
+   "rank": 4,
+   "spectrum": {
+    "-1": 11,
+    "-q": 2,
+    "-q^3": 2,
+    "1": 7,
+    "1/q^2": 4,
+    "1/q^4": 5,
+    "q": 2,
+    "q^2": 1,
+    "q^3": 2
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "C4-13": {
+   "case": "C4-13",
+   "degree_dims": {
+    "3": 88
+   },
+   "deleted": [
+    1,
+    3
+   ],
+   "dim_B1": 6,
+   "dim_B2": 26,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 10,
+   "rank": 4,
+   "spectrum": {
+    "-1": 10,
+    "-q^2": 5,
+    "1": 6,
+    "1/q^2": 12,
+    "q^2": 2,
+    "q^4": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "C4-134": {
+   "case": "C4-134",
+   "degree_dims": {
+    "3": 54
+   },
+   "deleted": [
+    1,
+    3,
+    4
+   ],
+   "dim_B1": 5,
+   "dim_B2": 18,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 7,
+   "rank": 4,
+   "spectrum": {
+    "-1": 7,
+    "-q^2": 3,
+    "1": 5,
+    "1/q^2": 6,
+    "1/q^4": 1,
+    "q^2": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "C4-14": {
+   "case": "C4-14",
+   "degree_dims": {},
+   "deleted": [
+    1,
+    4
+   ],
+   "dim_B1": 9,
+   "dim_B2": 48,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 33,
+   "rank": 4,
+   "spectrum": {
+    "-1": 33,
+    "-q^4": 3,
+    "1": 15,
+    "1/q^2": 6,
+    "1/q^4": 15,
+    "q^2": 6,
+    "q^4": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     0,
+     2,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "C4-2": {
+   "case": "C4-2",
+   "degree_dims": {
+    "3": 144
+   },
+   "deleted": [
+    2
+   ],
+   "dim_B1": 8,
+   "dim_B2": 39,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 25,
+   "rank": 4,
+   "spectrum": {
+    "-1": 25,
+    "-q^4": 3,
+    "1/q^2": 30,
+    "q^2": 5,
+    "q^6": 1
+   },
+   "weights": [
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     2,
+     1
+    ]
+   ]
+  },
+  "C4-23": {
+   "case": "C4-23",
+   "degree_dims": {
+    "3": 42
+   },
+   "deleted": [
+    2,
+    3
+   ],
+   "dim_B1": 4,
+   "dim_B2": 15,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 1,
+   "rank": 4,
+   "spectrum": {
+    "-1": 1,
+    "-q": 4,
+    "-q^2": 1,
+    "1/q^2": 6,
+    "q": 4
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "C4-234": {
+   "case": "C4-234",
+   "degree_dims": {
+    "3": 35
+   },
+   "deleted": [
+    2,
+    3,
+    4
+   ],
+   "dim_B1": 4,
+   "dim_B2": 13,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 3,
+   "rank": 4,
+   "spectrum": {
+    "-1": 3,
+    "-q": 2,
+    "-q^2": 1,
+    "1": 2,
+    "1/q^2": 4,
+    "1/q^4": 1,
+    "q": 2,
+    "q^2": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "C4-24": {
+   "case": "C4-24",
+   "degree_dims": {
+    "3": 115
+   },
+   "deleted": [
+    2,
+    4
+   ],
+   "dim_B1": 7,
+   "dim_B2": 32,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 17,
+   "rank": 4,
+   "spectrum": {
+    "-1": 17,
+    "-q^3": 4,
+    "1": 8,
+    "1/q^2": 9,
+    "1/q^4": 5,
+    "q^2": 2,
+    "q^3": 4
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "C4-3": {
+   "case": "C4-3",
+   "degree_dims": {
+    "3": 92
+   },
+   "deleted": [
+    3
+   ],
+   "dim_B1": 6,
+   "dim_B2": 27,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 9,
+   "rank": 4,
+   "spectrum": {
+    "-1": 9,
+    "-q^2": 6,
+    "1/q^2": 18,
+    "q^4": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "C4-34": {
+   "case": "C4-34",
+   "degree_dims": {
+    "3": 38
+   },
+   "deleted": [
+    3,
+    4
+   ],
+   "dim_B1": 4,
+   "dim_B2": 13,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 3,
+   "rank": 4,
+   "spectrum": {
+    "-1": 3,
+    "-q^2": 3,
+    "1/q^2": 6,
+    "1/q^4": 1,
+    "q^2": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "C4-4": {
+   "case": "C4-4",
+   "degree_dims": {},
+   "deleted": [
+    4
+   ],
+   "dim_B1": 10,
+   "dim_B2": 55,
+   "family": "C",
+   "ker_agrees": true,
+   "n_positive_roots": 16,
+   "provenance": "",
+   "quadratic_relations": 45,
+   "rank": 4,
+   "spectrum": {
+    "-1": 45,
+    "1/q^4": 35,
+    "q^2": 20
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     0,
+     2,
+     2,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     2,
+     2,
+     1
+    ],
+    [
+     2,
+     2,
+     2,
+     1
+    ]
+   ]
+  },
+  "D4-1": {
+   "case": "D4-1",
+   "degree_dims": {
+    "3": 56
+   },
+   "deleted": [
+    1
+   ],
+   "dim_B1": 6,
+   "dim_B2": 21,
+   "family": "D",
+   "ker_agrees": true,
+   "n_positive_roots": 12,
+   "provenance": "",
+   "quadratic_relations": 15,
+   "rank": 4,
+   "spectrum": {
+    "-1": 15,
+    "1/q^2": 20,
+    "q^4": 1
+   },
+   "weights": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     2,
+     1,
+     1
+    ]
+   ]
+  },
+  "D4-12": {
+   "case": "D4-12",
+   "degree_dims": {
+    "3": 56
+   },
+   "deleted": [
+    1,
+    2
+   ],
+   "dim_B1": 5,
+   "dim_B2": 19,
+   "family": "D",
+   "ker_agrees": true,
+   "n_positive_roots": 12,
+   "provenance": "",
+   "quadratic_relations": 6,
+   "rank": 4,
+   "spectrum": {
+    "-1": 6,
+    "-q": 4,
+    "1/q^2": 10,
+    "q": 4,
+    "q^2": 1
+   },
+   "weights": [
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "D4-123": {
+   "case": "D4-123",
+   "degree_dims": {
+    "3": 38
+   },
+   "deleted": [
+    1,
+    2,
+    3
+   ],
+   "dim_B1": 4,
+   "dim_B2": 14,
+   "family": "D",
+   "ker_agrees": true,
+   "n_positive_roots": 12,
+   "provenance": "",
+   "quadratic_relations": 2,
+   "rank": 4,
+   "spectrum": {
+    "-1": 2,
+    "-q": 4,
+    "1": 1,
+    "1/q^2": 5,
+    "q": 4
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "D4-1234": {
+   "case": "D4-1234",
+   "degree_dims": {
+    "3": 35
+   },
+   "deleted": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "dim_B1": 4,
+   "dim_B2": 13,
+   "family": "D",
+   "ker_agrees": true,
+   "n_positive_roots": 12,
+   "provenance": "",
+   "quadratic_relations": 3,
+   "rank": 4,
+   "spectrum": {
+    "-1": 3,
+    "-q": 3,
+    "1": 3,
+    "1/q^2": 4,
+    "q": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "D4-124": {
+   "case": "D4-124",
+   "degree_dims": {
+    "3": 38
+   },
+   "deleted": [
+    1,
+    2,
+    4
+   ],
+   "dim_B1": 4,
+   "dim_B2": 14,
+   "family": "D",
+   "ker_agrees": true,
+   "n_positive_roots": 12,
+   "provenance": "",
+   "quadratic_relations": 2,
+   "rank": 4,
+   "spectrum": {
+    "-1": 2,
+    "-q": 4,
+    "1": 1,
+    "1/q^2": 5,
+    "q": 4
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "D4-13": {
+   "case": "D4-13",
+   "degree_dims": {
+    "3": 74
+   },
+   "deleted": [
+    1,
+    3
+   ],
+   "dim_B1": 6,
+   "dim_B2": 24,
+   "family": "D",
+   "ker_agrees": true,
+   "n_positive_roots": 12,
+   "provenance": "",
+   "quadratic_relations": 12,
+   "rank": 4,
+   "spectrum": {
+    "-1": 12,
+    "-q^2": 3,
+    "1": 6,
+    "1/q^2": 12,
+    "q^2": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     1
+    ]
+   ]
+  },
+  "D4-134": {
+   "case": "D4-134",
+   "degree_dims": {
+    "3": 76
+   },
+   "deleted": [
+    1,
+    3,
+    4
+   ],
+   "dim_B1": 6,
+   "dim_B2": 24,
+   "family": "D",
+   "ker_agrees": true,
+   "n_positive_roots": 12,
+   "provenance": "",
+   "quadratic_relations": 12,
+   "rank": 4,
+   "spectrum": {
+    "-1": 12,
+    "-q^2": 3,
+    "1": 9,
+    "1/q^2": 9,
+    "q^2": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "D4-14": {
+   "case": "D4-14",
+   "degree_dims": {
+    "3": 74
+   },
+   "deleted": [
+    1,
+    4
+   ],
+   "dim_B1": 6,
+   "dim_B2": 24,
+   "family": "D",
+   "ker_agrees": true,
+   "n_positive_roots": 12,
+   "provenance": "",
+   "quadratic_relations": 12,
+   "rank": 4,
+   "spectrum": {
+    "-1": 12,
+    "-q^2": 3,
+    "1": 6,
+    "1/q^2": 12,
+    "q^2": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ]
+   ]
+  },
   "D4-2": {
    "case": "D4-2",
-   "degree_dims": {},
+   "degree_dims": {
+    "3": 128
+   },
    "deleted": [
     2
    ],
@@ -666,6 +7030,9 @@
     }
    },
    "family": "D",
+   "ker_agrees": true,
+   "n_positive_roots": 12,
+   "provenance": "swarm 3",
    "quadratic_relations": 27,
    "rank": 4,
    "spectrum": {
@@ -735,6 +7102,355 @@
     ]
    ]
   },
+  "D4-23": {
+   "case": "D4-23",
+   "degree_dims": {
+    "3": 56
+   },
+   "deleted": [
+    2,
+    3
+   ],
+   "dim_B1": 5,
+   "dim_B2": 19,
+   "family": "D",
+   "ker_agrees": true,
+   "n_positive_roots": 12,
+   "provenance": "",
+   "quadratic_relations": 6,
+   "rank": 4,
+   "spectrum": {
+    "-1": 6,
+    "-q": 4,
+    "1/q^2": 10,
+    "q": 4,
+    "q^2": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     1
+    ]
+   ]
+  },
+  "D4-234": {
+   "case": "D4-234",
+   "degree_dims": {
+    "3": 38
+   },
+   "deleted": [
+    2,
+    3,
+    4
+   ],
+   "dim_B1": 4,
+   "dim_B2": 14,
+   "family": "D",
+   "ker_agrees": true,
+   "n_positive_roots": 12,
+   "provenance": "",
+   "quadratic_relations": 2,
+   "rank": 4,
+   "spectrum": {
+    "-1": 2,
+    "-q": 4,
+    "1": 1,
+    "1/q^2": 5,
+    "q": 4
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "D4-24": {
+   "case": "D4-24",
+   "degree_dims": {
+    "3": 56
+   },
+   "deleted": [
+    2,
+    4
+   ],
+   "dim_B1": 5,
+   "dim_B2": 19,
+   "family": "D",
+   "ker_agrees": true,
+   "n_positive_roots": 12,
+   "provenance": "",
+   "quadratic_relations": 6,
+   "rank": 4,
+   "spectrum": {
+    "-1": 6,
+    "-q": 4,
+    "1/q^2": 10,
+    "q": 4,
+    "q^2": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "D4-3": {
+   "case": "D4-3",
+   "degree_dims": {
+    "3": 56
+   },
+   "deleted": [
+    3
+   ],
+   "dim_B1": 6,
+   "dim_B2": 21,
+   "family": "D",
+   "ker_agrees": true,
+   "n_positive_roots": 12,
+   "provenance": "",
+   "quadratic_relations": 15,
+   "rank": 4,
+   "spectrum": {
+    "-1": 15,
+    "1/q^2": 20,
+    "q^4": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     2,
+     1,
+     1
+    ]
+   ]
+  },
+  "D4-34": {
+   "case": "D4-34",
+   "degree_dims": {
+    "3": 74
+   },
+   "deleted": [
+    3,
+    4
+   ],
+   "dim_B1": 6,
+   "dim_B2": 24,
+   "family": "D",
+   "ker_agrees": true,
+   "n_positive_roots": 12,
+   "provenance": "",
+   "quadratic_relations": 12,
+   "rank": 4,
+   "spectrum": {
+    "-1": 12,
+    "-q^2": 3,
+    "1": 6,
+    "1/q^2": 12,
+    "q^2": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "D4-4": {
+   "case": "D4-4",
+   "degree_dims": {
+    "3": 56
+   },
+   "deleted": [
+    4
+   ],
+   "dim_B1": 6,
+   "dim_B2": 21,
+   "family": "D",
+   "ker_agrees": true,
+   "n_positive_roots": 12,
+   "provenance": "",
+   "quadratic_relations": 15,
+   "rank": 4,
+   "spectrum": {
+    "-1": 15,
+    "1/q^2": 20,
+    "q^4": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     2,
+     1,
+     1
+    ]
+   ]
+  },
   "D5-2": {
    "case": "D5-2",
    "degree_dims": {},
@@ -744,6 +7460,9 @@
    "dim_B1": 12,
    "dim_B2": 79,
    "family": "D",
+   "ker_agrees": true,
+   "n_positive_roots": 20,
+   "provenance": "",
    "quadratic_relations": 65,
    "rank": 5,
    "spectrum": {
@@ -857,6 +7576,9 @@
    "dim_B1": 20,
    "dim_B2": null,
    "family": "E",
+   "ker_agrees": false,
+   "n_positive_roots": 36,
+   "provenance": "",
    "quadratic_relations": null,
    "rank": 6,
    "spectrum": {
@@ -1029,6 +7751,1029 @@
     ]
    ]
   },
+  "F4-1": {
+   "case": "F4-1",
+   "degree_dims": {},
+   "deleted": [
+    1
+   ],
+   "dim_B1": 14,
+   "dim_B2": 106,
+   "family": "F",
+   "ker_agrees": true,
+   "n_positive_roots": 24,
+   "provenance": "",
+   "quadratic_relations": 90,
+   "rank": 4,
+   "spectrum": {
+    "-1": 90,
+    "-q^14": 1,
+    "1/q^4": 84,
+    "q^6": 21
+   },
+   "weights": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     2,
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     1,
+     2,
+     2,
+     0
+    ],
+    [
+     1,
+     2,
+     2,
+     1
+    ],
+    [
+     1,
+     2,
+     2,
+     2
+    ],
+    [
+     1,
+     2,
+     3,
+     1
+    ],
+    [
+     1,
+     2,
+     3,
+     2
+    ],
+    [
+     1,
+     2,
+     4,
+     2
+    ],
+    [
+     1,
+     3,
+     4,
+     2
+    ]
+   ]
+  },
+  "F4-12": {
+   "case": "F4-12",
+   "degree_dims": {
+    "3": 132
+   },
+   "deleted": [
+    1,
+    2
+   ],
+   "dim_B1": 7,
+   "dim_B2": 34,
+   "family": "F",
+   "ker_agrees": true,
+   "n_positive_roots": 24,
+   "provenance": "",
+   "quadratic_relations": 15,
+   "rank": 4,
+   "spectrum": {
+    "-1": 15,
+    "-q^2": 6,
+    "1/q^4": 16,
+    "q^2": 12
+   },
+   "weights": [
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     2,
+     0
+    ],
+    [
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     2,
+     2
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "F4-123": {
+   "case": "F4-123",
+   "degree_dims": {
+    "3": 37
+   },
+   "deleted": [
+    1,
+    2,
+    3
+   ],
+   "dim_B1": 4,
+   "dim_B2": 13,
+   "family": "F",
+   "ker_agrees": true,
+   "n_positive_roots": 24,
+   "provenance": "",
+   "quadratic_relations": 3,
+   "rank": 4,
+   "spectrum": {
+    "-1": 3,
+    "-q^2": 3,
+    "1": 2,
+    "1/q^2": 3,
+    "1/q^4": 2,
+    "q^2": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "F4-1234": {
+   "case": "F4-1234",
+   "degree_dims": {
+    "3": 35
+   },
+   "deleted": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "dim_B1": 4,
+   "dim_B2": 13,
+   "family": "F",
+   "ker_agrees": true,
+   "n_positive_roots": 24,
+   "provenance": "",
+   "quadratic_relations": 3,
+   "rank": 4,
+   "spectrum": {
+    "-1": 3,
+    "-q": 1,
+    "-q^2": 2,
+    "1": 3,
+    "1/q^2": 2,
+    "1/q^4": 2,
+    "q": 1,
+    "q^2": 2
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "F4-124": {
+   "case": "F4-124",
+   "degree_dims": {
+    "3": 90
+   },
+   "deleted": [
+    1,
+    2,
+    4
+   ],
+   "dim_B1": 6,
+   "dim_B2": 26,
+   "family": "F",
+   "ker_agrees": true,
+   "n_positive_roots": 24,
+   "provenance": "",
+   "quadratic_relations": 10,
+   "rank": 4,
+   "spectrum": {
+    "-1": 10,
+    "-q^2": 3,
+    "-q^3": 2,
+    "1": 6,
+    "1/q^2": 3,
+    "1/q^4": 6,
+    "q^2": 4,
+    "q^3": 2
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     2,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "F4-13": {
+   "case": "F4-13",
+   "degree_dims": {
+    "3": 92
+   },
+   "deleted": [
+    1,
+    3
+   ],
+   "dim_B1": 6,
+   "dim_B2": 26,
+   "family": "F",
+   "ker_agrees": true,
+   "n_positive_roots": 24,
+   "provenance": "",
+   "quadratic_relations": 10,
+   "rank": 4,
+   "spectrum": {
+    "-1": 10,
+    "-q^2": 3,
+    "-q^4": 2,
+    "1": 6,
+    "1/q^2": 9,
+    "1/q^4": 3,
+    "q^4": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "F4-134": {
+   "case": "F4-134",
+   "degree_dims": {
+    "3": 59
+   },
+   "deleted": [
+    1,
+    3,
+    4
+   ],
+   "dim_B1": 5,
+   "dim_B2": 19,
+   "family": "F",
+   "ker_agrees": true,
+   "n_positive_roots": 24,
+   "provenance": "",
+   "quadratic_relations": 6,
+   "rank": 4,
+   "spectrum": {
+    "-1": 6,
+    "-q": 2,
+    "-q^2": 1,
+    "-q^4": 1,
+    "1": 5,
+    "1/q^2": 4,
+    "1/q^4": 3,
+    "q": 2,
+    "q^4": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "F4-14": {
+   "case": "F4-14",
+   "degree_dims": {},
+   "deleted": [
+    1,
+    4
+   ],
+   "dim_B1": 9,
+   "dim_B2": 50,
+   "family": "F",
+   "ker_agrees": true,
+   "n_positive_roots": 24,
+   "provenance": "",
+   "quadratic_relations": 31,
+   "rank": 4,
+   "spectrum": {
+    "-1": 31,
+    "-q^4": 1,
+    "-q^5": 4,
+    "1": 16,
+    "1/q^2": 10,
+    "1/q^4": 14,
+    "q^5": 4,
+    "q^6": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     0
+    ],
+    [
+     1,
+     2,
+     2,
+     0
+    ]
+   ]
+  },
+  "F4-2": {
+   "case": "F4-2",
+   "degree_dims": {},
+   "deleted": [
+    2
+   ],
+   "dim_B1": 12,
+   "dim_B2": 84,
+   "family": "F",
+   "ker_agrees": true,
+   "n_positive_roots": 24,
+   "provenance": "",
+   "quadratic_relations": 60,
+   "rank": 4,
+   "spectrum": {
+    "-1": 60,
+    "-q^6": 6,
+    "1/q^4": 45,
+    "q^2": 18,
+    "q^4": 15
+   },
+   "weights": [
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     2,
+     0
+    ],
+    [
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     2,
+     2
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     2,
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ]
+   ]
+  },
+  "F4-23": {
+   "case": "F4-23",
+   "degree_dims": {
+    "3": 42
+   },
+   "deleted": [
+    2,
+    3
+   ],
+   "dim_B1": 4,
+   "dim_B2": 14,
+   "family": "F",
+   "ker_agrees": true,
+   "n_positive_roots": 24,
+   "provenance": "",
+   "quadratic_relations": 2,
+   "rank": 4,
+   "spectrum": {
+    "-1": 2,
+    "-q^2": 4,
+    "1/q^2": 3,
+    "1/q^4": 3,
+    "q^2": 4
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "F4-234": {
+   "case": "F4-234",
+   "degree_dims": {
+    "3": 36
+   },
+   "deleted": [
+    2,
+    3,
+    4
+   ],
+   "dim_B1": 4,
+   "dim_B2": 13,
+   "family": "F",
+   "ker_agrees": true,
+   "n_positive_roots": 24,
+   "provenance": "",
+   "quadratic_relations": 3,
+   "rank": 4,
+   "spectrum": {
+    "-1": 3,
+    "-q": 1,
+    "-q^2": 2,
+    "1": 2,
+    "1/q^2": 2,
+    "1/q^4": 3,
+    "q": 1,
+    "q^2": 2
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "F4-24": {
+   "case": "F4-24",
+   "degree_dims": {
+    "3": 164
+   },
+   "deleted": [
+    2,
+    4
+   ],
+   "dim_B1": 8,
+   "dim_B2": 41,
+   "family": "F",
+   "ker_agrees": true,
+   "n_positive_roots": 24,
+   "provenance": "",
+   "quadratic_relations": 23,
+   "rank": 4,
+   "spectrum": {
+    "-1": 23,
+    "-q^3": 4,
+    "-q^6": 1,
+    "1": 8,
+    "1/q^2": 3,
+    "1/q^4": 15,
+    "q^2": 3,
+    "q^3": 4,
+    "q^4": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     2,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     0
+    ]
+   ]
+  },
+  "F4-3": {
+   "case": "F4-3",
+   "degree_dims": {
+    "3": 112
+   },
+   "deleted": [
+    3
+   ],
+   "dim_B1": 6,
+   "dim_B2": 30,
+   "family": "F",
+   "ker_agrees": true,
+   "n_positive_roots": 24,
+   "provenance": "",
+   "quadratic_relations": 6,
+   "rank": 4,
+   "spectrum": {
+    "-1": 6,
+    "-q^2": 9,
+    "1/q^2": 18,
+    "q^4": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "F4-34": {
+   "case": "F4-34",
+   "degree_dims": {
+    "3": 47
+   },
+   "deleted": [
+    3,
+    4
+   ],
+   "dim_B1": 4,
+   "dim_B2": 16,
+   "family": "F",
+   "ker_agrees": true,
+   "n_positive_roots": 24,
+   "provenance": "",
+   "quadratic_relations": 0,
+   "rank": 4,
+   "spectrum": {
+    "-q": 3,
+    "-q^2": 3,
+    "1/q^2": 7,
+    "q": 3
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "F4-4": {
+   "case": "F4-4",
+   "degree_dims": {},
+   "deleted": [
+    4
+   ],
+   "dim_B1": 8,
+   "dim_B2": 43,
+   "family": "F",
+   "ker_agrees": true,
+   "n_positive_roots": 24,
+   "provenance": "",
+   "quadratic_relations": 21,
+   "rank": 4,
+   "spectrum": {
+    "-1": 21,
+    "-q^4": 7,
+    "1/q^2": 35,
+    "q^10": 1
+   },
+   "weights": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     2,
+     2,
+     1
+    ],
+    [
+     1,
+     2,
+     3,
+     1
+    ]
+   ]
+  },
   "G2-1": {
    "case": "G2-1",
    "degree_dims": {
@@ -1042,6 +8787,9 @@
    "dim_B1": 2,
    "dim_B2": 4,
    "family": "G",
+   "ker_agrees": true,
+   "n_positive_roots": 6,
+   "provenance": "GAP 3-5",
    "quadratic_relations": 0,
    "rank": 2,
    "spectrum": {
@@ -1059,6 +8807,81 @@
     ],
     [
      1,
+     1
+    ]
+   ]
+  },
+  "G2-12": {
+   "case": "G2-12",
+   "degree_dims": {
+    "3": 7
+   },
+   "deleted": [
+    1,
+    2
+   ],
+   "dim_B1": 2,
+   "dim_B2": 4,
+   "family": "G",
+   "ker_agrees": true,
+   "n_positive_roots": 6,
+   "provenance": "",
+   "quadratic_relations": 0,
+   "rank": 2,
+   "spectrum": {
+    "-q^3": 1,
+    "1/q^2": 1,
+    "1/q^6": 1,
+    "q^3": 1
+   },
+   "weights": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  "G2-2": {
+   "case": "G2-2",
+   "degree_dims": {
+    "3": 24
+   },
+   "deleted": [
+    2
+   ],
+   "dim_B1": 4,
+   "dim_B2": 11,
+   "family": "G",
+   "ker_agrees": true,
+   "n_positive_roots": 6,
+   "provenance": "",
+   "quadratic_relations": 5,
+   "rank": 2,
+   "spectrum": {
+    "-1": 5,
+    "-q^6": 1,
+    "1/q^6": 7,
+    "q^4": 3
+   },
+   "weights": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
      1
     ]
    ]

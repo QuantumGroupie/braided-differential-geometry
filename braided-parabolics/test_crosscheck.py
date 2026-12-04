@@ -99,16 +99,35 @@ class CrossCheck(unittest.TestCase):
                              "%s: dim B_%d, GAP says %d" % (key, degree, got))
 
     def test_web_data_matches_golden(self):
-        """docs/web/data/cases.json must be an up-to-date copy of cases/golden.json."""
+        """Every golden case must appear in the web data, with the same numbers.
+
+        The web data now also carries the whole sweep table (cases/all-cases.json),
+        so it is a superset of the golden cases rather than an exact copy.
+        """
         golden = json.loads((ROOT / "cases" / "golden.json").read_text())
         web = json.loads((ROOT / "docs" / "web" / "data" / "cases.json").read_text())
-        self.assertEqual(set(web["cases"]), set(golden),
+        missing = set(golden) - set(web["cases"])
+        self.assertEqual(missing, set(),
                          "the web data is out of date: run 'python3 bp.py webbuild'")
         for key, entry in golden.items():
             for field in ("dim_B1", "spectrum", "quadratic_relations", "dim_B2"):
                 self.assertEqual(web["cases"][key][field], entry[field],
                                  "%s: %s differs between the web data and the golden file"
                                  % (key, field))
+
+    def test_web_data_carries_the_sweep_table(self):
+        """The page should offer every case of cases/computed-cases.md."""
+        import re
+        table = (ROOT / "cases" / "computed-cases.md").read_text()
+        keys = set()
+        for line in table.splitlines():
+            m = re.match(r"\|\s*([A-G])(\d)\s*\|\s*\{([\d,]*)\}\s*\|", line)
+            if m:
+                d = "".join(sorted(m.group(3).split(",")))
+                keys.add("%s%s-%s" % (m.group(1), m.group(2), d))
+        web = json.loads((ROOT / "docs" / "web" / "data" / "cases.json").read_text())
+        self.assertEqual(keys - set(web["cases"]), set(),
+                         "some computed case is missing from the web data")
 
 
 if __name__ == "__main__":

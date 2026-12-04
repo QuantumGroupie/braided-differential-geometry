@@ -130,6 +130,69 @@ def tex_table(rows, path):
 
 
 
+def build_all_cases():
+    """Write ../cases/all-cases.json from the merged table in cases/computed-cases.md.
+
+    The table is the reference for what has been computed; this adds the one
+    thing it does not carry, the weights of the degree-one basis, which the web
+    page displays.  Everything else is copied across verbatim so that the page
+    and the table cannot drift apart.
+    """
+    import re
+    src = HERE.parent / "cases" / "computed-cases.md"
+    rows = {}
+    for line in src.read_text().splitlines():
+        m = re.match(r"\|\s*([A-G])(\d)\s*\|\s*\{([\d,]*)\}\s*\|(.*)\|\s*$", line)
+        if not m or "case" in m.group(1):
+            continue
+        family, rank, D = m.group(1), int(m.group(2)), [int(x) for x in m.group(3).split(",") if x]
+        cells = [c.strip() for c in m.group(4).split("|")]
+        if len(cells) < 12:
+            continue
+        def num(x):
+            return None if x in ("--", "", "n/a", "?" "**NO**") else int(x)
+        key = case_key(family, rank, D)
+        P = Parabolic(family, rank, D)
+        entry = {
+            "case": key, "family": family, "rank": rank, "deleted": D,
+            "n_positive_roots": num(cells[0]),
+            "weights": sorted(P.H.weight(next(iter(b.terms))[0]) for b in P.basis),
+            "dim_B1": num(cells[4]),
+            "quadratic_relations": num(cells[5]),
+            "dim_B2": num(cells[6]),
+            "spectrum": {},
+            "ker_agrees": cells[10].lower().startswith("yes"),
+            "provenance": cells[11],
+            "degree_dims": {},
+        }
+        for n, idx in ((3, 7), (4, 8), (5, 9)):
+            v = num(cells[idx])
+            if v is not None:
+                entry["degree_dims"][str(n)] = v
+        rows[key] = entry
+    # spectra and summands come from the sweep output where we have them
+    for path, source in ((HERE / ".." / ".scratch" / "sweep2.out", "sweep"),):
+        pass
+    # preserve anything the table does not carry (spectra, summands, duals)
+    out0 = HERE.parent / "cases" / "all-cases.json"
+    if out0.exists():
+        prev = json.loads(out0.read_text()).get("cases", {})
+        for key, entry in rows.items():
+            old = prev.get(key, {})
+            for f in ("spectrum", "summand_dims", "dual"):
+                if old.get(f):
+                    entry[f] = old[f]
+    out = HERE.parent / "cases" / "all-cases.json"
+    out.write_text(json.dumps({"cases": rows}, indent=1, sort_keys=True) + "\n")
+    return len(rows)
+
+
+def cmd_allcases():
+    n = build_all_cases()
+    print("wrote cases/all-cases.json (%d cases) from cases/computed-cases.md" % n)
+    return 0
+
+
 def web_build(quiet=False):
     """Refresh docs/web/data/cases.json and the copy of the engine it loads."""
     import shutil
@@ -139,10 +202,15 @@ def web_build(quiet=False):
     degrees_file = root / "cases" / "degrees.json"
     degrees = json.loads(degrees_file.read_text()) if degrees_file.exists() else {}
     cases = {}
+    all_cases = root / "cases" / "all-cases.json"
+    if all_cases.exists():
+        cases = json.loads(all_cases.read_text()).get("cases", {})
     for key, entry in data.items():
         entry = dict(entry)
-        entry["degree_dims"] = degrees.get(key, {})
-        cases[key] = entry
+        merged = dict(cases.get(key, {}))
+        merged.update(entry)
+        merged["degree_dims"] = dict(degrees.get(key, {}), **merged.get("degree_dims", {}))
+        cases[key] = merged
     (web / "data").mkdir(parents=True, exist_ok=True)
     payload = {"cases": cases,
                "engine": "SageMath" if SAGE else "sympy",
@@ -272,6 +340,7 @@ def main(argv=None):
     sr = sub.add_parser("serre", help="check the quantum Serre relations in every type")
     sr.add_argument("--all", action="store_true", help="include E7 and E8 (slow)")
 
+    sub.add_parser("allcases", help="regenerate ../cases/all-cases.json from the merged table")
     sub.add_parser("webbuild", help="regenerate the data and engine copy used by docs/web")
     mg = sub.add_parser("merge", help="merge a result downloaded from the web page")
     mg.add_argument("file")
@@ -339,6 +408,9 @@ def main(argv=None):
 
     if args.command == "dual":
         return cmd_dual(args.name, args.N, args.json, args.record)
+
+    if args.command == "allcases":
+        return cmd_allcases()
 
     if args.command == "webbuild":
         return web_build()

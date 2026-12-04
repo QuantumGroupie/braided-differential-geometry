@@ -151,6 +151,13 @@ function tableRows(entry) {
   } else {
     rows.push(['quadratic relations', 'not computed (dim B<sub>1</sub> too large)']);
   }
+  if (entry.ker_agrees !== undefined) {
+    rows.push(['ker m = ker(1+&Psi;)',
+      entry.ker_agrees ? 'yes, in degree two' : 'no &mdash; see cases/computed-cases.md']);
+  }
+  if (entry.provenance) {
+    rows.push(['provenance', entry.provenance]);
+  }
   if (entry.summand_dims && entry.summand_dims.length) {
     rows.push(['tensor-square summands', '[' + entry.summand_dims.join(', ') + ']']);
   }
