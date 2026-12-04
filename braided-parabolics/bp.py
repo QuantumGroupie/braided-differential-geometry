@@ -23,6 +23,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from braided_parabolics import Parabolic                      # noqa: E402
+from braided_parabolics.exact import ColumnReducer             # noqa: E402
+from itertools import product                                  # noqa: E402
 from braided_parabolics.exact import SAGE, public_scalar      # noqa: E402
 from websupport import canon, case_key, compute as web_compute, dumps  # noqa: E402
 
@@ -201,13 +203,33 @@ def cmd_dual(name, N, as_json, record):
             for i in range(n)]
     perfect = (len(R.basis) == n and all(gram[i][j] == (1 if i == j else 0)
                                         for i in range(n) for j in range(n)))
+    # Nichols ranks: is B* generated in degree one?  Rank of the n-fold products
+    # of the degree-one functionals, against dim B*_n = dim B_n.
+    nichols = {}
+    for m in range(1, N + 1):
+        red, rank = ColumnReducer(), 0
+        for idx in product(range(n), repeat=m):
+            x = P.basis[idx[0]]
+            for k in idx[1:]:
+                x = x * P.basis[k]
+            if red.insert(rank, dict(x.terms)) is None:
+                rank += 1
+        if m == 1:
+            dim_n = R.dim
+        elif R.dim ** m <= 4096:
+            dim_n = R.dim ** m - len(R.homogeneous_relations(m))
+        else:
+            dim_n = None
+        nichols[str(m)] = [rank, dim_n]
     out = {
         "case": name,
+        "N": N,
         "dim_B1": len(R.basis),
         "dim_Bstar1": n,
         "perfect_pairing": perfect,
         "spectrum_B": {str(k): v for k, v in R.spectrum().items()},
         "spectrum_Bstar": {str(k): v for k, v in P.spectrum().items()},
+        "nichols": nichols,
         "seconds": round(time.time() - t, 1),
     }
     if as_json:
@@ -217,13 +239,14 @@ def cmd_dual(name, N, as_json, record):
         print("  pairing <f_i, b_j> = delta_ij :", "yes" if perfect else "NO")
         print("  spectrum of B* on B_1 (x) B_1 = %s" % out["spectrum_Bstar"])
         print("  spectrum of B  on B_1 (x) B_1 = %s" % out["spectrum_B"])
+        print("  (B*_1)^n -> B*_n ranks: %s" % out["nichols"])
         print("  (%.1f s)" % out["seconds"])
     if record:
         golden = json.loads(GOLDEN.read_text())
         entry = golden.setdefault(name, {})
         merged = dict(entry.get("dual", {}))          # keep any earlier record
-        merged.update({k: out[k] for k in ("dim_B1", "dim_Bstar1", "perfect_pairing",
-                                           "spectrum_B", "spectrum_Bstar")})
+        merged = {k: out[k] for k in ("N", "dim_B1", "dim_Bstar1", "perfect_pairing",
+                                      "spectrum_B", "spectrum_Bstar", "nichols")}
         entry["dual"] = merged
         GOLDEN.write_text(dumps(golden) + "\n")
     return 0 if perfect else 1
