@@ -60,9 +60,30 @@ B. THE DUAL B* (paused, not abandoned).  paper/dual-b-prime.pdf.  Settled: the
    changed here since 2 December.
 
 -------------------------------------------------------------------------------
-CONVENTIONS: SETTLED, DO NOT RE-OPEN
+THE SWEEP: EVERY DELETION TO RANK 5 (A) AND 4 (B, C, D)
 -------------------------------------------------------------------------------
-Read braided-parabolics/CONVENTIONS.md for the table and the measurements.  The
+cases/factor-sweep.md holds all 140 cases with dim B1, rel, dim B2, dim B3 and
+wall-clock time; .scratch/sweep.py regenerates it.  Result of the run:
+
+* the full target range is done.  3 of 140 hit a 180 s cap, all inside the
+  DEGREE-THREE computation and all at dim B1 >= 7: A5 D={4}, B4 D={1},
+  F4 D={4}.  Everything else completed.
+* the degree-two layer (dim B1, rel, dim B2, spectrum) is cheap everywhere in
+  the range (<0.5 s per case) except F4 D={1}, which needs 84 s for the
+  relations alone at dim B1 = 14.
+* the wall is degree three: ~5 s at dim B1 = 6, 177 s at dim B1 = 8, beyond
+  that it does not fit a 180 s cap.  Cost grows like dim B1 cubed, times the
+  growth of the rational-function coefficients.
+* family totals: A1-A3 trivial, A4 7 s, A5 202 s, B2-B4 8 s, C2-C3 5 s,
+  C4 153 s, D4 72 s, F4 97 s, G2 trivial.
+* to push further: get the relations as ker(1+Psi) instead of ker m (one
+  eigenspace rather than a full kernel -- they agree in every case checked);
+  or compute at a numerical q and interpolate the ranks, which removes the
+  coefficient growth that dominates F4.
+
+-------------------------------------------------------------------------------
+CONVENTIONS: SETTLED, DO NOT RE-OPEN
+-------------------------------------------------------------------------------Read braided-parabolics/CONVENTIONS.md for the table and the measurements.  The
 short version:
 
     H_i (Grabowski) = \tilde K_i (Lusztig 3.1) = K_a at a=a_i (Jantzen 4.3)
