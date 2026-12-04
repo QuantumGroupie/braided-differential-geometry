@@ -156,6 +156,14 @@ function tableRows(entry) {
   }
   if (entry.dual) {
     var d = entry.dual;
+    if (d.perfect_pairing !== undefined) {
+      rows.push(['graded dual B<sup>*</sup>',
+        'dim B<sup>*</sup><sub>1</sub> = ' + d.dim_Bstar1 + ' = dim B<sub>1</sub>; ' +
+        'the evaluation pairing is perfect (&#10216;f<sub>i</sub>, b<sub>j</sub>&#10217; = &delta;<sub>ij</sub>)' +
+        (d.spectrum_Bstar ? '; spectrum of B<sup>*</sup> on B<sub>1</sub>&otimes;B<sub>1</sub> = ' +
+          JSON.stringify(d.spectrum_Bstar) : '')]);
+    }
+    if (d.nichols) {
     var nich = Object.keys(d.nichols)
       .sort(function (a, b) { return parseInt(a, 10) - parseInt(b, 10); })
       .map(function (n) {
@@ -169,6 +177,7 @@ function tableRows(entry) {
     var okB = Object.keys(d.axioms_B).every(function (k) { return d.axioms_B[k]; });
     rows.push(['dual axioms', (okB && okStar ? 'all eight braided-Hopf axioms hold for B and for B<sup>*</sup>'
       : 'some axiom fails: see the recorded data')]);
+    }
   }
   if (entry.degree_dims && Object.keys(entry.degree_dims).length) {
     var parts = Object.keys(entry.degree_dims).sort().map(function (d) {

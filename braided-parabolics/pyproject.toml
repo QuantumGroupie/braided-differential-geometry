@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "braided-parabolics"
-version = "0.1.0"
-description = "Exact SageMath calculations for braided enveloping algebras of negative quantum parabolic radicals"
+version = "0.2.0"
+description = "Exact SageMath calculations for quantum parabolic coinvariants and their braided graded duals"
 requires-python = ">=3.10"
 
 [project.optional-dependencies]

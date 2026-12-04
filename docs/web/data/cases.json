@@ -40,6 +40,8 @@
      10,
      20
     ],
+    "dim_B1": 4,
+    "dim_Bstar1": 4,
     "nichols": {
      "1": [
       4,
@@ -53,6 +55,17 @@
       20,
       20
      ]
+    },
+    "perfect_pairing": true,
+    "spectrum_B": {
+     "-1": 6,
+     "1/q^2": 9,
+     "q^2": 1
+    },
+    "spectrum_Bstar": {
+     "-1": 6,
+     "1/q^2": 9,
+     "q^2": 1
     }
    },
    "family": "A",
@@ -79,6 +92,43 @@
      1,
      1,
      0
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  "A3-3": {
+   "case": "A3-3",
+   "degree_dims": {},
+   "deleted": [
+    3
+   ],
+   "dim_B1": 3,
+   "dim_B2": 6,
+   "family": "A",
+   "quadratic_relations": 3,
+   "rank": 3,
+   "spectrum": {
+    "-1": 3,
+    "1/q^2": 6
+   },
+   "summand_dims": [
+    6,
+    3
+   ],
+   "weights": [
+    [
+     0,
+     0,
+     1
     ],
     [
      0,
@@ -129,6 +179,8 @@
      22,
      62
     ],
+    "dim_B1": 6,
+    "dim_Bstar1": 6,
     "nichols": {
      "1": [
       6,
@@ -142,6 +194,21 @@
       62,
       62
      ]
+    },
+    "perfect_pairing": true,
+    "spectrum_B": {
+     "-1": 14,
+     "-q^3": 1,
+     "1": 8,
+     "1/q^2": 12,
+     "q^3": 1
+    },
+    "spectrum_Bstar": {
+     "-1": 14,
+     "-q^3": 1,
+     "1": 8,
+     "1/q^2": 12,
+     "q^3": 1
     }
    },
    "family": "A",
@@ -536,6 +603,8 @@
      6,
      10
     ],
+    "dim_B1": 3,
+    "dim_Bstar1": 3,
     "nichols": {
      "1": [
       3,
@@ -549,6 +618,17 @@
       10,
       10
      ]
+    },
+    "perfect_pairing": true,
+    "spectrum_B": {
+     "-1": 3,
+     "1/q^4": 5,
+     "q^2": 1
+    },
+    "spectrum_Bstar": {
+     "-1": 3,
+     "1/q^4": 5,
+     "q^2": 1
     }
    },
    "family": "C",
@@ -658,6 +738,8 @@
      8,
      37
     ],
+    "dim_B1": 8,
+    "dim_Bstar1": 8,
     "nichols": {
      "1": [
       8,
@@ -667,6 +749,19 @@
       37,
       37
      ]
+    },
+    "perfect_pairing": true,
+    "spectrum_B": {
+     "-1": 27,
+     "-q^4": 1,
+     "1/q^2": 27,
+     "q^2": 9
+    },
+    "spectrum_Bstar": {
+     "-1": 27,
+     "-q^4": 1,
+     "1/q^2": 27,
+     "q^2": 9
     }
    },
    "family": "D",

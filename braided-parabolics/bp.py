@@ -33,6 +33,7 @@ CASES = {
     "C2-2":  ("C", 2, [2]),
     "C2-1":  ("C", 2, [1]),
     "A3-2":  ("A", 3, [2]),
+    "A3-3":  ("A", 3, [3]),
     "A4-14": ("A", 4, [1, 4]),
     "A5-15": ("A", 5, [1, 5]),
     "A6-16": ("A", 6, [1, 6]),
@@ -45,19 +46,11 @@ CASES = {
 }
 
 
-def build(name):
+def build(name, factor="B"):
     if name not in CASES:
         raise SystemExit("unknown case %r; try 'bp.py list'" % name)
-    return Parabolic(*CASES[name])
+    return Parabolic(*CASES[name], factor=factor)
 
-
-MAX_FULL = 12   # above this the multiplication map is too large on a 16 GB machine
-
-
-def build(name):
-    if name not in CASES:
-        raise SystemExit("unknown case %r; try 'bp.py list'" % name)
-    return Parabolic(*CASES[name])
 
 
 MAX_FULL = 12   # above this the multiplication map is too large on a 16 GB machine
@@ -155,8 +148,8 @@ def web_build(quiet=False):
     (web / "data" / "cases.json").write_text(json.dumps(payload, indent=1, sort_keys=True) + "\n")
     engine = web / "engine" / "braided_parabolics"
     engine.mkdir(parents=True, exist_ok=True)
-    for name in ("__init__.py", "exact.py", "borel.py", "model.py"):
-        shutil.copy(HERE / "braided_parabolics" / name, engine / name)
+    for src in sorted((HERE / "braided_parabolics").glob("*.py")):
+        shutil.copy(src, engine / src.name)
     shutil.copy(HERE / "websupport.py", web / "engine" / "websupport.py")
     if not quiet:
         print("wrote %s (%d cases) and refreshed docs/web/engine/" % (
@@ -190,42 +183,50 @@ def web_merge(path):
 
 
 def cmd_dual(name, N, as_json, record):
-    """Build the graded dual of one case, check it, and optionally record it."""
+    """The graded dual of one case: perfect pairing and the mirror spectrum.
+
+    Uses the package's own dual factor (factor "B'"), which builds B* as a
+    braided factor dually paired with B.  The pairing is checked to be the
+    Kronecker one on the chosen bases, and the two braiding spectra are printed
+    side by side: they agree, which is the degree-one spectral mirror.
+    """
     if name not in CASES:
         raise SystemExit("unknown case %r; try 'bp.py list'" % name)
-    import dual as dualmod
     family, rank, deleted = CASES[name]
     t = time.time()
-    res = dualmod.summary(family, rank, deleted, N=N)
+    P = Parabolic(family, rank, deleted, "B'")
+    R = P.primal
+    n = len(P.basis)
+    gram = [[P.H.evaluate(P.basis[i], R.basis[j]) for j in range(len(R.basis))]
+            for i in range(n)]
+    perfect = (len(R.basis) == n and all(gram[i][j] == (1 if i == j else 0)
+                                        for i in range(n) for j in range(n)))
     out = {
-        "case": res["case"],
-        "N": res["N"],
-        "dim_B": res["dim_B"],
-        "axioms_B": res["axioms_B"],
-        "axioms_Bstar": res["axioms_Bstar"],
-        "nichols": {str(n): list(v) for n, v in sorted(res["nichols"].items())},
+        "case": name,
+        "dim_B1": len(R.basis),
+        "dim_Bstar1": n,
+        "perfect_pairing": perfect,
+        "spectrum_B": {str(k): v for k, v in R.spectrum().items()},
+        "spectrum_Bstar": {str(k): v for k, v in P.spectrum().items()},
         "seconds": round(time.time() - t, 1),
     }
     if as_json:
         print(json.dumps(out, indent=2))
     else:
-        print("%s: dim B_n = %s for n <= %d" % (out["case"], out["dim_B"], N))
-        print("  B  axioms: %s" % ("all hold" if all(out["axioms_B"].values())
-                                   else "FAILED: %s" % [k for k, v in out["axioms_B"].items() if not v]))
-        print("  B* axioms: %s" % ("all hold" if all(out["axioms_Bstar"].values())
-                                   else "FAILED: %s" % [k for k, v in out["axioms_Bstar"].items() if not v]))
-        print("  Nichols: (B*_1)^n -> B*_n, rank vs dim B*_n:")
-        for n, (r, m) in sorted(out["nichols"].items(), key=lambda kv: int(kv[0])):
-            print("     n=%s  rank %d of %d  %s" % (n, r, m, "surjective" if r == m else "NOT surjective"))
+        print("%s: dim B_1 = %d, dim B*_1 = %d" % (name, out["dim_B1"], out["dim_Bstar1"]))
+        print("  pairing <f_i, b_j> = delta_ij :", "yes" if perfect else "NO")
+        print("  spectrum of B* on B_1 (x) B_1 = %s" % out["spectrum_Bstar"])
+        print("  spectrum of B  on B_1 (x) B_1 = %s" % out["spectrum_B"])
         print("  (%.1f s)" % out["seconds"])
     if record:
         golden = json.loads(GOLDEN.read_text())
-        golden[out["case"]]["dual"] = {k: out[k] for k in ("N", "dim_B", "axioms_B",
-                                                           "axioms_Bstar", "nichols")}
+        entry = golden.setdefault(name, {})
+        merged = dict(entry.get("dual", {}))          # keep any earlier record
+        merged.update({k: out[k] for k in ("dim_B1", "dim_Bstar1", "perfect_pairing",
+                                           "spectrum_B", "spectrum_Bstar")})
+        entry["dual"] = merged
         GOLDEN.write_text(dumps(golden) + "\n")
-        web_build(quiet=True)
-        print("recorded in cases/golden.json and refreshed the web data")
-    return 0
+    return 0 if perfect else 1
 
 
 def main(argv=None):
@@ -239,6 +240,8 @@ def main(argv=None):
     c.add_argument("name")
     c.add_argument("--json", action="store_true")
     c.add_argument("--tex", metavar="FILE")
+    c.add_argument("--factor", default="B",
+                   help="which braided factor: B, C, (B')^op, B' ; default B")
 
     k = sub.add_parser("check", help="run the structural checks on one case")
     k.add_argument("name")
@@ -270,7 +273,7 @@ def main(argv=None):
 
     if args.command == "case":
         t = time.time()
-        d = summary(build(args.name), args.name)
+        d = summary(build(args.name, args.factor), args.name)
         if args.tex:
             tex_table([d], args.tex)
         if args.json:

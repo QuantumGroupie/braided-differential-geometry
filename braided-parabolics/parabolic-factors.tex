@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=22mm,vmargin=21mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor}
+\definecolor{ink}{HTML}{16384C}
+\definecolor{teal}{HTML}{23716D}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\pagehead}[2]{{\small\sffamily\color{teal} BRAIDED DIFFERENTIAL GEOMETRY\hfill #1}\par
+  {\LARGE\bfseries\color{ink} #2}\par\vspace{2pt}\hrule\vspace{4pt}}
+\newcommand{\head}[1]{\par\smallskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\opp}{\mathrm{op}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\grdual}{^{\vee}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\RR}{R_{\mathrm R}}
+\newcommand{\RL}{R_{\mathrm L}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathcal B}
+\newcommand{\pr}{\underline{\Delta}}
+\newcommand{\tens}{\otimes}
+\begin{document}
+\pagehead{CONVENTIONS}{Four braided factors of a quantum parabolic}
+Choose a finite Cartan type, retained nodes $J$ and deleted nodes $D=I\setminus J$.
+Give each deleted simple generator degree one in its Borel. Write
+$P^-=U_q^{\leqslant}$, $P^+=U_q^{\geqslant}$ and $H_\pm=P^\pm_{[0]}$.
+The projections $\pi_\pm:P^\pm\to H_\pm$ discard positive deletion degree.
+Work over $\Q(q)$. Use $H_i=K_i^{c_i}$, $q_i=q^{c_i}$, and
+$G_{ij}=i\cdot j$. In the package \code{A.K(i)} denotes $H_i$.
+
+For either Borel, $\RR$ consists of $x$ with $(\id\tens\pi)\Delta x=x\tens1$,
+and $\RL$ consists of $z$ with $(\pi\tens\id)\Delta z=1\tens z$.
+A superscript gives the Borel sign. The subscript gives the leg of coinvariance.
+These are the four embedded factors.
+\begin{center}\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lllll@{}}\toprule
+Factor & Package name & Seed at $d$ & Earlier notation & Native action/coaction\\\midrule
+$\RR^-$ & \code{negative_right} & $F_d H_d$ & $B$ & left/left over $H_-$\\
+$\RR^+$ & \code{positive_right} & $E_d$ & $C$ & left/left over $H_+$\\
+$\RL^+$ & \code{positive_left} & $H_d^{-1}E_d$ & $(B')^{\opp}$ & right/right over $H_+$\\
+$\RL^-$ & \code{negative_left} & $F_d$ & $(C')^{\opp}$ & right/right over $H_-$\\
+\bottomrule\end{tabular}\end{center}
+Indeed, for either right-coinvariant seed $u$ and either left-coinvariant seed $v$,
+\[
+ \Delta u=u\tens1+H_d\tens u,\qquad
+ \Delta v=v\tens H_d^{-1}+1\tens v.
+\]
+The bosonisations are $P^\pm=\RR^\pm\rtimes H_\pm=H_\pm\ltimes\RL^\pm$.
+Under the full extended Levi $L$ the two right-coinvariant seed modules have
+highest (negative) and lowest (positive) weight, respectively.
+The retained $F_j$ generate the negative chains and the $E_j$ the positive chains.
+On left coinvariants use the corresponding right adjoints. In all four cases
+these degree-one modules generate the algebra. This follows for $B$ from
+Grabowski's Theorem 4.1 and for the others from the maps on page 2.
+
+\head{The two graded duals}
+Write $B'=B^\vee=\bigoplus_n B_n^*$ and $C'=C^\vee=\bigoplus_n C_n^*$ in
+their respective braided module categories. Their selectors are
+\code{negative_right_dual} and \code{positive_right_dual}.
+The sign in a dual selector names the algebra being dualised.
+In Grabowski's Theorem 3.5 and the proof of Theorem 4.7, the Borel pairing identifies
+the positive embedded factor with the opposite of $B'$. Applying the same
+construction after exchanging the Borels and inverting the parameter gives
+the identification of the negative embedded factor with the opposite of $C'$.
+Thus the list $B,C,B',C'$ counts two right coinvariants and their duals.
+Its two entries with primes acquire opposite multiplication when embedded.
+The native right-handed braiding of an embedded factor must be computed in
+its own category. Rank one detects the distinction (page 3).
+
+\clearpage
+\pagehead{STRUCTURE MAPS}{Comparisons at a fixed parameter}
+Let $S$ be the ambient antipode, $\omega$ the involution interchanging $E_i,F_i$
+and sending $K_\mu$ to $K_{-\mu}$, and $T=S\omega$.
+Let $P$ in the following matrix formulas denote the ordinary tensor flip.
+Transport each braiding back to the source by the indicated linear bijection.
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llll@{}}\toprule
+Map & Source and target & Multiplication & Transported crossing\\\midrule
+$S$ & $\RR^\epsilon\longrightarrow\RL^\epsilon$ & reverses & $P\Psi P$\\
+$\omega$ & $\RR^\epsilon\longrightarrow\RL^{-\epsilon}$ & preserves & $\Psi^{-1}$\\
+$T$ & $\RR^-\longrightarrow\RR^+$ & reverses & $P\Psi^{-1}P$\\
+graded dual & $R\longmapsto R^\vee$ & dual to $\pr$ & $P M^{\mathsf T}P$ in dual bases\\
+\bottomrule\end{tabular}\end{center}
+The first three maps are $\Q(q)$-linear and preserve deletion degree.
+In particular $S(E_d)=-H_d^{-1}E_d$, $S(F_dH_d)=-q_d^2F_d$ and $T(F_dH_d)=-E_d$.
+The Chevalley involution gives graded algebra isomorphisms
+$B\simeq\RL^+$ and $C\simeq\RL^-$. The antipode gives
+$C\simeq(\RL^+)^{\opp}\simeq B'$ and $B\simeq(\RL^-)^{\opp}\simeq C'$
+as graded algebras. It also reverses the braided coproduct across the change of side.
+Here are direct checks of the crossing identities.
+
+For right coinvariants write $\delta(x)=x_{-1}\tens x_0=(\pi\tens\id)\Delta x$,
+and for left coinvariants write $\delta(z)=z_0\tens z_1=(\id\tens\pi)\Delta z$.
+With summation understood, put
+\[
+ h\triangleright x=h_1xS(h_2),\qquad z\triangleleft h=S(h_1)zh_2 .
+\]
+The two Yetter--Drinfeld crossings are
+\[
+ \Psi_R(x\tens y)=(x_{-1}\triangleright y)\tens x_0,\qquad
+ \Psi_L(z\tens w)=w_0\tens(z\triangleleft w_1).
+\]
+One has $\delta(Sx)=Sx_0\tens Sx_{-1}$ and
+$S(h\triangleright y)=Sy\triangleleft S h$. These give the first crossing.
+For the braided coproduct write $p_R(a)=a_1 S\pi(a_2)$,
+$p_L(a)=S\pi(a_1)a_2$. The identity $p_L S=S p_R$ gives
+$\pr_L S=(S\tens S)P\pr_R$. For the third crossing, $T$ preserves the
+ambient coproduct and reverses the product, so
+\[
+ T^{-1}\big((Th)\triangleright T y\big)=S^{-1}(h_2)y h_1
+   =(S^{-1}h)\triangleright y.
+\]
+This is the action in $P\Psi_R^{-1}P$. Composing with the inverse antipode
+comparison gives the middle crossing. Thus at fixed $q$, changing only the side
+preserves spectra, whereas changing Borel sign reciprocates eigenvalues.
+
+For every nonempty finite-type deletion these spectra differ at generic $q$.
+Let $n=\dim R_1$ and $\sigma$ be the sum of the positive root contents of a
+homogeneous basis of $R_1$. On right coinvariants $P\Psi$ is triangular by
+height in the first slot: coaction terms beyond the torus strictly lower that
+height. Its diagonal on contents $\beta,\gamma$ is $q^{\pm(\beta,\gamma)}$.
+Hence $\det\Psi=(-1)^{n(n-1)/2}q^{\pm(\sigma,\sigma)}$ in Borel sign $\pm$.
+The form is positive definite and $\sigma\ne0$. The two determinants differ.
+For the empty deletion all four embedded factors reduce to the ground field.
+
+\head{Changing the parameter}
+There is also a graded Hopf isomorphism $P^-(q^{-1})\simeq P^+(q)$,
+$H_i\mapsto H_i$, $F_iH_i\mapsto E_i$. These elements have the same
+skew-primitive coproducts and torus characters. Moving torus factors to the right
+in a Serre word gives the same scalar for each ordering, by symmetry of $G$.
+The Serre coefficients are invariant under inversion. The map commutes with the
+projections and yields braided Hopf isomorphisms on either matching side.
+Over the single field $\Q(q)$ this comparison is semilinear for $q\mapsto q^{-1}$.
+
+\clearpage
+\pagehead{COMPUTATIONS}{What the braidings distinguish}
+In dual bases, evaluation in ordinary coordinate order gives
+$[\Psi_{R^\vee}(f\tens g)](x\tens y)=(g\tens f)\Psi_R(y\tens x)$.
+Thus $M_{R^\vee}=PM_R^{\mathsf T}P$. The graded dual preserves eigenvalues,
+geometric multiplicities and Jordan sizes in finite degrees on a tensor square.
+The same tensor-order convention gives
+\[
+ (fg)(x)=(g\tens f)(\pr x),\qquad
+ (\pr f)(x\tens y)= f(yx),\qquad (h\triangleright f)(x)=f(S(h)\triangleright x).
+\]
+In rank one with the node deleted, $B$ and $B'$ have crossing $q_d^{-2}$
+on the tensor square of their generator, whereas $C$ and $(B')^{\opp}$ have
+crossing $q_d^2$. Even a change of generator cannot remove that difference.
+
+\head{Six generic spectra}
+Each entry $a:m$ gives an eigenvalue and its eigenspace dimension. The displayed
+column applies to $\RR^-,\RL^-,B'$; for $\RR^+,\RL^+,C'$ replace each $a$
+by $a^{-1}$ with the same dimension. Here $V=R_1$.
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llrrl@{}}\toprule
+Type & $D$ & $\dim V$ & $\dim R_2$ & Spectrum on $V^{\otimes2}$, negative Borel group \\\midrule
+$C_2$ & $\{2\}$ &3&6& $q^{-4}:5,\;-1:3,\;q^2:1$\\
+$C_2$ & $\{1\}$ &2&4& $q^{-2}:3,\;-q^2:1$\\
+$A_3$ & $\{2\}$ &4&10& $q^{-2}:9,\;-1:6,\;q^2:1$\\
+$D_4$ & $\{2\}$ &8&37& $q^{-2}:27,\;-1:27,\;q^2:9,\;-q^4:1$\\
+$A_4$ & $\{1,4\}$ &6&22& $q^{-2}:12,\;-1:14,\;1:8,\;q^3:1,\;-q^3:1$\\
+$C_3$ & $\{1\}$ &4&11& $q^{-2}:10,\;-1:5,\;-q^4:1$\\
+\bottomrule\end{tabular}\end{center}
+The eigenspace dimensions sum to $(\dim V)^2$ in each case. Direct multiplication
+gives $\ker m=\ker(1+\Psi)$ for all six selectors in every row.
+
+\head{Which are isomorphic as abstract braided Hopf algebras?}
+For each row above there are exactly two classes at fixed $q$, after keeping the
+self-braiding and forgetting the specified Levi action and coaction. They are the
+two groups used in the table. Different spectra separate the groups. For existence
+within a group, let $v_i$ be the ordered right-coinvariant basis of its sign and
+$w_i$ either its same-sign left-coinvariant basis or its pairing-dual basis.
+In both cases $v_i\mapsto a_i w_{p(i)}$ intertwines the two braidings, with
+the following choices in the package ordering.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Deletion & $p(1),\dots,p(n)$ & Nonunit $a_i$\\\midrule
+$C_2,\{2\}$ & $3,2,1$ & $a_1=q^2$\\
+$C_2,\{1\}$ & $2,1$ & none\\
+$A_3,\{2\}$ and $C_3,\{1\}$ & $4,3,2,1$ & none\\
+$D_4,\{2\}$ & $8,7,6,5,4,3,2,1$ & none\\
+$A_4,\{1,4\}$ & $5,6,3,4,1,2$ & none\\
+\bottomrule\end{tabular}\end{center}
+The code checks $(U\tens U)M=M'(U\tens U)$ on every column.
+These maps extend uniquely by functoriality of Nichols algebras. Composing
+a within-group isomorphism with $\omega$ also identifies all six underlying
+graded associative algebras in each example. The displayed permutations make
+no assertion of equivariance for a fixed extended Levi. For example, the full torus weights of $B_1$ are negative roots and those of $B'_1$ are their positives.
+
+\clearpage
+\pagehead{SAGEMATH}{Reproducing the comparisons}
+Unzip the package and start Sage in its root directory. The named selectors and
+the aliases \code{B}, \code{C}, \code{B'} and \code{C'} work at the same entry point.
+Omitting the selector reproduces the original negative calculation.
+\begin{verbatim}
+from braided_parabolics import Parabolic, q
+B = Parabolic("C", 2, [2], factor="negative_right")
+D = Parabolic("C", 2, [2], factor="negative_right_dual")
+U = B.braided_basis_map(D, [3, 2, 1], [q**2, 1, 1])
+f, g, h = D.basis
+x, y, z = D.primal.basis
+print(D.H.evaluate(f*g, x*y))
+print(D.spectrum(), D.expression(D.invariants()[0]))
+\end{verbatim}
+For example, \code{B.transport(B.basis[0], C, "S_omega")} returns the negative of the matching positive seed when \code{C} is the positive right model for the same deletion.
+Use \code{D.primal} to obtain elements in the primal context attached to this dual.
+A dual word $(i_1,\ldots,i_m)$ stores the coefficient of evaluation on the primal
+product $v_{i_m}\cdots v_{i_1}$. Braided shuffles give the dual product and
+cutting a word gives the dual coproduct. This computes higher products and relations
+even when the degree-one crossing has more than one term. A pairing-dual basis
+has $f^i(v_j)=\delta^i_j$; a Lusztig-normalised ambient root vector can differ
+from its pairing-dual representative by a scalar.
+
+For an embedded factor, \code{R.H} is its actual ambient Borel. Its shuffle
+crossing exponent for simple letters is $-G_{ij}$ in the negative Borel and
+$+G_{ij}$ in the positive Borel. The coproduct and projection give independent
+checks of every degree-one crossing. The fast matrix computation starts at a
+deleted seed and uses Levi equivariance in the slot with the simple coaction.
+In a native right module the operator of right $F_j$ raises the $H_j$ weight;
+\code{summands()} uses this convention for the two left-coinvariant factors.
+\code{invariants()} uses both $E_j$ and $F_j$ and weight zero for the retained
+nodes (semisimple Levi invariants).
+
+To regenerate tables for both contact gradings in every realisation, run
+\begin{verbatim}
+sage -python reproduce.py --case A4-1-4 --case C3-1 --factor all \
+    --tex contact-factors.tex
+sage -python -m unittest -v
+\end{verbatim}
+The appendix \code{all-factors-tables.pdf} in the package includes all six deletions.
+Its eigensummands are obtained by intersecting each highest-weight kernel with
+each braiding eigenspace. This resolves the two mixed tensor sectors in $A_4$.
+
+\head{References}
+J. E. Grabowski, \emph{Braided enveloping algebras associated to quantum parabolic
+subalgebras}, Comm. Algebra 39 (2011), 3491--3514. Theorems 2.3, 3.5, 4.1 and 4.7.
+arXiv:0706.0455.
+
+S. Majid, \emph{Double-bosonisation of braided groups and the construction of
+$U_q(\mathfrak g)$}, Math. Proc. Cambridge Philos. Soc. 125 (1999), 151--192.
+arXiv:q-alg/9511001.
+
+D. E. Radford, \emph{The structure of Hopf algebras with a projection}, J. Algebra 92
+(1985), 322--347. G. Lusztig, \emph{Introduction to Quantum Groups}, Birkh\"auser, 1993.
+\end{document}

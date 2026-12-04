@@ -1,182 +1,159 @@
-"""Tests for the three braided factors B, C and Cbar (see factors.py).
+"""Coinvariance legs, categorical order, and exact braided-isomorphism certificates."""
+import unittest
+from itertools import product
 
-These pin the conventions and the degree-one construction.  The braided
-coproduct and braiding of C and Cbar are not built yet, so they are not tested
-here.
-"""
-import itertools
-import sys
-from pathlib import Path
-
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-
-from braided_parabolics.borel import Borel        # noqa: E402
-import factors                                    # noqa: E402
-
-CASES = [("A", 3, [3]), ("A", 4, [1, 4]), ("B", 2, [2]), ("C", 2, [2]), ("G", 2, [1])]
+from braided_parabolics import Factor, Parabolic, q, qcomm
+from braided_parabolics.exact import add_scaled, one, public_scalar, sparse_vector, zero
 
 
-def words_of(factor):
-    """The word of each degree-one basis element, read off its leading term."""
-    out = []
-    for b in factor.basis:
-        key = min(b.terms)
-        out.append(tuple(key[0]))
+# Images v_i -> a_i w_{p(i)} for the abstract braided-space isomorphisms.
+CASES = [
+    ("C", 2, [2], [3, 2, 1], [q**2, 1, 1], 6),
+    ("C", 2, [1], [2, 1], None, 4),
+    ("A", 3, [2], [4, 3, 2, 1], None, 10),
+    ("D", 4, [2], list(range(8, 0, -1)), None, 37),
+    ("A", 4, [1, 4], [5, 6, 3, 4, 1, 2], None, 22),
+    ("C", 3, [1], [4, 3, 2, 1], None, 11),
+]
+
+
+def tensor_column(P, i, j):
+    out = {}
+    for k, a in P._braid[i*P.dim+j].items():
+        r, s = divmod(k, P.dim)
+        add_scaled(out, P.H.tensor(P.basis[r], P.basis[s]), a)
     return out
 
 
-def test_degree_one_dimensions_agree():
-    for case in CASES:
-        dims = [factors.factor(name, *case).dim for name in ("B", "C", "Cbar")]
-        assert len(set(dims)) == 1, (case, dims)
-        assert dims[0] > 0
+class FourFactors(unittest.TestCase):
+    def test_all_examples_and_braided_isomorphisms(self):
+        for family, rank, deleted, perm, scales, dim2 in CASES:
+            for sign in ("negative", "positive"):
+                R = Parabolic(family, rank, deleted, sign+"_right")
+                for P in (R, Parabolic(family, rank, deleted, sign+"_left"),
+                           Parabolic(family, rank, deleted, sign+"_right_dual")):
+                    with self.subTest(family=family, rank=rank, deleted=deleted, factor=P.factor):
+                        if P is not R:
+                            R.braided_basis_map(P, perm, scales)
+                        self.assertEqual(P.spectrum(), R.spectrum())
+                        content = tuple(map(sum, zip(*P.weights)))
+                        exponent = R.H.sign * R.H.pair(content, content)
+                        determinant = (-1)**(P.dim*(P.dim-1)//2) * q**exponent
+                        computed = 1
+                        for eigenvalue, dimension in P.spectrum().items():
+                            computed *= eigenvalue**dimension
+                        self.assertEqual(computed, determinant)
+                        relations = P.quadratic_relations()
+                        self.assertEqual(P.dim**2-len(relations), dim2)
+                        self.assertEqual(P.spectrum().get(-1, 0), len(relations))
+                        for v in relations:
+                            self.assertFalse(sparse_vector(P.braiding_matrix()*v+v, P.dim**2))
+                        self.assertEqual(sum(len(s.basis) for s in P.summands(by_eigenvalue=True)), P.dim**2)
+                        for i, j in product(range(P.dim), repeat=2):
+                            self.assertEqual(tensor_column(P, i, j), P.H.braiding(P.basis[i], P.basis[j]))
+
+    def test_projections_and_antipodes(self):
+        for f in (factor for factor in Factor if not factor.dual):
+            P = Parabolic("C", 2, [2], f)
+            H, (x, y, z) = P.H, P.basis
+            for a in (H.unit, H.K(1, 2)*H.x(2)*H.x(1), x*y):
+                self.assertEqual(H.antipode(H.antipode(a), inverse=True), a)
+                self.assertTrue(H.in_factor(H.coinvariant_projection(a)))
+            for b in P.basis:
+                self.assertTrue(H.in_factor(b) and H.primitive(b))
+                self.assertEqual(H.braided_antipode(b), -b)
+                self.assertEqual(H.coinvariant_projection(b), b)
+            self.assertFalse(H.in_factor(H.K(2)))
+            self.assertEqual(H.product_map(H.braiding(x, y)), x*y-H.braided_adjoint(x,y))
+            d = H.braided_coproduct(x*y)
+            expected = H.tensor(x*y, H.unit)
+            for term in (H.tensor(H.unit, x*y), H.tensor(x, y), H.braiding(x, y)):
+                add_scaled(expected, term)
+            self.assertEqual(d, expected)
+            for i, j in [(1,2), (2,3)]:
+                a = P.basis[i-1] * P.basis[j-1]
+                for op in ("E", "F", "K", "Kinv"):
+                    self.assertEqual(P.multiply_tensor(P.action(op,1,True)*P.tensor(i,j)),
+                                     H.levi_action(op,1,a))
+                for leg in (0, 1):
+                    conv = H.zero
+                    for (u,v), k in H.braided_coproduct(a).items():
+                        u,v = H.monomial(u), H.monomial(v)
+                        conv += (H.braided_antipode(u)*v if leg==0 else u*H.braided_antipode(v))*k
+                    self.assertFalse(conv)
+
+    def test_comparison_maps_on_elements(self):
+        R = Parabolic("A",3,[3])
+        u, v, _ = R.basis
+        for via, name, reverse in [("S","negative_left",True), ("omega","positive_left",False),
+                                   ("S_omega","positive_right",True), ("invert_q","positive_right",False)]:
+            T = Parabolic("A",3,[3],name)
+            def move(x):
+                return R.transport(x,T,via)
+            self.assertTrue(T.H.in_factor(move(u*v)))
+            self.assertEqual(move(u*v), move(v)*move(u) if reverse else move(u)*move(v))
+            self.assertEqual(move(u*q), move(u)*(1/q if via=="invert_q" else q))
+            if via=="S_omega":
+                self.assertEqual(move(u), -T.basis[0])
+            if via in ("omega", "invert_q"):
+                self.assertEqual(T.transport(move(u*v), R, via), u*v)
+        with self.assertRaises(ValueError):
+            R.transport(u, R, "omega")
+
+    def test_dual_pairing_and_coaction(self):
+        for name in ("B'", "C'"):
+            P = Parabolic("C", 2, [2], name)
+            R, A = P.primal, P.H
+            H = R.H
+            for i, j in product(range(P.dim), repeat=2):
+                f, g = P.basis[i], P.basis[j]
+                self.assertEqual(A.evaluate(f, R.basis[j]), int(i==j))
+                # Compute the dual crossing directly from its coaction and S(h)-transpose action.
+                out = {}
+                for (key, v), c in A.coaction(f).items():
+                    h = H.antipode(H.monomial(key))
+                    for k, b in enumerate(R.basis):
+                        act = H.adjoint(h, b)
+                        pivot = next(iter(R.basis[j].terms))
+                        a = act.terms.get(pivot, zero)/R.basis[j].terms[pivot]
+                        add_scaled(out, A.tensor(P.basis[k], A.monomial(v)), a*c)
+                self.assertEqual(out, A.braiding(f, g))
+                for k, l in product(range(P.dim), repeat=2):
+                    x, y = R.basis[k], R.basis[l]
+                    d = H.braided_coproduct(x*y)
+                    # Evaluate coefficient functionals in the primal basis on each leg.
+                    def coord(key, idx):
+                        b = R.basis[idx]
+                        pivot = next(iter(b.terms))
+                        return one/b.terms[pivot] if key == pivot else zero
+                    from_delta = sum((a*coord(u,j)*coord(v,i) for (u,v),a in d.items()), zero)
+                    self.assertEqual(A.evaluate(f*g, x*y), A.evaluate_word(f*g, (k+1,l+1)))
+                    self.assertEqual(A.evaluate(f*g, x*y), public_scalar(from_delta))
+            f,g,h = P.basis
+            self.assertEqual((f*g)*h, f*(g*h))
+            self.assertEqual(A.levi_action("K",1,f*g), A.levi_action("K",1,f)*A.levi_action("K",1,g))
+            self.assertFalse(sum((A.braided_antipode(A.monomial(u))*A.monomial(v)*a
+                                for (u,v),a in A.braided_coproduct(f*g*h).items()), A.zero))
+
+    def test_seeds_translates_and_mixed_deletion(self):
+        for name, expected in [("B", q**-2), ("B'", q**-2), ("negative_left", q**-2),
+                               ("C", q**2), ("C'", q**2), ("(B')^op", q**2)]:
+            self.assertEqual(Parabolic("A",1,[1],name).spectrum(), {expected:1})
+            self.assertEqual(Parabolic("A",2,[],name).spectrum(), {})
+        B = Parabolic("A", 3, [3])
+        C = Parabolic("A", 3, [3], "C")
+        x, y, _ = C.basis
+        self.assertEqual(y, qcomm(C.H.E(2), x, q**-1))
+        self.assertFalse(sparse_vector(C.braiding_matrix()*C.tensor(2,1)-q*C.tensor(1,2)
+                                        -(q**2-1)*C.tensor(2,1), C.dim**2))
+        with self.assertRaises(ValueError):
+            B.braided_basis_map(C,[1,2,3])
+        for f in Factor:
+            P = Parabolic("A",4,[1,4],f)
+            self.assertEqual(len(P.invariants()), 2)
+            self.assertEqual(sorted(len(s.basis) for s in P.summands(by_eigenvalue=True)),
+                             [1,1,3,3,6,6,8,8])
 
 
-def test_seeds_satisfy_the_coinvariant_conditions():
-    for case in CASES:
-        C, Cb = factors.factor("C", *case), factors.factor("Cbar", *case)
-        for s in C.seeds:
-            assert C.H.in_factor(s, "right")
-        for s in Cb.seeds:
-            assert Cb.H.in_factor(s, "left")
-
-
-def test_a3_example_basis():
-    """The note's A3, D={3}: C has x1,x2,x3 on [3],[2,3],[1,2,3]; Cbar is the reverse."""
-    C = factors.factor("C", "A", 3, [3])
-    Cb = factors.factor("Cbar", "A", 3, [3])
-    assert sorted(words_of(C)) == [(1, 2, 3), (2, 3), (3,)]
-    assert sorted(words_of(Cb)) == [(3,), (3, 2), (3, 2, 1)]
-
-
-def test_positive_coproduct_and_antipode_on_a_seed():
-    """Delta(x_d) = K_d (x) x_d + x_d (x) 1 on the positive side."""
-    for case in CASES:
-        H = Borel(*case, side="+")
-        null = H.null
-        for d in sorted(case[2]):
-            x = H.x(d)
-            xd = ((d,), null)
-            kd = ((), tuple(1 if i == d - 1 else 0 for i in range(case[1])))
-            cop = dict(H.coproduct(x))
-            assert cop == {(kd, xd): 1, (xd, ((), null)): 1}, (case, d, cop)
-
-
-def test_delta_is_multiplicative_on_the_positive_side():
-    def tmul(H, U, V):
-        out = {}
-        for (u1, v1), c1 in U.items():
-            for (u2, v2), c2 in V.items():
-                L = H.monomial(u1) * H.monomial(u2)
-                R = H.monomial(v1) * H.monomial(v2)
-                for kl, cl in L.terms.items():
-                    for kr, cr in R.terms.items():
-                        k = (kl, kr)
-                        out[k] = out.get(k, 0) + c1 * c2 * cl * cr
-        return {k: v for k, v in out.items() if v}
-
-    for case in CASES:
-        H = Borel(*case, side="+")
-        for a, b in itertools.product(range(1, case[1] + 1), repeat=2):
-            x, y = H.x(a), H.x(b)
-            assert dict(H.coproduct(x * y)) == tmul(H, dict(H.coproduct(x)), dict(H.coproduct(y)))
-
-
-def test_positive_antipode_axiom_on_seeds():
-    for case in CASES:
-        H = Borel(*case, side="+")
-        d = sorted(case[2])[0]
-        x = H.x(d)
-        tot = {}
-        for (u, v), c in H.coproduct(x).items():
-            term = H.antipode(H.monomial(u)) * H.monomial(v)
-            for k, val in term.terms.items():
-                tot[k] = tot.get(k, 0) + c * val
-        assert {k: v for k, v in tot.items() if v} == {}
-
-
-def test_rank_one_braiding_scalars():
-    """The note: q_d^-2 for B, q_d^+2 for C and Cbar, on the seed's tensor square."""
-    from braided_parabolics.exact import power
-    for case in [("A", 1, [1]), ("A", 3, [3]), ("C", 2, [2]), ("G", 2, [1])]:
-        for name, sign in (("B", -1), ("C", 1), ("Cbar", 1)):
-            f = factors.factor(name, *case)
-            d = f.deleted[0]
-            z = f.basis[0]
-            c = f.H.gram[d - 1][d - 1] // 2
-            p = f.braiding(z, z)
-            assert len(p) == 1, (case, name, p)
-            assert list(p.values())[0] == power(sign * 2 * c), (case, name, p)
-
-
-def test_braided_coproduct_is_primitive_on_seeds():
-    for case in [("A", 1, [1]), ("A", 3, [3]), ("C", 2, [2]), ("G", 2, [1])]:
-        for name in ("C", "Cbar"):
-            f = factors.factor(name, *case)
-            z = f.basis[0]
-            zk = min(z.terms)
-            unit = f.H.unit_key
-            assert dict(f.braided_coproduct(z)) == {(zk, unit): 1, (unit, zk): 1}, (case, name)
-
-
-def test_braided_coproduct_lands_in_the_factor_tensor_the_factor():
-    """Zero residual in F_p (x) F_q, degrees 1 and 2, both positive factors.
-
-    Reduced at the level of the whole tensor: a single summand's factors need not
-    lie in the factor even when the tensor does, and testing them separately gives
-    spurious failures (this is what misled two members of the swarm).
-    """
-    for case in [("A", 3, [3]), ("C", 2, [2]), ("B", 2, [2])]:
-        for name in ("C", "Cbar"):
-            f = factors.factor(name, *case)
-            for n in (1, 2):
-                assert f.coproduct_residual(n) == 0, (case, name, n, f.coproduct_residual(n))
-
-
-def test_the_free_cover_has_one_extra_direction_in_degree_two():
-    """A3, D={3}: 9 words but 8 products, and 8 = dim of the degree-two part.
-
-    The extra word direction is [1,3]-[3,1] (E_1 and E_3 commute), which is not an
-    element of U_q^{>=0}.  This is the trap that produced a false counterexample to
-    Corollary 4.2 of arXiv:0706.0455.
-    """
-    from braided_parabolics.exact import ColumnReducer
-    f = factors.factor("C", "A", 3, [3])
-    H = f.H
-    red, rank = ColumnReducer(), 0
-    for a in (1, 2, 3):
-        for b in (1, 2, 3):
-            if red.insert(rank, dict((H.x(a) * H.x(b)).terms)) is None:
-                rank += 1
-    assert rank == 8
-    red2, r2 = ColumnReducer(), 0
-    for a in (1, 2, 3):
-        for b in (1, 2, 3):
-            if red2.insert(r2, dict(H.monomial(((a, b), H.null)).terms)) is None:
-                r2 += 1
-    assert r2 == 9
-
-
-def test_words_are_not_elements_of_the_quotient():
-    """Only products of generators are elements of U_q^{>=0}; words need not be."""
-    f = factors.factor("C", "A", 3, [3])
-    H = f.H
-    assert not f.is_honest(H.monomial(((1, 3), H.null)))
-    assert not f.is_honest(H.monomial(((3, 1), H.null)))
-    assert f.is_honest(H.x(1) * H.x(3))
-    assert f.is_honest(H.x(3) * H.x(1))
-    # and the product is not a coinvariant, though the word "was"
-    assert not f.in_factor_quotient(H.x(1) * H.x(3))
-    for b in f.basis:
-        assert f.is_honest(b) and f.in_factor_quotient(b)
-
-
-def test_every_degree_two_product_is_honest():
-    for case in [("A", 3, [3]), ("C", 2, [2]), ("B", 2, [2]), ("A", 4, [1, 4])]:
-        f = factors.factor("C", *case)
-        H = f.H
-        gens = [H.x(i) for i in range(1, case[1] + 1)]
-        for a in gens:
-            for b in gens:
-                assert f.is_honest(a * b), (case, a, b)
+if __name__ == "__main__":
+    unittest.main()

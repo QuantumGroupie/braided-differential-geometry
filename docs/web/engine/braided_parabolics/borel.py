@@ -1,12 +1,13 @@
-"""Quantum shuffle model of the bosonized negative Borel and its coinvariants.
+"""Quantum shuffle model of the bosonized Borels and its coinvariants.
 
 A monomial key (word,torus) denotes a shuffle basis word followed by K^torus.
-A one-letter word [i] represents x_i = F_i K_i. All node labels start at 1.
+A one-letter word [i] represents F_i K_i (negative) or E_i (positive). All node labels start at 1.
 """
 from functools import lru_cache
 from operator import index
 from types import MappingProxyType
 
+from .factors import Factor
 from .exact import CoercionFailed, add_scaled, add_to, coefficient, one, power, q, scale, zero
 
 
@@ -100,10 +101,50 @@ class Element:
         return result
 
 
-class Borel:
-    """H = U_q^{<=}, its grading, and the Radford–Majid maps for a node deletion."""
+class BraidedOperations:
+    """Element and braided tensor operations common to both realizations."""
 
-    def __init__(self, family, rank, deleted):
+    def tensor(self, x, y):
+        self.check(x, y)
+        return {(u, v): a*b for u, a in x.terms.items() for v, b in y.terms.items()}
+
+    def product_map(self, tensor):
+        out = {}
+        for (u, v), a in tensor.items():
+            add_scaled(out, (self.monomial(u)*self.monomial(v)).terms, a)
+        return Element(self, out)
+
+    def primitive(self, b):
+        return self.braided_coproduct(b) == add_scaled(self.tensor(b, self.unit),
+                                                      self.tensor(self.unit, b))
+
+    def braided_adjoint(self, b, c):
+        out = self.zero
+        for (u, v), a in self.braided_coproduct(b).items():
+            crossing = self.braiding(self.braided_antipode(self.monomial(v)), c)
+            out += self.monomial(u)*self.product_map(crossing)*a
+        return out
+
+    def monomial(self, key):
+        return Element(self, {key: one})
+
+    def scalar(self, c):
+        return Element(self, {self.unit_key: coefficient(c)})
+
+    def check(self, *elements):
+        if any(x.A is not self for x in elements):
+            raise ValueError("Elements belong to different parabolic contexts")
+
+
+class Borel(BraidedOperations):
+    """Ambient quantum Borel with a selected coinvariance leg. K(i) denotes H_i."""
+
+    def __init__(self, family, rank, deleted, factor="negative_right"):
+        self.factor = Factor.parse(factor)
+        if self.factor.dual:
+            raise ValueError("Use Parabolic for a graded dual")
+        self.sign = 1 if self.factor.positive else -1
+        self.left = self.factor.left_coinvariants
         self.rank = index(rank)
         self.gram = cartan_form(family, rank)
         self.nodes = tuple(range(1, self.rank+1))
@@ -118,10 +159,6 @@ class Borel:
         # Caches belong to this Cartan datum, so different sessions stay independent.
         self.weight = lru_cache(2048)(self._weight)
         self.shuffle = lru_cache(8192)(self._shuffle)
-
-    def check(self, *elements):
-        if any(x.A is not self for x in elements):
-            raise ValueError("Elements belong to different parabolic contexts")
 
     def _node(self, i):
         if i not in self.nodes:
@@ -139,12 +176,6 @@ class Borel:
         return sum(x*y*g for x, row in zip(a, self.gram) if x
                    for y, g in zip(b, row) if y and g)
 
-    def monomial(self, key):
-        return Element(self, {key: one})
-
-    def scalar(self, c):
-        return Element(self, {self.unit_key: coefficient(c)})
-
     def x(self, i):
         return self.monomial(((self._node(i),), self.null))
 
@@ -153,13 +184,25 @@ class Borel:
         return self.monomial(((), tuple(index(exponent)*v for v in w)))
 
     def F(self, i):
+        if self.factor.positive:
+            raise ValueError("F_i lies in the negative Borel")
         return self.x(i) * self.K(i, -1)
+
+    def E(self, i):
+        if not self.factor.positive:
+            raise ValueError("E_i lies in the positive Borel")
+        return self.x(i)
+
+    def seed(self, i):
+        if not self.left:
+            return self.x(i)
+        return self.K(i, -1)*self.E(i) if self.factor.positive else self.F(i)
 
     def _shuffle(self, u, v):
         if not u or not v:
             return {u+v: one}
         out = {(u[0],)+w: a for w, a in self.shuffle(u[1:], v).items()}
-        cross = power(-sum(self.gram[i-1][v[0]-1] for i in u))
+        cross = power(self.sign*sum(self.gram[i-1][v[0]-1] for i in u))
         for w, a in self.shuffle(u, v[1:]).items():
             add_to(out, (v[0],)+w, cross*a)
         return out
@@ -170,7 +213,7 @@ class Borel:
         for (u, t), a in x.terms.items():
             for (v, s), b in y.terms.items():
                 torus = tuple(i+j for i, j in zip(t, s))
-                factor = a*b*power(-self.pair(t, self.weight(v)))
+                factor = a*b*power(self.sign*self.pair(t, self.weight(v)))
                 for w, c in self.shuffle(u, v).items():
                     add_to(out, (w, torus), factor*c)
         return Element(self, out)
@@ -185,14 +228,17 @@ class Borel:
                 add_to(out, ((w[:k], shifted), (v, t)), a)
         return out
 
-    def antipode(self, x):
+    def antipode(self, x, inverse=False):
         self.check(x)
         out = {}
         for (w, t), a in x.terms.items():
             wt = self.weight(w)
             rev_cross = sum(self.gram[i-1][j-1] for k, i in enumerate(w) for j in w[:k])
             torus = tuple(-i-j for i, j in zip(t, wt))
-            exponent = -self.pair(torus, wt) - rev_cross
+            exponent = self.sign*(self.pair(torus, wt) + rev_cross)
+            if inverse:
+                # S^2 on a simple letter is conjugation by K_i^{-1}.
+                exponent += self.sign*sum(self.gram[i-1][i-1] for i in w)
             add_to(out, (w[::-1], torus), (-1)**len(w)*power(exponent)*a)
         return Element(self, out)
 
@@ -205,23 +251,22 @@ class Borel:
             raise ValueError("leg must be 0 (left) or 1 (right)")
         return {k: a for k, a in self.coproduct(x).items() if not self.degree(k[leg][0])}
 
-    def tensor(self, x, y):
-        self.check(x, y)
-        return {(u, v): a*b for u, a in x.terms.items() for v, b in y.terms.items()}
-
-    def product_map(self, tensor):
-        out = {}
-        for (u, v), a in tensor.items():
-            add_scaled(out, (self.monomial(u)*self.monomial(v)).terms, a)
-        return Element(self, out)
-
-    def in_B(self, x):
+    def in_factor(self, x):
+        if self.left:
+            return self.projected_delta(x, 0) == self.tensor(self.unit, x)
         return self.projected_delta(x, 1) == self.tensor(x, self.unit)
+
+    in_B = in_factor
+
+    def coaction(self, x):
+        """Yetter–Drinfeld coaction on the selected factor."""
+        return self.projected_delta(x, 1 if self.left else 0)
 
     def coinvariant_projection(self, x):
         out = {}
-        for (u, v), a in self.projected_delta(x, 1).items():
-            term = self.monomial(u) * self.antipode(self.monomial(v))
+        for (u, v), a in self.projected_delta(x, 0 if self.left else 1).items():
+            u, v = self.monomial(u), self.monomial(v)
+            term = self.antipode(u)*v if self.left else u*self.antipode(v)
             add_scaled(out, term.terms, a)
         return Element(self, out)
 
@@ -234,60 +279,84 @@ class Borel:
         return Element(self, out)
 
     def right_adjoint(self, x, h):
+        """Historical GAP Raction, x acted on by the left adjoint of S(h)."""
         return self.adjoint(self.antipode(h), x)
 
-    def levi_action(self, op, i, x):
-        """Adjoint E,F,K on a coinvariant. E removes a leading j by the skew derivative."""
-        self.check(x)
-        if i not in self.levi:
-            raise ValueError("Use a retained Levi node")
-        if op == "F":
-            return self.adjoint(self.F(i), x)
+    def right_hopf_adjoint(self, x, h):
+        """The right adjoint S(h_1) x h_2 used by left coinvariants."""
+        self.check(x, h)
+        out = {}
+        for (u, v), a in self.coproduct(h).items():
+            term = self.antipode(self.monomial(u))*x*self.monomial(v)
+            add_scaled(out, term.terms, a)
+        return Element(self, out)
+
+    def _left_levi(self, op, i, x):
         if op in ("K", "Kinv"):
             return self.adjoint(self.K(i, 1 if op == "K" else -1), x)
-        if op != "E":
-            raise ValueError("op must be E, F, K, or Kinv")
-        if not self.in_B(x):
-            raise ValueError("E is implemented on B")
+        if op == ("E" if self.factor.positive else "F"):
+            return self.adjoint(self.x(i) if self.factor.positive else self.F(i), x)
+        # The trailing-letter derivative vanishes on right coinvariants.
         d = self.gram[i-1][i-1]//2
-        factor = -one/(power(d)-power(-d))
-        return Element(self, {(w[1:], t): a*factor for (w, t), a in x.terms.items()
-                              if w and w[0] == i})
+        factor = self.sign/(power(d)-power(-d))
+        out = {}
+        for (w, t), a in x.terms.items():
+            if w and w[0] == i:
+                exponent = -sum(self.gram[i-1][j-1] for j in w[1:]) if self.factor.positive else 0
+                add_to(out, (w[1:], t), a*factor*power(exponent))
+        return Element(self, out)
+
+    def levi_action(self, op, i, x):
+        """Native left or right Levi action on an element of the selected factor."""
+        self.check(x)
+        if i not in self.levi or op not in ("E", "F", "K", "Kinv"):
+            raise ValueError("Use E, F, K, or Kinv and a retained Levi node")
+        if not self.in_factor(x):
+            raise ValueError("Levi action requires a coinvariant in the selected factor")
+        if not self.left:
+            return self._left_levi(op, i, x)
+        if op in ("K", "Kinv"):
+            return self._left_levi("Kinv" if op == "K" else "K", i, x)
+        if op == ("E" if self.factor.positive else "F"):
+            return self.right_hopf_adjoint(x, self.x(i) if self.factor.positive else self.F(i))
+        # S(y) acted on from the right by h equals S(ad_{S^{-1}(h)} y).
+        y = self.antipode(x, inverse=True)
+        if op == "E":
+            y = self._left_levi("E", i, self._left_levi("Kinv", i, y))
+        else:
+            y = self._left_levi("K", i, self._left_levi("F", i, y))
+        return -self.antipode(y)
 
     def braided_coproduct(self, b):
         out = {}
         for (u, v), a in self.coproduct(b).items():
-            p = self.coinvariant_projection(self.monomial(u))
+            p = self.coinvariant_projection(self.monomial(v if self.left else u))
             for w, c in p.terms.items():
-                add_to(out, (w, v), a*c)
+                add_to(out, (u, w) if self.left else (w, v), a*c)
         return out
 
     def braided_antipode(self, b):
         out = {}
-        for (u, v), a in self.projected_delta(b, 0).items():
-            term = self.monomial(u) * self.antipode(self.monomial(v))
+        for (u, v), a in self.coaction(b).items():
+            u, v = self.monomial(u), self.monomial(v)
+            term = self.antipode(u)*v if self.left else u*self.antipode(v)
             add_scaled(out, term.terms, a)
         return Element(self, out)
-
-    def primitive(self, b):
-        return self.braided_coproduct(b) == add_scaled(self.tensor(b, self.unit),
-                                                      self.tensor(self.unit, b))
 
     def braiding(self, b, c):
         """Ambient word coordinates of Psi(b tensor c) for coinvariants b,c."""
         self.check(b, c)
         out = {}
-        for (u, v), a in self.projected_delta(b, 0).items():
+        if self.left:
+            for (u, v), a in self.coaction(c).items():
+                for w, coeff in self.right_hopf_adjoint(b, self.monomial(v)).terms.items():
+                    add_to(out, (u, w), a*coeff)
+            return out
+        for (u, v), a in self.coaction(b).items():
             for w, coeff in self.adjoint(self.monomial(u), c).terms.items():
                 add_to(out, (w, v), a*coeff)
         return out
 
-    def braided_adjoint(self, b, c):
-        out = self.zero
-        for (u, v), a in self.braided_coproduct(b).items():
-            crossing = self.braiding(self.braided_antipode(self.monomial(v)), c)
-            out += self.monomial(u)*self.product_map(crossing)*a
-        return out
 
 
 def qcomm(x, y, parameter=q):

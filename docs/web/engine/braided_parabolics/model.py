@@ -5,8 +5,10 @@ from functools import cached_property, lru_cache
 from operator import index
 from itertools import product
 
+from .dual import DualShuffle
+from .factors import Factor
 from .borel import Borel, Element
-from .exact import (SAGE, ColumnReducer, public_scalar, add_scaled, add_to, apply, coordinates, field, native_matrix,
+from .exact import (SAGE, ColumnReducer, coefficient, public_scalar, add_scaled, add_to, apply, coordinates, field, native_matrix,
                     native_vector, one, power, q, scale, sparse_vector, zero)
 
 
@@ -54,14 +56,34 @@ def _rational_roots(columns, indices):
 
 
 class Parabolic:
-    """A negative quantum parabolic radical over QQ(q), with column-vector matrices."""
+    """A selected parabolic braided factor over QQ(q), with column-vector matrices."""
 
-    def __init__(self, family, rank, deleted):
+    def __init__(self, family, rank, deleted, factor="negative_right"):
         self.family = family.upper()
-        self.H = Borel(family, rank, deleted)
-        self.levi, self.deleted = self.H.levi, self.H.deleted
+        self.factor = Factor.parse(factor)
         self.q = public_scalar(q)
         self.field = field
+        self.growth = "E" if self.factor.positive else "F"
+        if self.factor.dual:
+            self.primal = Parabolic(family, rank, deleted, self.factor.value.removesuffix("_dual"))
+            self.H = DualShuffle(self.primal)
+            self.basis = tuple(self.H.letter(i+1) for i in range(self.primal.dim))
+            self.weights = self.primal.weights
+            self._parents = self.primal._parents
+        else:
+            self.H = Borel(family, rank, deleted, self.factor)
+            self.basis, self.weights, self._parents = self._generate_basis()
+        self.levi, self.deleted = self.H.levi, self.H.deleted
+        self._index = {w: i for i, w in enumerate(self.weights)}
+        self.dim = len(self.basis)
+        self.prefix = {("C", 2, (2,)): "b", ("C", 2, (1,)): "c",
+                       ("A", 3, (2,)): "g", ("D", 4, (2,)): "h"}.get(
+                       (self.family, self.H.rank, tuple(sorted(self.deleted))), "v")
+        self._action = lru_cache(maxsize=None)(self._make_action)
+        self._product = lru_cache(maxsize=None)(lambda k: self.basis[k//self.dim] *
+                                                       self.basis[k%self.dim])
+
+    def _generate_basis(self):
         basis, weights, parents = [], [], []
         seen = {}
 
@@ -79,20 +101,12 @@ class Parabolic:
                 weights.append(w)
                 parents.append(parent)
 
-        for d in sorted(self.deleted):
-            record(self.H.x(d), None)
+        for d in sorted(self.H.deleted):
+            record(self.H.seed(d), None)
         for k, b in enumerate(basis):  # breadth first as new weights are appended
-            for i in self.levi:
-                record(self.H.levi_action("F", i, b), (k, i))
-        self.basis, self.weights = tuple(basis), tuple(weights)
-        self._parents, self._index = parents, seen
-        self.dim = len(basis)
-        self.prefix = {("C", 2, (2,)): "b", ("C", 2, (1,)): "c",
-                       ("A", 3, (2,)): "g", ("D", 4, (2,)): "h"}.get(
-                       (self.family, self.H.rank, tuple(sorted(self.deleted))), "v")
-        self._action = lru_cache(maxsize=None)(self._make_action)
-        self._product = lru_cache(maxsize=None)(lambda k: self.basis[k//self.dim] *
-                                                       self.basis[k%self.dim])
+            for i in self.H.levi:
+                record(self.H.levi_action(self.growth, i, b), (k, i))
+        return tuple(basis), tuple(weights), parents
 
     @staticmethod
     def _multiple(x, b):
@@ -106,7 +120,7 @@ class Parabolic:
     def positive_roots(self):
         """Finite Weyl-orbit enumeration, in height order (not PBW order)."""
         H = self.H
-        todo = deque(H.weight((i,)) for i in H.nodes)
+        todo = deque(tuple(int(i == j) for j in H.nodes) for i in H.nodes)
         seen = set(todo)
         while todo:
             w = todo.popleft()
@@ -123,9 +137,12 @@ class Parabolic:
         return sum(weight[i-1] for i in self.deleted)
 
     def labels(self, weight):
-        """Levi Dynkin labels of a negative root of positive content weight."""
+        """Dynkin labels for the native torus action on the stated positive content."""
         H = self.H
-        return tuple(-sum(a*b for a, b in zip(H.gram[i-1], weight))//(H.gram[i-1][i-1]//2)
+        sign = 1 if self.factor.positive else -1
+        if self.factor.left_coinvariants or self.factor.dual:
+            sign = -sign
+        return tuple(sign*sum(a*b for a, b in zip(H.gram[i-1], weight))//(H.gram[i-1][i-1]//2)
                      for i in self.levi)
 
     @cached_property
@@ -178,29 +195,92 @@ class Parabolic:
         return result
 
     def action(self, op, node, square=False):
-        """Native Sage matrix on B1 or, for square=True, on its tensor square."""
+        """Native matrix of the left or right action on degree one or its tensor square."""
         return native_matrix(self._action(op, node, square), self.dim**(2 if square else 1))
 
     @cached_property
     def _braid(self):
-        # Psi is a Levi intertwiner. Start with the K_d coaction of x_d.
-        # Solve Delta(F_j) equivariance for Psi(F_j u tensor v) recursively.
-        n, cols = self.dim, []
+        if self.factor.dual:
+            return self.H.braid_columns
+        # Extend the seed coaction along the basis tree using Delta(growth).
+        # The known slot is first for a left action and second for a right action.
+        n, left, op = self.dim, self.factor.left_coinvariants, self.growth
+        cols = [{} for _ in range(n*n)]
+        def slot(i, j):
+            return j*n+i if left else i*n+j
         for i, parent in enumerate(self._parents):
             for j in range(n):
+                target = slot(i, j)
                 if parent is None:
-                    a = power(-self.H.pair(self.weights[i], self.weights[j]))
-                    cols.append({j*n+i: a})
+                    scalar = power(self.H.sign*self.H.pair(self.weights[i], self.weights[j]))
+                    cols[target] = {slot(j, i): scalar}
                     continue
                 k, node = parent
-                col = apply(self._action("F", node, True), cols[k*n+j])
-                for t, a in self._action("F", node, False)[j].items():
-                    add_scaled(col, cols[k*n+t], -a)
-                cols.append(scale(col, self._action("K", node, False)[j][j]))
+                col = apply(self._action(op, node, True), cols[slot(k, j)])
+                # Delta E = E x 1 + K x E; Delta F = F x Kinv + 1 x F.
+                scale_other = (op == "E" and not left) or (op == "F" and left)
+                diag = self._action("K" if op == "E" else "Kinv", node, False)
+                other_coeff = diag[k][k] if scale_other else one
+                for t, a in self._action(op, node, False)[j].items():
+                    add_scaled(col, cols[slot(k, t)], -other_coeff*a)
+                cols[target] = col if scale_other else scale(col, one/diag[j][j])
         return cols
 
     def braiding_matrix(self):
         return native_matrix(self._braid, self.dim**2)
+
+    def transport(self, x, target, via):
+        """Transport an embedded element by S, omega, S_omega or invert_q."""
+        f, g = self.factor, target.factor
+        if f.dual or g.dual:
+            raise ValueError("Use the dual pairing for a categorical dual")
+        if (self.family, self.H.rank, self.deleted) != (target.family, target.H.rank, target.deleted):
+            raise ValueError("The Cartan type and deleted nodes must agree")
+        changes = {"S": (False, True), "omega": (True, True),
+                   "S_omega": (True, False), "invert_q": (True, False)}
+        actual = (f.positive != g.positive, f.left_coinvariants != g.left_coinvariants)
+        if via not in changes or actual != changes[via]:
+            raise ValueError("Map and target must have matching Borel sign and coinvariance leg")
+        if not self.H.in_factor(x):
+            raise ValueError("Expected an element in the source coinvariants")
+        if via == "S":
+            return Element(target.H, self.H.antipode(x).terms)
+        if via == "invert_q":
+            def invert(c):
+                if SAGE:
+                    return c.numerator()(one/q)/c.denominator()(one/q)
+                return coefficient(c.as_expr().subs(public_scalar(q), 1/public_scalar(q)))
+            return Element(target.H, {k: invert(c) for k, c in x.terms.items()})
+        # omega reverses deconcatenation and sends each [i] to [i] K_i^{-1}.
+        terms = {}
+        for (word, torus), c in x.terms.items():
+            new_torus = tuple(-a-b for a, b in zip(torus, self.H.weight(word)))
+            terms[(word[::-1], new_torus)] = c
+        y = Element(target.H, terms)
+        return target.H.antipode(y) if via == "S_omega" else y
+
+    def braided_basis_map(self, target, images, scalars=None):
+        """Verify v_i -> a_i w_{images[i]} against both braidings; return its matrix.
+
+        Images are one-based. For Nichols algebras the verified map extends uniquely
+        to a graded braided Hopf isomorphism on underlying braided vector spaces.
+        """
+        n = self.dim
+        images = tuple(index(j)-1 for j in images)
+        if target.dim != n or sorted(images) != list(range(n)):
+            raise ValueError("Expected a permutation of a target basis of the same dimension")
+        factors = (one,)*n if scalars is None else tuple(map(coefficient, scalars))
+        if len(factors) != n or not all(factors):
+            raise ValueError("Expected one nonzero scalar per generator")
+        for i, j in product(range(n), repeat=2):
+            source = {}
+            for k, a in self._braid[i*n+j].items():
+                r, s = divmod(k, n)
+                source[images[r]*n+images[s]] = a*factors[r]*factors[s]
+            other = target._braid[images[i]*n+images[j]]
+            if source != scale(other, factors[i]*factors[j]):
+                raise ValueError(f"Map fails to intertwine the braiding on ({i+1}, {j+1})")
+        return native_matrix([{j: a} for j, a in zip(images, factors)], n)
 
     def _eigenkernel(self, eigenvalue):
         cols = [add_scaled(dict(v), {i: one}, -eigenvalue) for i, v in enumerate(self._braid)]
@@ -254,12 +334,16 @@ class Parabolic:
             v = v*M
         raise ArithmeticError("Minimal polynomial computation failed")
 
-    def _highest(self, ops):
+    def _highest(self, ops, eigenvalue=None):
         cols = []
         actions = [self._action(op, i, True) for op in ops for i in self.levi]
         for k in range(self.dim**2):
             cols.append({(t, j): c for t, action in enumerate(actions)
                          for j, c in action[k].items()})
+        if eigenvalue is not None:
+            for k, col in enumerate(self._braid):
+                diff = add_scaled(dict(col), {k: one}, -eigenvalue)
+                cols[k].update({(len(actions), j): c for j, c in diff.items()})
         return _block_kernel(cols, self._blocks)
 
     def invariants(self):
@@ -271,18 +355,22 @@ class Parabolic:
                 out.append(native_vector(v, self.dim**2))
         return tuple(out)
 
-    def summands(self):
-        """Generate each simple tensor-square summand from a highest-weight column."""
+    def summands(self, by_eigenvalue=False):
+        """Generate simple summands; by_eigenvalue also diagonalizes repeated isotypes."""
         n = self.dim
         out = []
-        for hw in self._highest(("E",)):
+        raise_op, lower_op = ("F", "E") if self.factor.left_coinvariants else ("E", "F")
+        roots = self._eigenspaces if by_eigenvalue else (None,)
+        if by_eigenvalue and sum(map(len, self._eigenspaces.values())) != n*n:
+            raise ValueError("Eigenvectors do not span the tensor square")
+        for hw in (v for r in roots for v in self._highest((raise_op,), r)):
             i, j = divmod(min(hw), n)
             basis = [hw]
             by_content = defaultdict(list)
             by_content[_sum_weights(self.weights[i], self.weights[j])].append(hw)
             for v in basis:
                 for node in self.levi:
-                    w = apply(self._action("F", node, True), v)
+                    w = apply(self._action(lower_op, node, True), v)
                     if w:
                         a, b = divmod(min(w), n)
                         group = by_content[_sum_weights(self.weights[a], self.weights[b])]
@@ -330,10 +418,10 @@ class Parabolic:
         return tuple(native_vector(v, self.dim**2) for v in self._relations)
 
     def homogeneous_relations(self, degree):
-        """Kernel of B1^tensor(degree) -> B_degree, including consequences of lower relations.
+        """Kernel of V^tensor(degree) -> R_degree, including consequences of lower relations.
 
         Return a tuple of sparse relations with one-based tuples of generator indices.
-        Work and output grow with dim(B1)**degree. Degree two uses the cached products.
+        Work and output grow with dim(V)**degree. Degree two uses the cached products.
         """
         degree = index(degree)
         if degree < 1:
