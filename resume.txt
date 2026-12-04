@@ -81,6 +81,16 @@ wall-clock time; .scratch/sweep.py regenerates it.  Result of the run:
   or compute at a numerical q and interpolate the ranks, which removes the
   coefficient growth that dominates F4.
 
+  UPDATE (4 Dec, second run, 300 s cap, ker m kept as the gold standard and
+  ker(1+Psi) recorded only as a comparison): cases/factor-sweep.md now carries
+  the ker column.  RESULT: ker m = ker(1+Psi) in ALL 140 cases of the target
+  range, no disagreement anywhere.  Only 2 of the 140 failed to conclude in
+  300 s, and both only in the DEGREE-THREE dimension -- their degree-two layer
+  including the kernel comparison completed: B4 D={1} (dim B1 = 7) and
+  F4 D={4} (dim B1 = 8).  A5 D={4} (dim B1 = 8) now finishes, in 192 s.  So
+  the cost does not track dim B1 alone: coefficient growth over Q(q) decides,
+  not matrix size.
+
 -------------------------------------------------------------------------------
 CONVENTIONS: SETTLED, DO NOT RE-OPEN
 -------------------------------------------------------------------------------Read braided-parabolics/CONVENTIONS.md for the table and the measurements.  The
