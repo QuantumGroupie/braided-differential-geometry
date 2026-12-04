@@ -94,6 +94,41 @@ Result of the run:
   not matrix size.
 
 -------------------------------------------------------------------------------
+HILBERT SERIES CONJECTURES (private; do NOT push to the website)
+-------------------------------------------------------------------------------
+cases/hilbert-conjectures.md holds the analysis.  It is PRIVATE: the note was
+asked to be written privately and docs/web/data does not reference it.  Do not
+add it to the web payload without being asked.
+
+Substance:
+* Quadraticity is decidable case by case, since ker m_2 = ker(1+Psi) is known:
+  the quadratic candidate TV/(R) reproduces every known dim B_n in 52 of 136
+  analysable cases and overshoots in 84, with first discrepancy in degree 3
+  except G2 D={1}, which drops in degree 4 (a quartic relation).
+* 1/(1-t)^n occurs in exactly the 23 cases with dim ker m_2 = C(n,2) -- the
+  quantum symmetric algebra.  Criterion and series agree in all 23 and in no
+  others.  Covers every single-node deletion in A_n for n <= 5, plus B_n{1},
+  C_2{2}, C_3{3}, D_4{1},{3},{4}.
+* 1/((1-t)^2(1-t^2)) for A2{1,2}, B2{2}, C2{1} (2,4,6,9,12); a complete
+  intersection of degrees (1,1,2).
+* 1/((1-t)^3(1-t^2)^2) for A3{1,2} and A3{2,3}: degrees (1,1,1,2,2).
+* Free only at n=1, exterior never.
+
+Contact family A_n D={1,n}:
+* A4{1,4} dim B4 = 148 is MEASURED (19 s) and confirms the table.
+* A5{1,5} dim B4 = 367 is a PREDICTION from the quadratic candidate, NOT a
+  measurement.  Three routes were tried and none finished: direct 4096-word
+  enumeration (35 min, stopped), B2.B2 (1369 products, stopped), numerical-q
+  mod p (two implementations written, neither completed).  The note records all
+  three and why they failed.
+* Predicted and unverified: A3{1,3} 80, A4{1,4} 314, A5{1,5} 367 and 920,
+  A6{1,6} 771 and 2232.  Never quote these as measurements.
+* Route to take next: modular q with a SPARSE pivot-by-minimum-row elimination
+  (the package's ColumnReducer structure), evaluating each coefficient once per
+  (a,p).  Rank mod p bounds the rational rank from above, so a value below 367
+  would refute the prediction.
+
+-------------------------------------------------------------------------------
 CONVENTIONS: SETTLED, DO NOT RE-OPEN
 -------------------------------------------------------------------------------Read braided-parabolics/CONVENTIONS.md for the table and the measurements.  The
 short version:

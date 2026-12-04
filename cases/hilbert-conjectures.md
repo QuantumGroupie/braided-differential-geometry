@@ -86,13 +86,39 @@ that.
 | 6 | $10,56,230$ | yes, through degree 3 |
 
 The paper's $|B_1|=2m$, $\dim B_2=2m^2+m+1$ ($m=n-1$) is confirmed in all four:
-$m=2,3,4,5$ give $11,22,37,56$.  For $n\ge3$ the series is **not** polynomial and
-not a low-type complete intersection, but the quadratic candidate matches every
-computed degree — so the natural conjecture is that $B$ is quadratic for
-$n\ge3$ and its series is that of $TV/(R)$.  No closed form for the coefficients
-is known; $4,11,24,46$ / $6,22,62,148$ / $8,37,128$ / $10,56,230$ do not fit a
-low-order linear recurrence from four terms, and a fifth term would be needed to
-test one.
+$m=2,3,4,5$ give $11,22,37,56$.
+
+**Degree 4 in the contact family** (computed 4 December):
+
+* $A_4,\{1,4\}$: $\dim B_4=148$.  **Measured** ($19$ s) and it confirms the
+  value already in the table; together with $6,22,62$ this settles the family at
+  $n=4$ through degree 4.
+* $A_5,\{1,5\}$: the direct enumeration is $4096$ words over $\mathbb{Q}(q)$ and
+  did not finish in $35$ minutes, so **no measurement exists**.  The quadratic
+  candidate gives $\dim B_4=367$.
+
+### Predictions (not measurements)
+
+The quadratic candidate agrees with the engine at every known degree in the
+contact family, so it predicts:
+
+| $n$ | quadratic candidate $\dim B_\bullet$ | status of each entry |
+|---|---|---|
+| 3 | $4,11,24,46,\mathbf{80}$ | 4,11,24,46 measured; **80 predicted** |
+| 4 | $6,22,62,148,\mathbf{314}$ | all four measured; **314 predicted** |
+| 5 | $8,37,128,\mathbf{367},\mathbf{920}$ | 8,37,128 measured; **367, 920 predicted** |
+| 6 | $10,56,230,\mathbf{771},\mathbf{2232}$ | 10,56,230 measured; **771, 2232 predicted** |
+
+The whole of each row is the Hilbert series of $TV/(R)$ with $R=\ker m_2$; calling
+it the Hilbert series of $B$ is a conjecture, and only the entries marked
+measured test it.  Number of untested entries: 6.
+
+For $n\ge3$ the series is **not** polynomial and not a low-type complete
+intersection.  $4,11,24,46$ / $6,22,62,148$ / $8,37,128$ / $10,56,230$ do not fit
+a low-order linear recurrence from four terms; the fifth terms $80, 314, 367, 920$
+above are what the quadratic candidate says they should be, so testing the
+recurrence against a real fifth term remains open.
+
 
 ## What this note does not settle
 
@@ -101,3 +127,35 @@ test one.
 3. Whether the 84 non-quadratic cases are "quadratic plus a cubic relation"
    (uniformly degree 3, which the data suggests) or have relations in all higher
    degrees.
+
+## State of the degree-4 computations (4 December, end of session)
+
+**Measured.**  $A_4,\{1,4\}$: $\dim B_4=148$, from `homogeneous_relations(4)`
+(1296 words, 1148 relations, 19 s).  Confirms the value already in the table.
+
+**Not measured.**  $A_5,\{1,5\}$: three routes were tried and none finished
+inside the time available.
+
+1. Direct `homogeneous_relations(4)`: 4096 words over $\mathbb{Q}(q)$, still
+   running after 35 minutes; stopped on request.
+2. $B_4=B_2\cdot B_2$: build a basis of $B_2$ (37 elements) and take the rank of
+   the 1369 pairwise products.  Started, stopped before completing, so there is
+   no number from this either.
+3. Numerical $q$ over $\mathbb{F}_p$: evaluate every coefficient at $q=a$ mod
+   $p$ and compute ranks by elimination mod $p$.  Two implementations were
+   written (`.scratch/modq.py`, `.scratch/modq2.py`); the first was quadratic in
+   the number of columns and unusable at 4096, the second was still running when
+   the session was stopped, so **no modular value was obtained**.
+
+A rank computed mod $p$ is an upper bound for the rank over $\mathbb{Q}(q)$ and
+equals it for all but finitely many $(p,a)$; the method therefore gives a
+certificate for the *lower* bound only in the sense that a value below 367 would
+prove the prediction wrong.  This is the route to take next, and it needs a
+faster elimination than the two attempted: the columns are sparse, so a
+pivot-by-minimum-row reduction over a dict of pivots (the `ColumnReducer` the
+package already uses) is the right structure, with the q-evaluation done once
+per coefficient and cached per $(a,p)$.
+
+So the only number in this note that tests the quadratic conjecture at degree 4
+in the contact family is the $148$; everything marked **predicted** in the table
+above is still unverified.
