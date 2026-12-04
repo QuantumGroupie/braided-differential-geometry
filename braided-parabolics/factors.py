@@ -159,6 +159,59 @@ class Factor:
     def braided_antipode(self, x):
         return self.H.braided_antipode(x)
 
+    # -- quotient-level coinvariance -------------------------------------
+    def generator_products(self, max_len):
+        """The products E_{i_1}...E_{i_n} of undressed generators, n <= max_len.
+
+        These span U_q^{>=0} inside the free shuffle cover, and they inject: the
+        cover is free, so the product span is a faithful model of the quotient,
+        while the WORD span is not.  In A_3, D={3} the words of length 2 span 9
+        dimensions and the products 8, which is dim (U_q^{>=0})_2; the extra word
+        direction is [1,3]-[3,1], and it is not an element of the algebra at all.
+        """
+        H = self.H
+        gens = [H.E(i) if self.side == "+" else H.F(i) for i in range(1, self.rank + 1)]
+        out = [H.unit]
+        layer = [H.unit]
+        for _ in range(max_len):
+            nxt = []
+            for x in layer:
+                for g in gens:
+                    y = x * g
+                    if y:
+                        out.append(y)
+                        nxt.append(y)
+            layer = nxt
+        return out
+
+    def is_honest(self, x, max_len=None):
+        """Is x in the span of products of generators, i.e. does it belong to U_q^{>=0}?
+
+        False means x is only an element of the free cover: no element of the
+        quantum group corresponds to it, so coinvariance is not a question about it.
+        """
+        if not x:
+            return True
+        H = self.H
+        length = max(len(k[0]) for k in x.terms)
+        L = max_len if max_len is not None else length
+        red = ColumnReducer()
+        for k, g in enumerate(self.generator_products(L)):
+            red.insert(k, dict(g.terms))
+        residual, _ = red.reduce(dict(x.terms))
+        return not residual
+
+    def in_factor_quotient(self, x, coaction=None):
+        """Coinvariance in the quotient: honest elements only.
+
+        Returns True/False for an honest x, and False for an x that is only a
+        cover element (such as the word [1,3]), because its class in U_q^{>=0}
+        does not exist.
+        """
+        if not self.is_honest(x):
+            return False
+        return self.H.in_factor(x, coaction or self.coaction)
+
     # -- higher degrees and the landing test -----------------------------
     def degree_basis(self, n):
         """A basis of the degree-n part, as reduced products of degree-one elements."""

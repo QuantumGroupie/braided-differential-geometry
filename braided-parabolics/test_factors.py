@@ -132,3 +132,51 @@ def test_braided_coproduct_lands_in_the_factor_tensor_the_factor():
             f = factors.factor(name, *case)
             for n in (1, 2):
                 assert f.coproduct_residual(n) == 0, (case, name, n, f.coproduct_residual(n))
+
+
+def test_the_free_cover_has_one_extra_direction_in_degree_two():
+    """A3, D={3}: 9 words but 8 products, and 8 = dim of the degree-two part.
+
+    The extra word direction is [1,3]-[3,1] (E_1 and E_3 commute), which is not an
+    element of U_q^{>=0}.  This is the trap that produced a false counterexample to
+    Corollary 4.2 of arXiv:0706.0455.
+    """
+    from braided_parabolics.exact import ColumnReducer
+    f = factors.factor("C", "A", 3, [3])
+    H = f.H
+    red, rank = ColumnReducer(), 0
+    for a in (1, 2, 3):
+        for b in (1, 2, 3):
+            if red.insert(rank, dict((H.x(a) * H.x(b)).terms)) is None:
+                rank += 1
+    assert rank == 8
+    red2, r2 = ColumnReducer(), 0
+    for a in (1, 2, 3):
+        for b in (1, 2, 3):
+            if red2.insert(r2, dict(H.monomial(((a, b), H.null)).terms)) is None:
+                r2 += 1
+    assert r2 == 9
+
+
+def test_words_are_not_elements_of_the_quotient():
+    """Only products of generators are elements of U_q^{>=0}; words need not be."""
+    f = factors.factor("C", "A", 3, [3])
+    H = f.H
+    assert not f.is_honest(H.monomial(((1, 3), H.null)))
+    assert not f.is_honest(H.monomial(((3, 1), H.null)))
+    assert f.is_honest(H.x(1) * H.x(3))
+    assert f.is_honest(H.x(3) * H.x(1))
+    # and the product is not a coinvariant, though the word "was"
+    assert not f.in_factor_quotient(H.x(1) * H.x(3))
+    for b in f.basis:
+        assert f.is_honest(b) and f.in_factor_quotient(b)
+
+
+def test_every_degree_two_product_is_honest():
+    for case in [("A", 3, [3]), ("C", 2, [2]), ("B", 2, [2]), ("A", 4, [1, 4])]:
+        f = factors.factor("C", *case)
+        H = f.H
+        gens = [H.x(i) for i in range(1, case[1] + 1)]
+        for a in gens:
+            for b in gens:
+                assert f.is_honest(a * b), (case, a, b)
